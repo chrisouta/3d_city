@@ -182,6 +182,13 @@ export function buildLandmarks(group, facade) {
     m.box(X + .6, 14.3, Z + 22, .5, 4, 44, 0, S.paint, lin('#e9c6a4')); m.box(X + .3, 14.3, Z + 37.5, .2, 4, 12.6, 0, S.paint, lin('#c98a5e')); for (let i = 0; i <= 11; i++) m.tube([X + .9, 14, Z + i * 4], [X + 3.4, 14, Z + i * 4], .08, c.steel, S.paint, 4), m.tube([X + 3.4, 14, Z + i * 4], [X + .9, 18, Z + i * 4], .08, c.steel, S.paint, 4);
     m.box(X + .4, 10, Z - 4.9, .5, 4.2, 9.2, 0, S.paint, lin('#c92f4c')); sign('城市客房', X + .1, 12.1, Z - 4.9, 2, -Math.PI / 2, '#ffffff', { flat: true }); sign('潍坊·唯芳', X + .3, 16.3, Z + 20, 2.3, -Math.PI / 2, '#2a2320', { flat: true });
   });
+  // four housing rows north of the Rainbow Bridge: traced as two merged blocks, separate gabled rows in a photograph from the west bank
+  add('riverrows', m => {
+    const B = lin('#ddd3bf'), T = lin('#8a7f76'), G = lin('#39484c'), rows = [[-1639.7, -1519.8, -40.2, -29, 19.6], [-1565.9, -1515.6, -2.9, 11, 21.4], [-1564.4, -1512.9, 35.1, 47, 24.8], [-1632.6, -1512.9, 62.1, 78.5, 20.2]];
+    rows.forEach(([a, b, c0, d, h], i) => { const x = (a + b) / 2, z = (c0 + d) / 2, w = d - c0; m.extrude([[a, c0], [b, c0], [b, d], [a, d]], 0, h, S.walkup, B, { seed: .21 + i * .19, roof: null }); gable(m, x, z, b - a, w, 0, h, w * .27, .6, T, B); m.box(a - .06, 0, z, .3, h, w - .1, 0, S.plain, B, { seed: .3 });
+      for (let f = 1; f * 3.05 + 1.6 < h; f++) { const y = f * 3.05 + .4; m.box(a - .16, y, z, .3, 1.35, 1.7, 0, S.curtain, G, { seed: .5 }); for (const s of [-1, 1]) { m.box(a - .5, y - .5, z + s * (w / 2 - 1.3), 1.1, 1, 2.4, 0, S.paint, B); m.box(a - .3, y + .5, z + s * (w / 2 - 1.3), .6, 1.4, 2.2, 0, S.curtain, G, { seed: .7 }); } } });
+    for (const [x0, x1, z0, z1] of [[-1526, -1515.2, -29, -2.9], [-1522.6, -1513.2, 47, 62.1]]) m.box((x0 + x1) / 2, 0, (z0 + z1) / 2, x1 - x0, 19.4, z1 - z0, 0, S.walkup, B, { seed: .6, roof: S.flat, roofCol: c.grey });
+  });
   // ---------------------------------------------------------------- Century Global Centre: twin glass drums, helipads, steel crown to 168 m
   add('global', m => {
     const pts = [[1510, -356], [1511, -302.3]], g = lin('#5f8a9c'), f = lin('#aebfc6'); m.box(1512, 0, -329, 46, 22, 76, 0, S.retail, c.cream, { seed: .5, roof: S.flat, parapet: 1 });
