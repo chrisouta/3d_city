@@ -1,0 +1,809 @@
+#!/usr/bin/env python3
+"""Turn raw OpenStreetMap extracts into the compact files the 3D page loads.
+
+usage: build_city.py RAW_DIR OUT_DIR
+World units are metres. +x is east, +z is south, y is up.
+Everything that is not in OpenStreetMap (infill housing, trees, farm sheds) is
+generated from a fixed seed and flagged so the page can tell the two apart.
+"""
+import json, math, os, sys, random, heapq, collections
+import numpy as np
+import shapely
+from shapely.geometry import Polygon, LineString, Point, box, MultiPolygon, MultiLineString
+from shapely.ops import unary_union, polygonize, linemerge
+from shapely.strtree import STRtree
+from shapely.prepared import prep
+from shapely import affinity
+import mapbox_earcut as earcut
+
+TILE = 1000
+
+ROAD_W = {  # class: (one-way width, two-way width, sidewalk)
+ 'motorway': (12.5, 25, 0), 'trunk': (13, 24, 4), 'primary': (12.5, 22, 5), 'secondary': (10.5, 17, 4.5),
+ 'tertiary': (8, 13, 3.5), 'motorway_link': (7.5, 9, 0), 'trunk_link': (7, 9, 1), 'primary_link': (7, 9, 1.5),
+ 'secondary_link': (6.5, 8, 1.5), 'tertiary_link': (6, 8, 1.5), 'residential': (6, 7, 1.5), 'unclassified': (6.5, 8, 1.5),
+ 'living_street': (5, 6, 1), 'service': (4.5, 5, 0), 'construction': (8, 10, 0), 'track': (3.5, 3.5, 0)}
+PATHS = {'pedestrian': 6, 'footway': 2.4, 'path': 2, 'cycleway': 2.6, 'steps': 3}
+MAJOR = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'}
+
+# ground kinds, shared with js/ground.js
+K = dict(farm=0, urban=1, grass=2, walk=3, asphalt=4, plaza=5, earth=6, pitch=7, track=8, ballast=9, parking=10,
+         industrial=11, courtyard=12, court=13, runway=14, salt=15, village=16, median=17)
+
+# heights in metres: (height, source) source d = documented, e = estimated from photos / type
+NAMED = {
+ '潍坊国际金融大厦': (144, 'd'), '万达中心A座': (100, 'd'), '万达中心B座': (100, 'd'), '潍坊富力铂尔曼酒店': (77, 'd'),
+ '万达广场(潍坊店)': (24, 'e'), '泰华大厦': (92, 'e'), '世纪泰华广场': (26, 'e'), '泰华城·假日广场': (27, 'e'), '泰华城新天地': (24, 'e'),
+ '六合广场': (22, 'e'), '泰华城停车楼': (20, 'e'), '潍坊百货大楼': (26, 'e'), '中百大厦': (30, 'e'), '中胜大厦': (68, 'e'),
+ '东方大酒店': (18, 'e'), '潍坊金融大厦': (62, 'e'), '银座商城(潍坊店)': (26, 'e'), '佳乐家(新华店)': (24, 'e'), '佳乐家新华店三期': (26, 'e'),
+ '潍坊市公安局北楼': (72, 'd'), '潍坊市公安局南楼': (44, 'd'), '潍坊市政务服务中心': (22, 'e'), '阳光大厦': (88, 'e'), '投资大厦': (78, 'e'),
+ '天马国际商务大厦': (84, 'e'), '辰隆·理想国际商务大厦': (72, 'e'), '华润国际商务大厦': (80, 'e'), '创业中心大厦': (74, 'e'),
+ '金诺大厦': (58, 'e'), '新建业大厦': (66, 'e'), '亨德大厦': (60, 'e'), '泰康大厦': (56, 'e'), '宝鼎国际': (78, 'e'), '中城国际大厦': (74, 'e'),
+ '世界之窗商务大厦': (70, 'e'), '晟景商务大厦': (62, 'e'), '创富商务大厦': (66, 'e'), '潍坊电力大厦': (58, 'e'), '潍坊邮电大厦': (72, 'e'),
+ '泰恒大厦': (52, 'e'), '亚星大厦': (64, 'e'), '吉祥大厦': (54, 'e'), '东盛大厦': (56, 'e'), '齐润大厦': (58, 'e'), '天翔大厦': (54, 'e'),
+ '沈潍大厦': (62, 'e'), '联运大厦': (50, 'e'), '化建大厦': (54, 'e'), '金利大厦': (48, 'e'), '中国人寿大厦': (64, 'e'), '金宇国际商务广场': (88, 'e'),
+ '泰华·领域': (92, 'e'), '摩尔公寓': (70, 'e'), '谷德广场': (24, 'e'), '吾悦广场(潍坊店)': (26, 'e'), '新辰天地购物中心': (24, 'e'), '大润发(奎文店)': (18, 'e'),
+ '潍坊商品城南区': (14, 'e'), '潍坊商品城北区': (14, 'e'), '鲁伟商务中心': (60, 'e'), '圣邦东领道': (64, 'e'), '潍坊学院图书馆': (28, 'e'),
+ '广电数码广场': (22, 'e'), '水上皇宫酒店': (22, 'e'), '庆鹏国际': (60, 'e'), '潍坊市体育馆': (24, 'e'), '体育馆': (20, 'e'),
+ '潍坊东站站房': (24, 'e'), '泰华城(坊子店)': (22, 'e')}
+for c in 'CDEF': NAMED['泰华城水印公寓%s座' % c] = (84, 'e')
+HISTORIC = ('关帝庙', '文昌阁', '戏台', '城隍庙', '万印楼', '郑板桥', '齐民要术馆', '旧址', '故居', '五道庙', '古玩城入口', '红木城入口', '玉清宫',
+            '集文斋', '美术馆', '小洋楼', '全国书画名家展示馆', '杨家埠风筝博物馆', '潍坊文化产权交易中心')
+# OSM ids modelled by hand in js/landmarks.js, or not really buildings
+SKIP = {427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
+        799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
+        1121252852, 1237990859, 1237990860, 1237990861, 1115422419, 442375057, 801946107, 801672621, 925019743, 469020359, 869127112, 869127113, 983653457, 1125396327,
+        # second set, js/landmarks2.js
+        107007992, 488678163, 988206462, 988206464, 988206466, 988206467, 988206494, 988206495, 988206469, 988206471, 988206472, 988206473, 988206474,
+        988206475, 988206476, 988206477, 988206478, 988206479, 988206480, 988206484, 988206485, 988206486, 497705233, 925801493, 423733252, 1029495702,
+        1378927580, 1246342453, 1246342455,
+        # third set, js/landmarks3.js
+        1069662769, 1069662770, 1381196631, 820001396, 820001397}
+# per-building overrides: id -> (style, height, source). Wanda heights are from The Skyscraper Center.
+BY_ID = {1381196639: ('historic', 8.5, 'e'), 1381196640: ('historic', 8.5, 'e'), 7102827: ('glass', 23.1, 'd'), 497570673: ('plain', 8, 'e'), 1381196607: ('glass', 122, 'e'), 1381196608: ('glass', 116, 'e'), 1381196605: ('tower', 96, 'e'), 1381196606: ('tower', 96, 'e'),
+         1133808651: ('tower', 113, 'd'), 1133808653: ('tower', 113, 'd'), 1133808656: ('tower', 109, 'd'), 1133808652: ('retail', 12, 'e'), 1133808654: ('tower', 113, 'd'),
+         1133808655: ('tower', 113, 'd'), 1133808648: ('retail', 10, 'e'), 1133808649: ('retail', 10, 'e'), 1133808657: ('retail', 10, 'e'), 801946106: ('retail', 22, 'e'),
+         1084486162: ('historic', 4.6, 'e'), 925019754: ('plain', 7, 'e'), 925019747: ('plain', 7, 'e'), 878201592: ('retail', 13, 'e'), 1121252853: ('retail', 14, 'e'), 1121252854: ('office', 34, 'e')}
+
+
+class City:
+    def __init__(s, raw, bbox, origin, seed, city):
+        s.raw, s.bbox, s.city = raw, bbox, city
+        s.la0, s.lo0 = origin
+        s.kx = 111319.5 * math.cos(math.radians(s.la0)); s.kz = 110977.0
+        s.rng = random.Random(seed)
+        a, b, c, d = bbox
+        x0, z1 = s.pt(a, b); x1, z0 = s.pt(c, d)
+        s.ext = box(x0, z0, x1, z1); s.x0, s.z0, s.x1, s.z1 = x0, z0, x1, z1
+
+    def pt(s, lat, lon): return ((lon - s.lo0) * s.kx, -(lat - s.la0) * s.kz)
+    def line(s, g): return [s.pt(p['lat'], p['lon']) for p in g if p]
+
+    def load(s, f):
+        p = os.path.join(s.raw, f)
+        return json.load(open(p))['elements'] if os.path.exists(p) else []
+
+    def poly(s, e):
+        """Polygon for a closed way or a multipolygon relation, else None."""
+        try:
+            if e['type'] == 'way':
+                p = s.line(e['geometry'])
+                if len(p) < 4 or p[0] != p[-1]: return None
+                g = Polygon(p)
+            else:
+                rings = {'outer': [], 'inner': []}
+                for m in e.get('members', []):
+                    if m.get('geometry') and m['type'] == 'way':
+                        l = s.line(m['geometry'])
+                        if len(l) > 1: rings['inner' if m.get('role') == 'inner' else 'outer'].append(LineString(l))
+                out = unary_union([make(p) for p in polygonize(unary_union(rings['outer']))]) if rings['outer'] else None
+                if out is None or out.is_empty: return None
+                inn = [make(p) for p in polygonize(unary_union(rings['inner']))] if rings['inner'] else []
+                g = out.difference(unary_union(inn)) if inn else out
+            g = make(g)
+            return None if g.is_empty else g
+        except Exception as ex:
+            print('  bad polygon', e['id'], ex); return None
+
+
+def make(g):
+    if not g.is_valid: g = g.buffer(0)
+    return g
+
+def polys(g):
+    if g is None or g.is_empty: return []
+    if g.geom_type == 'Polygon': return [g]
+    if hasattr(g, 'geoms'): return [p for q in g.geoms for p in polys(q)]
+    return []
+
+def lines(g):
+    if g is None or g.is_empty: return []
+    if g.geom_type in ('LineString', 'LinearRing'): return [g]
+    if hasattr(g, 'geoms'): return [p for q in g.geoms for p in lines(q)]
+    return []
+
+def h01(*a):
+    """stable hash to 0..1"""
+    v = 2166136261
+    for x in a:
+        for ch in str(x).encode(): v = ((v ^ ch) * 16777619) & 0xffffffff
+    v ^= v >> 15; v = (v * 2246822519) & 0xffffffff; v ^= v >> 13
+    return v / 4294967296
+
+def tri(p):
+    """earcut one polygon -> flat int decimetre coords, indices"""
+    rings = [list(p.exterior.coords)[:-1]] + [list(r.coords)[:-1] for r in p.interiors]
+    rings = [r for r in rings if len(r) > 2]
+    v = np.array([c for r in rings for c in r], dtype=np.float64)[:, :2]
+    ends = np.cumsum([len(r) for r in rings]).astype(np.uint32)
+    return v, earcut.triangulate_float64(v, ends)
+
+def q(v): return int(round(v * 10))
+
+def obb(p):
+    """(cx, cz, long, short, angle) with angle folded to -45..45 degrees for the axis nearest east-west"""
+    r = list(p.minimum_rotated_rectangle.exterior.coords)
+    if len(r) < 5: return None
+    a, b, c = r[0], r[1], r[2]
+    l1, l2 = math.dist(a, b), math.dist(b, c)
+    ang = math.atan2(b[1] - a[1], b[0] - a[0]); w, d = l1, l2
+    while ang > math.pi / 4: ang -= math.pi / 2; w, d = d, w
+    while ang <= -math.pi / 4: ang += math.pi / 2; w, d = d, w
+    ce = p.minimum_rotated_rectangle.centroid
+    return ce.x, ce.y, w, d, ang
+
+def rect(cx, cz, w, d, ang):
+    c, s = math.cos(ang), math.sin(ang)
+    return Polygon([(cx + x * c - z * s, cz + x * s + z * c) for x, z in ((-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2))])
+
+
+def build(raw, bbox, origin, out, seed, city):
+    C = City(raw, bbox, origin, seed, city); rng = C.rng
+    R, A, B, X = C.load('roads.json'), C.load('areas.json'), C.load('buildings.json'), C.load('extra.json')
+    print('raw', len(R), len(A), len(B), len(X))
+
+    # ---------------------------------------------------------------- areas
+    area = collections.defaultdict(list)
+    wlines = []
+    for e in A + X:
+        t = e['tags']
+        if e['type'] == 'node': continue
+        if t.get('waterway') in ('river', 'stream', 'canal', 'drain', 'ditch') and t.get('tunnel') is None and e['type'] == 'way':
+            l = C.line(e['geometry'])
+            if len(l) > 1: wlines.append((LineString(l), {'river': 9, 'canal': 7, 'stream': 3.5}.get(t['waterway'], 2)))
+            continue
+        p = C.poly(e)
+        if p is None: continue
+        p = p.intersection(C.ext)
+        if p.is_empty: continue
+        lu, le, na, am = t.get('landuse'), t.get('leisure'), t.get('natural'), t.get('amenity')
+        nm = t.get('name', '')
+        rec = (p, nm, t, e['id'])
+        if am == 'fuel': area['industrial'].append((p.buffer(3), '', t, e['id']))          # paved forecourt, pumps come from build_street.py
+        elif e['id'] in (763375589, 552864093, 416438446, 1381196632): area['themepark'].append(rec)          # tobacco works arts park; amusement park tagged as a playground
+        elif na == 'water' or lu in ('reservoir', 'basin'): area['water'].append(rec)
+        elif lu == 'salt_pond': area['salt'].append(rec)
+        elif lu == 'residential': area['residential'].append(rec)
+        elif lu in ('industrial', 'garages'): area['industrial'].append(rec)
+        elif lu == 'commercial': area['commercial'].append(rec)
+        elif lu == 'retail' or am == 'marketplace': area['retail'].append(rec)
+        elif lu == 'construction': area['construction'].append(rec)
+        elif lu == 'military' or t.get('aeroway') == 'aerodrome': area['closed'].append(rec)
+        elif lu == 'railway': area['railway'].append(rec)
+        elif lu in ('forest',) or na in ('wood',): area['wood'].append(rec)
+        elif le in ('park', 'garden') or lu in ('grass', 'cemetery', 'flowerbed', 'religious') or na == 'scrub': area['park'].append(rec)
+        elif le == 'pitch' or le == 'schoolyard': area['pitch'].append(rec)
+        elif le == 'track': area['track'].append(rec)
+        elif am == 'parking' or t.get('amenity') == 'parking_space': area['parking'].append(rec)
+        elif am in ('school', 'kindergarten', 'college', 'university'): area['school'].append(rec)
+        elif am in ('hospital',): area['hospital'].append(rec)
+        elif t.get('place') == 'square' or t.get('highway') == 'pedestrian': area['plaza'].append(rec)
+        elif t.get('aeroway') in ('apron',): area['apron'].append(rec)
+        elif t.get('tourism') == 'theme_park': area['themepark'].append(rec)
+    for e in R:   # pedestrian areas
+        t = e['tags']
+        if t.get('area') == 'yes' or (t.get('highway') == 'pedestrian' and e['geometry'][0] == e['geometry'][-1] and len(e['geometry']) > 5):
+            p = C.poly(e)
+            if p is not None and p.area > 60: area['plaza'].append((p.intersection(C.ext), t.get('name', ''), t, e['id']))
+    if city:                       # substations: paved yards, equipment comes from build_street.py
+        for e in C.load('extra.json'):
+            t = e.get('tags', {}); p = C.poly(e) if t.get('power') == 'substation' and not t.get('building') and e.get('geometry') else None
+            if p is not None and p.area > 700 and C.ext.contains(p): area['industrial'].append((p, '', t, e['id']))
+        for e in C.load('pois.json'):
+            if e.get('tags', {}).get('amenity') == 'fuel' and 'lon' in e:
+                p = Point((e['lon'] - 119.125) * 89240, -(e['lat'] - 36.7075) * 110977).buffer(24)
+                if C.ext.contains(p): area['industrial'].append((p, '', e['tags'], e['id']))
+    clear = Polygon()
+    if city:      # forecourts of the hand-built landmarks: paved, and free of guessed trees
+        fc = lambda *r: rect(*r)
+        court = [fc(-1027.5, 7371.5, 96, 58, 1.296), fc(-4157.4, -1486, 16, 26, .055), fc(-2325, -835.5, 26, 22, .02), fc(-5300, -2676, 25, 52, .02), fc(4738, -1385, 40, 70, .05),
+                 fc(7224.5, -1631, 128, 118, 0), fc(7224, -1497, 60, 26, 0), fc(-2620.4, -742, 28, 12, .04), fc(-711, 5350, 40, 24, -.27)]
+        for q0 in court: area['plaza'].append((q0, '', {}, 0))
+        clear = make(unary_union([q0.buffer(5) for q0 in court] + [fc(-2700, -481, 20, 36, 0), fc(-2045, -66, 26, 60, 0), fc(180, 5325, 60, 22, 0), fc(7224.5, -1624, 226, 232, 0), fc(-2619.5, -791, 30, 118, .04), fc(-739.6, 5250, 88, 196, -.27), fc(-828, 5232, 40, 40, -.27), fc(-687, 5210, 34, 24, -.27), Point(-2308, 3290).buffer(39),
+                 fc(-2034.7, 724, 54, 66, .353), fc(-2063, 710, 12, 100, .353), fc(-2021, 682, 26, 18, .353), fc(-2001.7, 725.4, 20, 34, .353), fc(-2026.3, 767.5, 22, 20, .353), fc(-2064, 780, 22, 28, .353), box(11900, 4200, 12047, 4960), fc(-2447, -738.9, 112, 10, .038), box(-2822, 1050, -2784, 1074)] + [Point(x, z).buffer(13) for x, z in ((174, 660), (4211, 4219), (-1909, -2560), (-174, -1903), (7103, -48), (2490, 6186), (7216, -7521), (7101, -7519))]))
+    print({k: len(v) for k, v in area.items()})
+
+    def U(k): return make(unary_union([r[0] for r in area[k]])) if area[k] else Polygon()
+    wpoly = U('water')
+    wl = [l.buffer(w, cap_style=2) for l, w in wlines]
+    # keep line-buffer water only where no polygon already covers the river
+    water = make(unary_union([wpoly] + [b.difference(wpoly.buffer(25)) for b in wl])).intersection(C.ext)
+    water = make(water.buffer(1.0).buffer(-1.0).simplify(0.6))
+    water = unary_union([p for p in polys(water) if p.area > 60])
+    water_near = water.buffer(3)
+    pw = prep(water_near)
+
+    # ---------------------------------------------------------------- roads
+    ways = []
+    for e in R:
+        t = e['tags']; h = t.get('highway')
+        l = C.line(e['geometry'])
+        if len(l) < 2 or t.get('area') == 'yes': continue
+        if h in ('proposed', 'elevator', 'rest_area', 'services', None): continue
+        if t.get('tunnel') and h not in ('trunk', 'primary', 'secondary'): continue
+        ways.append(dict(id=e['id'], h=h, l=l, t=t, one=t.get('oneway') in ('yes', '1', 'true') or h in ('motorway',),
+                         br=t.get('bridge') not in (None, 'no'), tun=bool(t.get('tunnel')), layer=int(t.get('layer', '0').split(';')[0] or 0)))
+    rails = [dict(l=C.line(e['geometry']), t=e['tags'], br=e['tags'].get('bridge') not in (None, 'no')) for e in R if e['tags'].get('railway') in ('rail', 'disused') and len(e['geometry']) > 1]
+    for w in ways:
+        cl = ROAD_W.get(w['h'])
+        if cl:
+            wd = cl[0] if w['one'] else cl[1]
+            try: n = int(w['t'].get('lanes', '0'))
+            except ValueError: n = 0
+            if n and w['h'] in MAJOR: wd = max(6.5, n * 3.5 + 1.5)
+            w['w'] = wd; w['sw'] = cl[2]
+        else: w['w'] = PATHS.get(w['h'], 3); w['sw'] = 0
+
+    # bridges: flat river crossing, or raised over a road / railway?
+    veh = [w for w in ways if w['h'] in ROAD_W]
+    major_ls = [(w, LineString(w['l'])) for w in veh if w['h'] in MAJOR or w['h'] in ('residential', 'unclassified')]
+    rail_ls = [LineString(r['l']) for r in rails]
+    under_tree = STRtree([l for _, l in major_ls]); rail_tree = STRtree(rail_ls) if rail_ls else None
+    H = {}
+    def key(p): return (round(p[0], 1), round(p[1], 1))
+    for w in veh:
+        if not w['br'] or w['tun']: continue
+        ls = LineString(w['l']); lay = max(1, w['layer'])
+        over = rail_tree is not None and any(rail_ls[i].crosses(ls) for i in rail_tree.query(ls))
+        if not over:
+            for i in under_tree.query(ls):
+                o, ol = major_ls[i]
+                if o is not w and o['layer'] < lay and not o['br'] and ol.crosses(ls): over = True; break
+        if not over and lay < 2 and (pw.intersects(ls)): w['river'] = True; continue
+        if not over and lay < 2: w['river'] = pw.intersects(ls); 
+        if over or lay >= 2 or w['h'] in ('motorway', 'trunk', 'trunk_link', 'motorway_link'):
+            w['river'] = False
+            z = 7.0 * min(lay, 2)
+            for p in w['l']: H[key(p)] = max(H.get(key(p), 0), z)
+    # ramps: spread height along connected roads at 4 percent
+    adj = collections.defaultdict(list)
+    for w in veh:
+        if w['tun'] or w['h'] in ('service', 'track', 'residential', 'living_street'): continue
+        for a, b in zip(w['l'], w['l'][1:]):
+            d = math.dist(a, b); ka, kb = key(a), key(b); adj[ka].append((kb, d)); adj[kb].append((ka, d))
+    slope = 0.042
+    pqh = [(-h, k) for k, h in H.items()]; heapq.heapify(pqh)
+    while pqh:
+        h, k = heapq.heappop(pqh); h = -h
+        if h < H.get(k, 0) - 1e-6: continue
+        for k2, d in adj[k]:
+            n = h - d * slope
+            if n > 0.05 and n > H.get(k2, 0) + 1e-6: H[k2] = n; heapq.heappush(pqh, (-n, k2))
+    def densify(l, step=12):
+        o = []
+        for a, b in zip(l, l[1:]):
+            n = max(1, int(math.dist(a, b) / step)); ha, hb = H.get(key(a), 0), H.get(key(b), 0)
+            for i in range(n):
+                f = i / n; hh = ha + (hb - ha) * f
+                if ha == 0 or hb == 0:   # ramp foot inside a long segment
+                    d = math.dist(a, b); hh = max(0, ha - d * f * slope, hb - d * (1 - f) * slope)
+                o.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, hh))
+        o.append((l[-1][0], l[-1][1], H.get(key(l[-1]), 0))); return o
+    raised, flat = [], []
+    for w in ways:
+        if w['tun']: continue
+        if w in veh and any(H.get(key(p), 0) > 0 for p in w['l']):
+            d = densify(w['l']); run = [d[0]]; up = d[0][2] > 0.35 or d[1][2] > 0.35
+            for p, n in zip(d, d[1:]):
+                nup = max(p[2], n[2]) > 0.35
+                if nup != up:
+                    (raised if up else flat).append((w, run)); run = [p]; up = nup
+                run.append(n)
+            (raised if up else flat).append((w, run))
+        else: flat.append((w, [(p[0], p[1], 0) for p in w['l']]))
+    print('raised pieces', len(raised), 'flat', len(flat))
+
+    def buf(it, extra=0): return [LineString([(p[0], p[1]) for p in l]).buffer(w['w'] / 2 + extra, cap_style=1 if extra == 0 else 2, join_style=1, quad_segs=3) for w, l in it if len(l) > 1]
+    fv = [x for x in flat if x[0]['h'] in ROAD_W]
+    maj = [x for x in fv if x[0]['h'] in MAJOR]; mino = [x for x in fv if x[0]['h'] not in MAJOR]
+    asphalt = make(unary_union(buf(fv))); major_u = make(unary_union(buf(maj)))
+    walks = make(unary_union([LineString([(p[0], p[1]) for p in l]).buffer(w['w'] / 2 + w['sw'], cap_style=2, quad_segs=3) for w, l in fv if w['sw'] and len(l) > 1]))
+    median = make(major_u.buffer(5.5, quad_segs=2).buffer(-5.7, quad_segs=2)).difference(asphalt.buffer(0.4))
+    median = unary_union([p for p in polys(median) if p.area > 40])
+    pav = make(unary_union([LineString(w['l']).buffer(w['w'] / 2, cap_style=1, quad_segs=2) for w in ways if w['h'] in PATHS and not w['tun']]))
+    raised_u = make(unary_union(buf(raised, 1))) if raised else Polygon()
+    railbed = make(unary_union([LineString(r['l']).buffer(2.7, cap_style=2, quad_segs=2) for r in rails])) if rails else Polygon()
+    roads_all = make(unary_union([walks, asphalt, raised_u, railbed.buffer(4)]))
+    print('road unions ok')
+
+    # ---------------------------------------------------------------- mapped buildings
+    zones = [(r[0], k) for k in ('residential', 'industrial', 'commercial', 'retail', 'school', 'hospital', 'construction') for r in area[k]]
+    ztree = STRtree([z[0] for z in zones]) if zones else None
+    def zone_at(pt):
+        ks = {zones[i][1] for i in ztree.query(pt) if zones[i][0].contains(pt)} if ztree else set()
+        for k in ('school', 'hospital', 'industrial', 'commercial', 'retail', 'residential', 'construction'):
+            if k in ks: return k
+    blds, bpolys = [], []
+    stats = collections.Counter()
+    museum_ground = [r[0] for r in [] ]
+    for e in A:
+        if e['id'] == 345563237: museum_ground.append(C.poly(e))
+    for e in B:
+        t = e['tags']; nm = t.get('name', '')
+        p = C.poly(e)
+        if p is None: continue
+        ps = polys(p); 
+        if t.get('building') in ('no', 'ruins') and p.area > 3000: continue
+        for pp in ps:
+            if pp.area < 8 or not C.ext.contains(pp.centroid): continue
+            if e['id'] in SKIP or (museum_ground and museum_ground[0].contains(pp.centroid)):
+                bpolys.append(pp); continue
+            pp = make(pp.simplify(0.25)); 
+            if pp.geom_type != 'Polygon': continue
+            c = pp.centroid; z = zone_at(c); bt = t.get('building', 'yes'); a = pp.area; ob = obb(pp)
+            if ob is None: continue
+            depth, length = min(ob[2], ob[3]), max(ob[2], ob[3]); r = h01(e['id'])
+            src = 'e'; ht = None; core = math.hypot(c.x, c.y) < 5000
+            style = 'office'
+            if any(k in nm for k in HISTORIC): style = 'historic'; ht = 6.5 if '阁' not in nm and '楼' not in nm else 10
+            elif bt in ('industrial', 'warehouse') or z == 'industrial':
+                style = 'shed' if a > 900 or bt == 'warehouse' else 'plain'; ht = 9 + 5 * r if style == 'shed' else 12 + 4 * int(r * 3)
+            elif bt in ('apartments', 'residential', 'dormitory', 'house', 'terrace') or z == 'residential':
+                if a < 70: style, ht = 'plain', 3.6
+                elif depth < 14.6 and bt != 'apartments' or bt == 'dormitory': style, ht = 'walkup', 2.9 * (5 + int(r * 2)) + 1.2
+                elif a > 3200: style, ht = 'retail', 12 + 6 * r
+                else:
+                    style = 'tower' if (length < 75 and (a > 330) and r > .3) else 'walkup'
+                    ht = 2.95 * (11 + int(r * 22)) if style == 'tower' else 18.6
+                if bt == 'terrace': style, ht = 'village', 5.5
+            elif bt in ('school', 'college', 'university', 'kindergarten') or z == 'school': style, ht = 'school', 3.7 * (4 + int(r * 2.4)) if a > 250 else 4.5
+            elif bt == 'hospital' or z == 'hospital':
+                style = 'school'; ht = 48 if ('住院' in nm or '病房' in nm or '外科' in nm) else 16 + 10 * r
+            elif bt == 'retail' or t.get('shop') or z == 'retail': style, ht = 'retail', 11 + 9 * r
+            elif bt in ('stadium', 'grandstand'): style, ht = 'school', 16
+            elif bt == 'carport' or bt == 'garage': style, ht = 'plain', 3.2
+            elif '大厦' in nm or bt == 'office': style, ht = ('glass' if r > .5 else 'office'), 42 + 34 * h01(e['id'], 'x')
+            elif a < 90: style, ht = 'plain', 3.8
+            elif a > 3500: style, ht = ('retail', 14 + 8 * r) if core else ('shed', 10 + 4 * r)
+            elif bt == 'commercial' or z == 'commercial': style, ht = ('office' if r < .6 else 'glass'), 16 + 44 * h01(e['id'], 'c') * (1 if a < 2200 else .4)
+            else: style, ht = ('office' if r < .5 else 'walkup'), 3.3 * (4 + int(r * 5))
+            if t.get('building:levels'):
+                try:
+                    n = max(int(float(v)) for v in t['building:levels'].replace(',', ';').replace('-', ';').split(';') if v); src = 'd'
+                    ht = max(3.5, n * (2.95 if style in ('walkup', 'tower') else 3.6) + 1)
+                    if style == 'walkup' and n > 9: style = 'tower'
+                except ValueError: pass
+            if nm in NAMED: ht, src = NAMED[nm]; style = style if style != 'walkup' else 'office'
+            if t.get('height'):
+                try: ht = float(t['height'].replace('m', '').strip()); src = 'd'
+                except ValueError: pass
+            if nm.endswith('大厦') and h01(nm) > .45 and style == 'office': style = 'glass'
+            if '水印公寓' in nm or '公寓' in nm and ht > 30: style = 'tower'
+            if '万达中心' in nm: style = 'glass'
+            if e['id'] in BY_ID: style, ht, src = BY_ID[e['id']]
+            if city and 7900 < c.x < 8250 and -5900 < c.y < -5450: style, ht = 'historic', 5.6
+            if city and 2560 < c.x < 3080 and 565 < c.y < 715: style, ht = 'plain', 7      # raised walkways of the culture centre
+            if city and -2965 < c.x < -2775 and 1060 < c.y < 1165: style, ht = 'plain', 4.2      # low arcades on the station square
+            if city and -2480 < c.x < -2140 and -890 < c.y < -585: style, ht = 'historic', min(ht, 9.5)   # rebuilt old quarter round Shihu Garden
+            stats[style, src] += 1
+            ring = [list(pp.exterior.coords)[:-1]] + [list(i.coords)[:-1] for i in pp.interiors if Polygon(i).area > 25]
+            # exterior counter-clockwise as seen from above in (x, z), holes reversed
+            ring[0] = orient(ring[0], True); ring[1:] = [orient(i, False) for i in ring[1:]]
+            blds.append((style, round(ht, 1), src, nm if len(nm) > 2 else '', ring, e['id'])); bpolys.append(pp)
+    print('mapped buildings', len(blds), stats)
+    btree = STRtree(bpolys) if bpolys else None
+
+    # ---------------------------------------------------------------- blocks and infill
+    parkU, woodU, pitchU, plazaU, parkingU, railU, closedU = [U(k) for k in ('park', 'wood', 'pitch', 'plaza', 'parking', 'railway', 'closed')]
+    themeU, trackU, apronU, saltU = U('themepark'), U('track'), U('apron'), U('salt')
+    bU = make(unary_union([b.buffer(9) for b in bpolys])) if bpolys else Polygon()
+    block_out = make(unary_union([roads_all, water.buffer(9), parkU, woodU, pitchU.buffer(4), trackU.buffer(3), plazaU, railU, closedU, themeU, bU, saltU]))
+    if city:   # the old quarter is tagged as a theme park; it gets houses, not rides
+        themeU = make(themeU.difference(box(-2490, -900, -2120, -570))); block_out = make(unary_union([roads_all, water.buffer(9), parkU, woodU, pitchU.buffer(4), trackU.buffer(3), plazaU, railU, closedU, themeU, bU, saltU]))
+    if city:   # keep hand-modelled precincts clear
+        block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2300, -1110, 2800, -370),
+                                      box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
+                                      box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700)]))
+    infill, extras = [], []   # infill: (style, cx, cz, w, d, ang, h)
+    taken = []
+    INF = collections.Counter()
+
+    def rows(avail, ang, w, d, h, gap, side, style, jitter=0, keep=1.0, cap=9999):
+        """lay rows of w x d slabs across a polygon"""
+        n = 0
+        for part in polys(avail):
+            if part.area < w * d * 1.4: continue
+            c = part.centroid; rp = affinity.rotate(part, -math.degrees(ang), origin=(c.x, c.y)); x0, z0, x1, z1 = rp.bounds; pr = prep(part)
+            nz = int((z1 - z0) // (d + gap)); nx = int((x1 - x0) // (w + side))
+            if nz < 1 or nx < 1: nz, nx = max(1, nz), max(1, nx)
+            oz = ((z1 - z0) - nz * (d + gap) + gap) / 2; ox = ((x1 - x0) - nx * (w + side) + side) / 2
+            for j in range(nz):
+                for i in range(nx):
+                    if rng.random() > keep: continue
+                    px = x0 + ox + i * (w + side) + w / 2 - c.x; pz = z0 + oz + j * (d + gap) + d / 2 - c.y
+                    cx = c.x + px * math.cos(ang) - pz * math.sin(ang); cz = c.y + px * math.sin(ang) + pz * math.cos(ang)
+                    r = rect(cx, cz, w, d, ang)
+                    if not pr.contains(r):
+                        # try a half-length slab before giving up
+                        ok = False
+                        for f in (-.25, .25):
+                            hx, hz = cx + f * w * math.cos(ang), cz + f * w * math.sin(ang); r2 = rect(hx, hz, w / 2, d, ang)
+                            if w / 2 >= 14 and pr.contains(r2): infill.append((style, hx, hz, w / 2, d, ang, h + jitter * rng.randint(0, 2))); taken.append(r2); n += 1; ok = True; break
+                        continue
+                    infill.append((style, cx, cz, w, d, ang, h + jitter * rng.randint(0, 2))); taken.append(r); n += 1
+                    if n >= cap: return n
+        return n
+
+    def shape(p):
+        o = obb(p)
+        return o[4] if o and abs(o[4]) < math.radians(24) else 0.0
+
+    def housing(p, nm, ident):
+        av = make(p.difference(block_out)).buffer(-3.5)
+        if av.is_empty or av.area < 500: return
+        c = p.centroid; dist = math.hypot(c.x + 200, c.y); r = h01(ident, nm); ang = shape(p)
+        old = any(k in nm for k in ('宿舍', '公寓区', '家属', '社区')) or r < (.62 if dist < 3500 else .34)
+        if '村' in nm: village(p); return
+        if '花园' in nm or '名都' in nm or '豪庭' in nm or '国际' in nm or '府' in nm: old = r < .2
+        if '别墅' in nm: rows(av, ang, 14, 11, 8.5, 12, 9, 'villa'); return
+        if old:
+            fl = 5 if h01(ident, 'f') < .35 else 6; u = 3 + int(h01(ident, 'u') * 3)
+            n = rows(av, ang, 15.5 * u, 11.5, fl * 2.9 + 1.2, 19 + 3 * h01(ident, 'g'), 9, 'walkup', keep=.97)
+        else:
+            t = h01(ident, 't')
+            if t < .3: n = rows(av, ang, 46, 14, 11 * 2.95 + 1, 29, 14, 'tower', jitter=0, keep=.95)
+            elif t < .72: n = rows(av, ang, 42 if t < .5 else 34, 15.5, 2.95 * (18 + int(t * 14)) + 1, 40, 19, 'tower', jitter=2.95 * 2, keep=.92)
+            else: n = rows(av, ang, 31, 17.5, 2.95 * (27 + int(t * 7)) + 1, 47, 27, 'tower', jitter=2.95, keep=.9)
+        INF['res'] += n
+
+    def village(p):
+        av = make(p.difference(block_out)).buffer(-2)
+        INF['village'] += rows(av, shape(p), 13, 6.2, 3.4, 8.8, 1.6, 'village', keep=.9)
+
+    def commercial(p, nm, ident, tall=1.0):
+        av = make(p.difference(block_out)).buffer(-5)
+        for part in polys(av):
+            if part.area < 500: continue
+            ang = shape(part); r = h01(ident, part.area)
+            k = rows(part, ang, 38, 24, (30 + 50 * r) * tall, 24, 20, 'glass' if r > .55 else 'office', jitter=8, keep=.72)
+            if not k: rows(part, ang, 22, 15, 16 + 12 * r, 14, 10, 'office', keep=.9)
+            INF['com'] += k
+
+    def industrial(p, ident):
+        av = make(p.difference(block_out)).buffer(-7)
+        for part in polys(av):
+            if part.area < 900: continue
+            r = h01(ident, part.area); ang = shape(part)
+            w, d = (92, 46) if part.area > 26000 else ((62, 30) if part.area > 8000 else (34, 18))
+            k = rows(part, ang, w, d, 9 + 4 * r, 15, 14, 'shed', keep=.86); INF['ind'] += k
+
+    for k in ('residential',):
+        for p, nm, t, i in area[k]:
+            for pp in polys(p):
+                inside = sum(bpolys[j].area for j in btree.query(pp) if pp.contains(bpolys[j].centroid)) if btree else 0
+                if inside > .07 * pp.area: continue
+                housing(pp, nm, i)
+    for p, nm, t, i in area['commercial']:
+        if i == 1381196633:            # shopping lanes beside the City God Temple: low, grey-tiled
+            for pp in polys(p): INF['com'] += rows(pp, .045, 21, 9, 7.6, 3.5, 5.5, 'historic', keep=1)
+            continue
+        for pp in polys(p):
+            if btree and sum(bpolys[j].area for j in btree.query(pp) if pp.contains(bpolys[j].centroid)) > .12 * pp.area: continue
+            commercial(pp, nm, i)
+    for p, nm, t, i in area['retail']:
+        for pp in polys(p):
+            av = make(pp.difference(block_out)).buffer(-5); INF['ret'] += rows(av, shape(pp), 48, 26, 13, 16, 12, 'retail', keep=.85)
+    for p, nm, t, i in area['industrial']:
+        if i == 410844529 or t.get('power') == 'substation' or t.get('amenity') == 'fuel': continue          # the power station is built by hand
+        for pp in polys(p):
+            if btree and sum(bpolys[j].area for j in btree.query(pp) if pp.contains(bpolys[j].centroid)) > .12 * pp.area: continue
+            industrial(pp, i)
+    for p, nm, t, i in area['school'] + area['hospital']:
+        for pp in polys(p):
+            if btree and sum(bpolys[j].area for j in btree.query(pp) if pp.contains(bpolys[j].centroid)) > .05 * pp.area: continue
+            av = make(pp.difference(block_out)).buffer(-6); INF['sch'] += rows(av, shape(pp), 58, 13, 18.5, 26, 16, 'school', keep=.8, cap=7)
+    cranes = []
+    for p, nm, t, i in area['construction']:
+        for pp in polys(p):
+            if h01(i, 'c') > .42 or pp.area < 6000: continue
+            av = make(pp.difference(block_out)).buffer(-8); n0 = len(infill)
+            rows(av, shape(pp), 34, 16, 2.95 * (6 + int(h01(i, 'h') * 20)), 42, 24, 'site', jitter=2.95 * 3, keep=.75, cap=10)
+            for b in infill[n0:][::3]: cranes.append((b[1] + 17, b[2] + 14, b[6] + 22, h01(b[1]) * 6.28))
+    print('zoned infill', len(infill), INF)
+
+    if city:       # courtyard houses in the old quarter, which the map leaves blank
+        for e in A:
+            if e['type'] == 'way' and e['tags'].get('name') == '十笏园文化街区':
+                av = make(Polygon(C.line(e['geometry'])).difference(block_out)).buffer(-3); n0 = len(infill)
+                rows(av, math.radians(4.2), 15, 7.2, 4.6, 6.4, 2.6, 'historic', keep=.97); INF['old'] += len(infill) - n0
+
+    # blocks with no land use: villages, unnamed inner-city housing, or fields
+    known = make(unary_union([r[0] for k in ('residential', 'industrial', 'commercial', 'retail', 'construction', 'school', 'hospital', 'closed', 'park', 'wood', 'plaza', 'railway', 'themepark', 'salt') for r in area[k]] + [water]))
+    small = [LineString(w['l']) for w in ways if w['h'] in ('residential', 'unclassified', 'service', 'living_street', 'footway', 'path')]
+    gap = make(C.ext.difference(unary_union([known, roads_all, bU])))
+    urban_known = [r[0] for k in ('residential', 'commercial', 'retail', 'school', 'hospital') for r in area[k]]
+    core_env = make(unary_union(urban_known).buffer(170, quad_segs=2).buffer(-170, quad_segs=2)) if urban_known else Polygon()
+    stree = STRtree(small) if small else None
+    village_z, urban_z = [], []
+    minor_env = make(unary_union([l.buffer(38, quad_segs=1) for l in small if not known.contains(l.centroid)]).buffer(20, quad_segs=1).buffer(-34, quad_segs=1)) if small and city else Polygon()
+    pc = prep(core_env)
+    for part in polys(gap.buffer(-1)):
+        if part.area < 700: continue
+        c = part.representative_point(); inner = city and -3700 < c.x < 5400 and -3000 < c.y < 2600
+        if inner and part.area < 420000 and (pc.contains(c) or part.area < 160000): urban_z.append(part)
+        else:
+            v = make(part.intersection(minor_env))
+            for vp in polys(v):
+                if vp.area > 2500: village_z.append(vp)
+    for n, p in enumerate(urban_z):
+        r = h01(n, round(p.area)); c = p.centroid
+        west = c.x < -1000 and c.y > 0     # old quarter south-west of the river is mostly low
+        if west and r < .5: village(p)
+        elif r < .8: housing(p, '社区' if r < .6 else '', 'z%d' % n)
+        else: commercial(p, '', 'z%d' % n, .8)
+    for p in village_z: village(p)
+    print('with unzoned infill', len(infill), INF, 'villages', len(village_z), 'urban blocks', len(urban_z))
+
+    # drop anything that still touches a mapped building or an earlier infill block
+    kept, ktree = [], STRtree(taken)
+    dead = set()
+    for i, r in enumerate(taken):
+        if i in dead: continue
+        for j in ktree.query(r):
+            if j > i and j not in dead and taken[j].intersects(r): dead.add(int(j))
+    assert len(taken) == len(infill)
+    infill = [b for i, b in enumerate(infill) if i not in dead]; taken = [b for i, b in enumerate(taken) if i not in dead]
+    print('infill after overlap check', len(infill), 'dropped', len(dead))
+
+    # ---------------------------------------------------------------- vegetation
+    solid = [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
+    open_pav = box(2600, 185, 2925, 470).union(Point(-1455, 222).buffer(72)).union(box(-1790, -100, -1712, -40)) if city else Polygon()
+    stree2 = STRtree(solid); hard = make(unary_union([open_pav, box(-2316, -818, -2230, -738) if city else Polygon(), asphalt, raised_u.buffer(2), railbed.buffer(2), water.buffer(1), pav, pitchU, trackU, plazaU]))
+    hparts = []
+    for tx in range(int(C.x0 // TILE), int(C.x1 // TILE) + 1):
+        for tz in range(int(C.z0 // TILE), int(C.z1 // TILE) + 1): hparts.append(box(tx * TILE, tz * TILE, (tx + 1) * TILE, (tz + 1) * TILE).intersection(hard))
+    ht = STRtree(hparts); hprep = [prep(h) for h in hparts]
+    trees = []
+    def free(x, z):
+        p = Point(x, z)
+        if any(solid[i].contains(p) for i in stree2.query(p)): return False
+        return not any(hprep[i].contains(p) for i in ht.query(p))
+    def scatter(p, per, kind, cap=100000):
+        x0, z0, x1, z1 = p.bounds; n = min(cap, int(p.area / per)); pr = prep(p); k = 0
+        for _ in range(int(n * (x1 - x0) * (z1 - z0) / max(p.area, 1)) + 1):
+            x, z = rng.uniform(x0, x1), rng.uniform(z0, z1)
+            if pr.contains(Point(x, z)) and free(x, z): trees.append((x, z, kind if kind != 9 else (1 if rng.random() < .25 else (3 if rng.random() < .12 else 0)))); k += 1
+            if k >= n: break
+    def cd(p): c = p.centroid; return math.hypot(c.x, c.y)
+    for p, nm, t, i in area['park']:
+        for pp in polys(p):
+            if t.get('natural') == 'scrub': scatter(pp, 900, 2)
+            else: scatter(pp, 105 if cd(pp) < 4200 else 210, 9, 2600)
+    for p, *_ in area['wood']:
+        for pp in polys(p): scatter(pp, 130, 9, 1500)
+    np_ = len(trees)
+    for p, nm, t, i in area['residential']:
+        for pp in polys(p): scatter(pp, 330 if cd(pp) < 4500 else 620, 0, 220)
+    for k in ('school', 'hospital', 'commercial', 'themepark'):
+        for p, *_ in area[k]:
+            for pp in polys(p): scatter(pp, 300 if k != 'themepark' else 85, 0 if k != 'themepark' else 9, 400 if k != 'themepark' else 1700)
+    for p in village_z: scatter(p, 420, 0, 120)
+    nr = len(trees)
+    for w, l in maj + [x for x in mino if x[0]['h'] in ('residential', 'unclassified')]:
+        if w['h'].endswith('_link') or w['h'] == 'motorway' or len(l) < 2: continue
+        ls = LineString([(p[0], p[1]) for p in l]); c = ls.centroid; far = math.hypot(c.x, c.y) > 5200
+        step = {'primary': 11, 'trunk': 12, 'secondary': 11, 'tertiary': 13}.get(w['h'], 24) * (2.1 if far else 1)
+        for side in ((1,) if w['one'] else (1, -1)):
+            off = w['w'] / 2 + max(1.4, w['sw'] * .45); d = step / 2
+            while d < ls.length:
+                a, b = ls.interpolate(d), ls.interpolate(min(ls.length, d + 1)); L = max(1e-6, math.dist((a.x, a.y), (b.x, b.y)))
+                nx, nz = -(b.y - a.y) / L, (b.x - a.x) / L     # right-hand side when x east, z south
+                x, z = a.x + nx * off * side, a.y + nz * off * side
+                if C.ext.contains(Point(x, z)) and free(x, z): trees.append((x, z, 0 if h01(w['t'].get('name', w['h'])) < .62 else 2))
+                d += step
+    for e in X:
+        if e['type'] == 'node' and e['tags'].get('natural') == 'tree': trees.append((*C.pt(e['lat'], e['lon']), 0))
+    if not clear.is_empty: cp = prep(clear); trees = [t for t in trees if not cp.contains(Point(t[0], t[1]))]
+    print('trees park', np_, 'yards', nr - np_, 'street', len(trees) - nr)
+
+    # ---------------------------------------------------------------- ground tiles, painted in this order
+    base = C.ext.difference(water)
+    allres = make(unary_union([U('residential'), U('school'), U('hospital')] + [p for p in urban_z]))
+    allvil = make(unary_union(village_z)) if village_z else Polygon()
+    allcom = make(unary_union([U('commercial'), U('retail')]))
+    inner_green = box(-3700, -3000, 5400, 2600).difference(water) if city else Polygon()
+    def pset(p): return p.difference(water) if not p.is_empty else p
+    marked = [(p, t) for p, nm, t, i in area['pitch']]
+    green_p = make(unary_union([p for p, t in marked if t.get('sport', '') in ('soccer', 'football', 'multi', '', 'athletics')] or [Polygon()]))
+    court_p = make(unary_union([p for p, t in marked if t.get('sport', '') not in ('soccer', 'football', 'multi', '', 'athletics')] or [Polygon()]))
+    runway = make(unary_union([LineString(C.line(e['geometry'])).buffer(23 if e['tags']['aeroway'] == 'runway' else 9, cap_style=2) for e in X if e['type'] == 'way' and e['tags'].get('aeroway') in ('runway', 'taxiway')] or [Polygon()]))
+    layers = [('farm', base), ('grass', inner_green), ('village', pset(allvil)), ('courtyard', pset(allres)), ('industrial', pset(U('industrial'))), ('urban', pset(allcom)), ('courtyard', pset(themeU)), ('earth', pset(U('construction'))),
+              ('grass', pset(closedU)), ('ballast', pset(railU)), ('grass', pset(make(unary_union([parkU, woodU])))), ('salt', pset(saltU)),
+              ('runway', make(unary_union([apronU, runway]))), ('parking', pset(parkingU)), ('walk', walks), ('plaza', plazaU), ('walk', pav), ('track', trackU), ('pitch', green_p), ('court', court_p),
+              ('median', median.difference(water)), ('asphalt', asphalt), ('ballast', railbed)]
+    if city: layers.insert(15, ('plaza', box(2600, 185, 2925, 470).union(box(-1790, -100, -1712, -40)).union(Point(-1455, 222).buffer(72)).union(box(-1500, 300, -1330, 385))))
+    ground = []
+    for tx in range(math.floor(C.x0 / TILE), math.floor(C.x1 / TILE) + 1):
+        for tz in range(math.floor(C.z0 / TILE), math.floor(C.z1 / TILE) + 1):
+            tb = box(tx * TILE, tz * TILE, (tx + 1) * TILE, (tz + 1) * TILE); L = []
+            for name, g in layers:
+                if g.is_empty: continue
+                vs, ix, nv = [], [], 0
+                for p in polys(shapely.clip_by_rect(g, *tb.bounds)):
+                    p = make(p.simplify(0.25))
+                    for pp in polys(p):
+                        if pp.area < 1.5: continue
+                        v, i = tri(pp)
+                        if len(i) == 0: continue
+                        for a in v: vs += [q(a[0] - tx * TILE), q(a[1] - tz * TILE)]
+                        ix += [int(k) + nv for k in i]; nv += len(v)
+                if ix: L.append([K[name], vs, ix])
+            if L: ground.append([tx, tz, L])
+    print('ground tiles', len(ground), 'verts', sum(len(l[1]) // 2 for g in ground for l in g[2]))
+
+    # ---------------------------------------------------------------- lane marks and crossings
+    nodes = collections.defaultdict(set); npos = {}
+    for w in veh:
+        if w['h'] not in MAJOR or w['tun'] or w['h'].endswith('_link'): continue
+        for p in w['l']: nodes[key(p)].add(w['t'].get('name') or w['id']); npos[key(p)] = (p, max(w['w'], npos.get(key(p), (0, 0))[1]))
+    xs = [Point(npos[k][0]).buffer(npos[k][1] * .75 + 7, quad_segs=4) for k, s in nodes.items() if len(s) > 1 and H.get(k, 0) < .3]
+    junc = make(unary_union(xs).buffer(12, quad_segs=3).buffer(-12, quad_segs=3)) if xs else Polygon()
+    jparts = polys(junc); jt = STRtree(jparts) if jparts else None
+    marks, zebra, lamps, signals = [], [], [], []
+    for w, l in maj:
+        if len(l) < 2: continue
+        ls = LineString([(p[0], p[1]) for p in l]).simplify(.2); near = [jparts[i] for i in jt.query(ls)] if jt else []
+        cut = ls.difference(unary_union(near)) if near else ls
+        n = max(1, round((w['w'] - 1.5) / 3.6)) if w['one'] else max(2, 2 * round(w['w'] / 7.4))
+        for s in lines(cut):
+            if s.length > 14: marks.append([q(w['w']), n, int(w['one'])] + [q(v) for c in s.coords for v in c])
+        if w['h'].endswith('_link') or w['h'] == 'motorway': continue
+        for j in near:
+            hit = ls.intersection(j.exterior)
+            for pt in ([hit] if hit.geom_type == 'Point' else getattr(hit, 'geoms', [])):
+                if pt.geom_type != 'Point': continue
+                d = ls.project(pt); a, b = ls.interpolate(max(0, d - 1)), ls.interpolate(min(ls.length, d + 1))
+                ang = math.atan2(b.y - a.y, b.x - a.x); zebra.append((pt.x, pt.y, ang, w['w']))
+                signals.append((pt.x - math.sin(ang) * (w['w'] / 2 + 1), pt.y + math.cos(ang) * (w['w'] / 2 + 1), ang))
+        c = ls.centroid
+        if math.hypot(c.x, c.y) < 6500 and w['h'] in ('primary', 'secondary', 'trunk', 'tertiary'):
+            d = 14
+            while d < ls.length:
+                a, b = ls.interpolate(d), ls.interpolate(min(ls.length, d + 1)); LL = max(1e-6, math.dist((a.x, a.y), (b.x, b.y))); nx, nz = -(b.y - a.y) / LL, (b.x - a.x) / LL
+                off = w['w'] / 2 + .7; lamps.append((a.x + nx * off, a.y + nz * off, math.atan2(-nz, -nx))); d += 38
+    # ---------------------------------------------------------------- car paths: join consecutive ways of one street
+    segs = [w for w in veh if w['h'] in MAJOR and not w['tun'] and not w['h'].endswith('_link')]
+    start = collections.defaultdict(list)
+    for w in segs: start[(w['t'].get('name', ''), w['h'], w['one'], key(w['l'][0]))].append(w)
+    used, paths = set(), []
+    ends = {(w['t'].get('name', ''), w['h'], w['one'], key(w['l'][-1])) for w in segs}
+    for first in sorted(segs, key=lambda w: (w['t'].get('name', ''), w['h'], w['one'], key(w['l'][0])) in ends):
+        if first['id'] in used: continue
+        chain, w = [], first
+        while w and w['id'] not in used:
+            used.add(w['id']); chain += w['l'] if not chain else w['l'][1:]
+            nx_ = [n for n in start.get((w['t'].get('name', ''), w['h'], w['one'], key(w['l'][-1])), []) if n['id'] not in used]; w = nx_[0] if nx_ else None
+        ls = LineString(chain)
+        if ls.length < 120 or not C.ext.intersects(ls): continue
+        d = densify(chain, 40) if any(H.get(key(p), 0) for p in chain) else [(p[0], p[1], 0) for p in LineString(chain).simplify(.4).coords]
+        paths.append([first['t'].get('name', ''), first['h'], int(first['one']), q(first['w'])] + [v for p in d for v in (q(p[0]), q(p[1]), q(p[2]))])
+    print('marks', len(marks), 'zebra', len(zebra), 'lamps', len(lamps), 'paths', len(paths))
+
+    # raised decks
+    decks = [[q(w['w']), int(w['h'] in ('motorway', 'trunk'))] + [v for p in l for v in (q(p[0]), q(p[1]), q(p[2]))] for w, l in raised if len(l) > 1]
+    # flat bridges over water: only the part above the water gets rails and piers
+    rb = []
+    for w in ways:
+        if w['tun'] or w['h'] in ('service',) and not w['br']: continue
+        if any(H.get(key(p), 0) > 1 for p in w['l']): continue
+        ls = LineString(w['l'])
+        if not pw.intersects(ls): continue
+        for s in lines(ls.intersection(water_near)):
+            if s.length > 6: rb.append([q(w['w'] + (2 * w['sw'] if w['h'] in ROAD_W else 0)), int(w['h'] in MAJOR), int(w['one'])] + [q(v) for c in s.coords for v in c])
+    rp = []
+    for nm in ('胶济线', '胶济客专线'):
+        m = linemerge(MultiLineString([r['l'] for r in rails if r['t'].get('name') == nm]))
+        for l in sorted(lines(m), key=lambda l: -l.length)[:2]:
+            l = l.intersection(C.ext.buffer(1500))
+            for k in lines(l):
+                if k.length > 3000: rp.append([nm] + [q(v) for c in k.simplify(.3).coords for v in c])
+    river = []
+    for e in A:
+        if e['type'] == 'way' and e['tags'].get('waterway') == 'river' and e['tags'].get('name') == '白浪河':
+            l = LineString(C.line(e['geometry'])).intersection(box(-2600, -4200, -1000, 900) if city else C.ext)
+            river += [[q(v) for c in k.coords for v in c] for k in lines(l) if k.length > 400]
+    railo = [[int(r['t'].get('usage') == 'main' or '胶济' in r['t'].get('name', '')), r['t'].get('name', '')] + [q(v) for p in LineString(r['l']).simplify(.15).coords for v in p] for r in rails]
+    banks = []
+    for p in polys(water):
+        for rg in [p.exterior] + list(p.interiors):
+            banks.append([q(v) for c in rg.coords for v in c])
+    wtiles = []
+    for p in polys(water):
+        v, i = tri(p); wtiles.append([[q(k) for a in v for k in a], [int(k) for k in i]])
+    power = [[q(v) for p in C.line(e['geometry']) for v in p] for e in X if e['type'] == 'way' and e['tags'].get('power') == 'line']
+    towers = [C.pt(e['lat'], e['lon']) for e in X if e['type'] == 'node' and e['tags'].get('power') == 'tower']
+    cooling = []
+    for e in X:
+        if e['type'] == 'way' and e['tags'].get('man_made') == 'cooling_tower':
+            p = Polygon(C.line(e['geometry'])); cooling.append([q(p.centroid.x), q(p.centroid.y), q(math.sqrt(p.area / math.pi))])
+    # greenhouses, the signature of Shandong farmland
+    green = []
+    if city:
+        urbanish = make(unary_union([known, minor_env, core_env, roads_all]).buffer(30, quad_segs=1)); fields = [p for p in polys(C.ext.difference(urbanish)) if p.area > 30000]
+        for n, p in enumerate(fields):
+            if h01('gh', n) > .55: continue
+            for pp in polys(p.buffer(-20)):
+                x0, z0, x1, z1 = pp.bounds; pr = prep(pp); zz = z0 + 10
+                while zz < z1:
+                    xx = x0 + 40
+                    while xx < x1:
+                        if math.sin(xx * .0041 + n) * math.cos(zz * .0052 + n * 2) > .25 and pr.contains(box(xx - 38, zz - 6, xx + 38, zz + 6)): green.append((xx, zz))
+                        xx += 84
+                    zz += 21
+        rng.shuffle(green); green = green[:1500]
+    # parked cars, aligned with the bays the ground shader draws (2.6 m along x, two rows every 16 m along z)
+    nc = 0; cars = []; near_b = STRtree(bpolys) if bpolys else None
+    for p, *_ in area['parking']:
+        blocked = [make(asphalt.intersection(box(*p.bounds)))] + ([bpolys[i].buffer(2) for i in near_b.query(p)] if near_b else [])
+        for pp in polys(make(p.difference(make(unary_union(blocked))).buffer(-.4))):
+            pr = prep(pp); x0, z0, x1, z1 = pp.bounds; k = 0
+            for i in range(math.floor(x0 / 2.6), math.ceil(x1 / 2.6)):
+                for j in range(math.floor(z0 / 16), math.ceil(z1 / 16)):
+                    for oz in (6.6, 12.8):
+                        x, z = (i + .5) * 2.6, j * 16 + oz
+                        if rng.random() < .58 and k < 260 and pr.contains(box(x - 1, z - 2.4, x + 1, z + 2.4)): cars.append(['car', q(x), q(z), 1 if rng.random() < .5 else 0]); k += 1; nc += 1
+    print('parked cars', nc)
+
+    # courts/pitches with field lines
+    pit = []
+    for p, t in marked:
+        o = obb(p)
+        if o and p.area > 200: pit.append([q(o[0]), q(o[1]), q(o[2]), q(o[3]), round(o[4], 3), 1 if t.get('sport') in ('basketball', 'tennis', 'volleyball', 'badminton') else 0])
+
+    # ---------------------------------------------------------------- write: one record per line
+    STY = ['walkup', 'tower', 'office', 'glass', 'retail', 'shed', 'school', 'village', 'historic', 'plain', 'site', 'villa']
+    def dump(name, recs):
+        fn = os.path.join(out, name); 
+        with open(fn, 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in recs) + '\n]\n')
+        print('  wrote', name, len(recs), 'records', os.path.getsize(fn) // 1024, 'KB')
+    pre = 'city' if city else 'binhai'
+    dump(pre + '-ground.json', ground)
+    dump(pre + '-buildings.json', [[STY.index(s), q(h), 1 if src == 'd' else 0, nm, [[q(v) for c in r for v in c] for r in ring]] for s, h, src, nm, ring, i in blds])
+    dump(pre + '-infill.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h)] for s, x, z, w, d, a, h in infill])
+    tt = collections.defaultdict(list)
+    for x, z, k in trees: tt[(math.floor(x / 500), math.floor(z / 500))].append((x, z, k))
+    dump(pre + '-trees.json', [[a, b] + [v for x, z, k in L for v in (round(x - a * 500), round(z - b * 500), k)] for (a, b), L in sorted(tt.items())])
+    net = [['ext', q(C.x0), q(C.z0), q(C.x1), q(C.z1)]]
+    net += [['mark', *m] for m in marks] + [['zebra', q(x), q(z), round(a, 3), q(w)] for x, z, a, w in zebra] + [['lamp', q(x), q(z), round(a, 2)] for x, z, a in lamps]
+    net += [['signal', q(x), q(z), round(a, 2)] for x, z, a in signals] + [['path', *p] for p in paths] + [['deck', *d] for d in decks] + [['rbridge', *r] for r in rb] + [['rail', *r] for r in railo] + [['railpath', *r] for r in rp] + [['river', *r] for r in river]
+    net += [['bank', *b] for b in banks] + [['water', *w] for w in wtiles] + [['power', *p] for p in power] + [['pylon', q(x), q(z)] for x, z in towers] + [['cooling', *c] for c in cooling]
+    net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
+    dump(pre + '-network.json', net)
+    if city:
+        meta = {'buildingsMapped': len(blds) + len(SKIP), 'buildingsInferred': len(infill), 'heightsDocumented': sum(1 for b in blds if b[2] == 'd'), 'trees': len(trees),
+                'roadKm': round(sum(LineString(w['l']).intersection(C.ext).length for w in veh) / 1000), 'bridges': sum(1 for w in ways if w['br']), 'parks': len(area['park'])}
+        json.dump(meta, open(os.path.join(out, 'meta.json'), 'w')); print(meta)
+
+
+def orient(r, ccw):
+    a = sum(x0 * z1 - x1 * z0 for (x0, z0), (x1, z1) in zip([c[:2] for c in r], [c[:2] for c in r[1:] + r[:1]]))
+    return r if (a > 0) == ccw else r[::-1]
+
+
+if __name__ == '__main__':
+    raw, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+    build(os.path.join(raw, 'city'), (36.64, 119.02, 36.79, 119.26), (36.7075, 119.125), out, 7, True)
+    build(os.path.join(raw, 'binhai'), (37.075, 119.135, 37.145, 119.225), (37.108763, 119.179351), out, 11, False)
+    p = os.path.join(out, 'meta.json'); meta = json.load(open(p))      # file sizes drive the loading bar
+    meta['bytes'] = {f[:-5]: os.path.getsize(os.path.join(out, f)) for f in sorted(os.listdir(out)) if f != 'meta.json'}
+    json.dump(meta, open(p, 'w'))

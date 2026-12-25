@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weifang in 3D</title>
+<meta name="claude:search" content="An interactive 3D map of Weifang (潍坊), the kite city in Shandong, China, built at true scale from OpenStreetMap. Visitors orbit, fly at street level, ride a bus, train, kite or airliner, search for streets, or take a tour of 48 places such as Kite Square, the World Kite Museum, Kuiwen Gate and the Bohai Eye wheel. Time runs from dawn to a lit-up night, with rain, snow and fireworks. Layers show which buildings are mapped and which are inferred. It resembles a city view in Google Earth.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D model of Weifang. Drag to turn, scroll to zoom, arrow keys to move."></canvas>
+<div id="labels"></div>
+
+<div id="left">
+  <header id="sign"><h1 lang="zh">潍坊</h1><p>Weifang<br>city of kites</p></header>
+  <div id="worlds" class="seg" role="group" aria-label="Scene"><button type="button" value="city" aria-pressed="true">City</button><button type="button" value="binhai" aria-pressed="false">Bohai coast</button></div>
+  <section id="places" class="panel" aria-label="Places"><div class="ph"><h2>Places</h2><button type="button" class="x" aria-label="Close places">Close</button></div><div id="findrow"><input id="find" type="search" placeholder="Find a street or building" aria-label="Find a place, street or building" autocomplete="off" spellcheck="false"></div><div id="list"></div><div id="found" hidden></div></section>
+</div>
+
+<div id="tools">
+  <button type="button" id="b-places" aria-expanded="false" aria-controls="places">Places</button>
+  <button type="button" id="b-layers" aria-expanded="false" aria-controls="layers">Layers</button>
+  <button type="button" id="b-about" aria-expanded="false" aria-controls="about">About</button>
+</div>
+
+<div id="right">
+  <section id="layers" class="panel" aria-label="Layers" hidden>
+    <div class="ph"><h2>Layers</h2><button type="button" class="x" aria-label="Close layers">Close</button></div>
+    <div class="pb">
+      <label class="ck"><input type="checkbox" value="names">Names</label>
+      <label class="ck"><input type="checkbox" value="traffic">Traffic and people</label>
+      <label class="ck"><input type="checkbox" value="kites">Kites</label>
+      <label class="ck"><input type="checkbox" value="fireworks">Fireworks, 20:00 to 21:00</label>
+      <label class="ck"><input type="checkbox" value="trees">Trees</label>
+      <label class="ck"><input type="checkbox" value="inferred">Inferred buildings</label>
+      <label class="ck"><input type="checkbox" value="source">Colour by data source</label>
+      <p id="key" hidden><span class="k m"></span>Mapped or hand-built<br><span class="k i"></span>Inferred</p>
+      <label class="sl" for="weather">Weather<select id="weather"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="haze">Haze</option><option value="rain">Rain</option><option value="snow">Snow</option></select></label>
+      <label class="sl" for="quality">Detail<select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label class="ck" id="soundrow"><input type="checkbox" id="sound">Sound</label>
+      <button type="button" id="link">Copy a link to this view</button>
+      <button type="button" id="bare">Hide the panels</button>
+      <p id="linked" role="status"></p>
+    </div>
+  </section>
+  <section id="about" class="panel" aria-label="About this model" hidden>
+    <div class="ph"><h2>About this model</h2><button type="button" class="x" aria-label="Close about">Close</button></div>
+    <div class="pb prose">
+      <p>Streets, rivers, railways, parks and footprints come from OpenStreetMap at true scale, 1 unit to 1 metre. The city scene covers about 21 by 17 km.</p>
+      <h3>What is real and what is filled in</h3>
+      <p>OpenStreetMap has only part of Weifang’s buildings. <span id="stat"></span> Inferred buildings follow the mapped blocks, land use and local building types, but they are not surveys of real houses. Most heights are estimates. Click any building to see which kind it is, or turn on “Colour by data source”.</p>
+      <p>Bus stops, street names, power lines, substations, filling stations and salt pans are on the map. Street furniture, shop signs, posters, parked cars, lorries, stacked goods and the equipment on those sites are placed by rule. So are the crowds, the street-food stalls and the parked aircraft. Shops, banks and restaurants with a name on the map carry that name on the nearest wall. The boards themselves are invented, and so are the shapes of the public sculptures.</p>
+      <h3>Landmarks</h3>
+      <p>The landmarks were modelled by hand, with shapes judged from photographs and descriptions. Most stand on their mapped footprints. Where a site has no detailed plan, as inside the temples, the garden and the power station, the layout is a guess and its card says so.</p>
+      <h3>The coast</h3>
+      <p>The shoreline, salt pans, roads and wind turbines around the Bohai Eye are mapped. The turbine sizes, the sheds and the exact place and layout of the kite-flying ground are estimates.</p>
+      <h3>Light</h3>
+      <p>The sun follows its real path over Weifang on 20 April, during the kite festival. The weather and the fireworks are for looks. The sounds are generated in your browser, not recorded in the city.</p>
+      <h3>Credit</h3>
+      <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, under the Open Database License. Drawn with three.js.</p>
+    </div>
+  </section>
+  <aside id="card" class="panel" aria-live="polite" hidden>
+    <div id="cardbody"></div>
+    <div class="cf"><button type="button" id="cardgo">Fly here</button><button type="button" id="cardx">Close</button></div>
+  </aside>
+</div>
+
+<div id="corner"><canvas id="mini" width="200" height="160" aria-label="Overview map. Click to move there."></canvas><p id="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p></div>
+
+<div id="pad" hidden aria-label="Movement">
+  <button type="button" value="w" class="u">Go</button><button type="button" value="a" class="l">Left</button><button type="button" value="d" class="r">Right</button><button type="button" value="s" class="d">Back</button><button type="button" value="e" class="up">Up</button><button type="button" value="q" class="dn">Down</button>
+</div>
+
+<div id="dock">
+  <p id="hint" role="status"></p>
+  <section id="rides" class="panel" aria-label="Rides" hidden><div class="ph"><h2>Ride along</h2><button type="button" id="leave" class="x" hidden>Leave the ride</button><button type="button" id="ridex" class="x" aria-label="Close rides">Close</button></div><div id="ridelist"></div></section>
+  <div id="bar">
+    <div id="modes" class="seg" role="group" aria-label="Camera"><button type="button" value="orbit" aria-pressed="true">Orbit</button><button type="button" value="fly" aria-pressed="false">Fly</button><button type="button" value="tour" aria-pressed="false">Tour</button><button type="button" value="ride" aria-pressed="false" aria-expanded="false" aria-controls="rides">Ride</button></div>
+    <div id="clockrow"><button type="button" id="play" aria-pressed="false" aria-label="Run time forward"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 3.5v13l11-6.5z"/><path class="st" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button><input id="time" type="range" min="0" max="23.95" step="0.05" aria-label="Time of day"><output id="clock" for="time">16:40</output></div>
+  </div>
+</div>
+
+<div id="tip" role="status" hidden></div>
+<button type="button" id="back">Show the panels</button>
+
+<div id="load">
+  <div id="loadbox"><p class="big" lang="zh">潍坊</p><div id="loadbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadfill"></i></div><p id="loadmsg">Opening the map</p><button type="button" id="retry" hidden>Try again</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

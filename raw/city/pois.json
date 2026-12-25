@@ -1,0 +1,9793 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T16:35:26Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1380733686,
+  "lat": 36.7451973,
+  "lon": 119.1584723,
+  "tags": {
+    "barrier": "toll_booth",
+    "name": "潍坊收费站"
+  }
+},
+{
+  "type": "node",
+  "id": 1380733725,
+  "lat": 36.7472224,
+  "lon": 119.1575252,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊",
+    "ref": "153"
+  }
+},
+{
+  "type": "node",
+  "id": 1380733763,
+  "lat": 36.7489347,
+  "lon": 119.1571654,
+  "tags": {
+    "barrier": "toll_booth",
+    "name": "潍坊收费站"
+  }
+},
+{
+  "type": "node",
+  "id": 1746617206,
+  "lat": 36.7117521,
+  "lon": 119.1123157,
+  "tags": {
+    "brand": "汉庭酒店",
+    "brand:en": "Hanting Hotel",
+    "brand:wikidata": "Q15926208",
+    "brand:zh": "汉庭酒店",
+    "name": "汉庭酒店",
+    "name:en": "Hanting Hotel",
+    "name:zh": "汉庭酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1888754853,
+  "lat": 36.7468992,
+  "lon": 119.1579305,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊",
+    "ref": "153"
+  }
+},
+{
+  "type": "node",
+  "id": 2150248408,
+  "lat": 36.7453560,
+  "lon": 119.1585285,
+  "tags": {
+    "barrier": "toll_booth",
+    "name": "潍坊收费站"
+  }
+},
+{
+  "type": "node",
+  "id": 2150248431,
+  "lat": 36.7487630,
+  "lon": 119.1570762,
+  "tags": {
+    "barrier": "toll_booth",
+    "name": "潍坊收费站"
+  }
+},
+{
+  "type": "node",
+  "id": 2587463864,
+  "lat": 36.7137657,
+  "lon": 119.1058626,
+  "tags": {
+    "addr:city": "Weifang",
+    "addr:housenumber": "27",
+    "addr:postcode": "26100",
+    "addr:street": "东风西街 Dōngfēng dōngjiē",
+    "craft": "photographer",
+    "description": "Photography and fine art prints",
+    "name": "Charlie McRae Photography",
+    "phone": "+86 134 6572 5196",
+    "shop": "photo",
+    "website": "https://charliemcrae.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2683024538,
+  "lat": 36.7057468,
+  "lon": 119.1278902,
+  "tags": {
+    "addr:city": "奎文",
+    "addr:housename": "泰康大厦 1007-1012",
+    "addr:housenumber": "288号",
+    "addr:postcode": "261041",
+    "addr:street": "胜利东街 Shènglì East Rd",
+    "name": "潍坊宜贝科技商贸有限公司",
+    "office": "company",
+    "website": "https://www.yi-bei.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2688162555,
+  "lat": 36.7096810,
+  "lon": 119.1419110,
+  "tags": {
+    "leisure": "pitch",
+    "name": "天马健身俱乐部",
+    "note": "乒乓球",
+    "sport": "table_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 2690722833,
+  "lat": 36.7125628,
+  "lon": 119.1027908,
+  "tags": {
+    "name": "苏宁电器",
+    "shop": "electronics"
+  }
+},
+{
+  "type": "node",
+  "id": 2692234717,
+  "lat": 36.7056101,
+  "lon": 119.1291838,
+  "tags": {
+    "name": "麦田蛋糕虞河路店",
+    "shop": "cake"
+  }
+},
+{
+  "type": "node",
+  "id": 2692234719,
+  "lat": 36.7065075,
+  "lon": 119.1287221,
+  "tags": {
+    "amenity": "atm",
+    "name": "交通银行"
+  }
+},
+{
+  "type": "node",
+  "id": 2694688539,
+  "lat": 36.7051162,
+  "lon": 119.1287329,
+  "tags": {
+    "name": "胜东炸货",
+    "shop": "deli"
+  }
+},
+{
+  "type": "node",
+  "id": 2694688540,
+  "lat": 36.7056268,
+  "lon": 119.1297118,
+  "tags": {
+    "name": "全利来王子蛋糕",
+    "shop": "cake"
+  }
+},
+{
+  "type": "node",
+  "id": 2730738544,
+  "lat": 36.6949370,
+  "lon": 119.1339860,
+  "tags": {
+    "addr:housenumber": "301",
+    "addr:street": "健康街",
+    "name": "大管家酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2781080702,
+  "lat": 36.7126771,
+  "lon": 119.1268151,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "公交车站"
+  }
+},
+{
+  "type": "node",
+  "id": 2782650660,
+  "lat": 36.7059005,
+  "lon": 119.1274235,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东风街虞河路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 2782650661,
+  "lat": 36.7062435,
+  "lon": 119.1258982,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东风街虞河路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 2782650662,
+  "lat": 36.7060879,
+  "lon": 119.1312018,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "第二人民医院",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 2782650668,
+  "lat": 36.7066731,
+  "lon": 119.1292414,
+  "tags": {
+    "name": "中百便利",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3103988594,
+  "lat": 36.7130907,
+  "lon": 119.2412690,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊东",
+    "ref": "140"
+  }
+},
+{
+  "type": "node",
+  "id": 3103988656,
+  "lat": 36.7139982,
+  "lon": 119.2392341,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊东",
+    "ref": "140"
+  }
+},
+{
+  "type": "node",
+  "id": 3345447111,
+  "lat": 36.6991523,
+  "lon": 119.1250733,
+  "tags": {
+    "entrance": "yes",
+    "name": "3号门"
+  }
+},
+{
+  "type": "node",
+  "id": 3390465534,
+  "lat": 36.7126904,
+  "lon": 119.1149237,
+  "tags": {
+    "name": "中国电信",
+    "office": "telecommunication"
+  }
+},
+{
+  "type": "node",
+  "id": 3591959533,
+  "lat": 36.6830172,
+  "lon": 119.1985114,
+  "tags": {
+    "amenity": "library",
+    "name": "潍坊一中图书馆",
+    "operator": "潍坊一中"
+  }
+},
+{
+  "type": "node",
+  "id": 3658366807,
+  "lat": 36.7207227,
+  "lon": 119.1202081,
+  "tags": {
+    "amenity": "arts_centre",
+    "name": "见山",
+    "opening_hours": "15:00-22:30"
+  }
+},
+{
+  "type": "node",
+  "id": 3848816055,
+  "lat": 36.6551065,
+  "lon": 119.0371678,
+  "tags": {
+    "capital": "8",
+    "name": "望留街道",
+    "name:en": "Wangliu",
+    "name:zh": "望留街道",
+    "name:zh-Hans": "望留街道",
+    "name:zh-Hant": "望留街道",
+    "name:zh-Latn-pinyin": "Wàngliú Jiēdào",
+    "place": "town",
+    "place:CN": "subdistrict",
+    "wikidata": "Q11092462",
+    "wikipedia": "zh:望留街道"
+  }
+},
+{
+  "type": "node",
+  "id": 4070834334,
+  "lat": 36.7462728,
+  "lon": 119.0283928,
+  "tags": {
+    "barrier": "toll_booth",
+    "bicycle": "no",
+    "foot": "no",
+    "horse": "no",
+    "motor_vehicle": "yes",
+    "name": "潍坊西"
+  }
+},
+{
+  "type": "node",
+  "id": 4070834335,
+  "lat": 36.7470091,
+  "lon": 119.0285698,
+  "tags": {
+    "barrier": "toll_booth",
+    "bicycle": "no",
+    "foot": "no",
+    "horse": "no",
+    "motor_vehicle": "yes",
+    "name": "潍坊西"
+  }
+},
+{
+  "type": "node",
+  "id": 4090172977,
+  "lat": 36.7118525,
+  "lon": 119.2100015,
+  "tags": {
+    "name": "潍坊高新区",
+    "name:en": "Weifang High-tech Industrial Development Zone",
+    "name:zh": "潍坊高新区",
+    "name:zh-Hans": "潍坊高新区",
+    "name:zh-Hant": "濰坊高新區",
+    "official_name": "潍坊国家高新技术产业开发区",
+    "official_name:zh": "潍坊国家高新技术产业开发区",
+    "official_name:zh-Hans": "潍坊国家高新技术产业开发区",
+    "official_name:zh-Hant": "濰坊國家高新技術產業開發區",
+    "place": "city",
+    "place:CN": "CNHTIDZ",
+    "population": "420000",
+    "wikipedia": "zh:潍坊高新区"
+  }
+},
+{
+  "type": "node",
+  "id": 4157027334,
+  "lat": 36.6823169,
+  "lon": 119.1982557,
+  "tags": {
+    "amenity": "parking",
+    "name": "潍坊一中停车场",
+    "operator": "潍坊一中",
+    "supervised": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4159392477,
+  "lat": 36.7358712,
+  "lon": 119.0587118,
+  "tags": {
+    "name": "齐鲁台湾城"
+  }
+},
+{
+  "type": "node",
+  "id": 4172548220,
+  "lat": 36.7486583,
+  "lon": 119.0207796,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊西",
+    "ref": "160"
+  }
+},
+{
+  "type": "node",
+  "id": 4172548221,
+  "lat": 36.7493136,
+  "lon": 119.0281652,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍坊西",
+    "ref": "160"
+  }
+},
+{
+  "type": "node",
+  "id": 4198719161,
+  "lat": 36.7265105,
+  "lon": 119.1375873,
+  "tags": {
+    "name": "东生建",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4200077219,
+  "lat": 36.7130984,
+  "lon": 119.0943401,
+  "tags": {
+    "capital": "8",
+    "name": "城关街道",
+    "name:en": "Chengguan",
+    "name:zh": "城关街道",
+    "name:zh-Hans": "城关街道",
+    "name:zh-Hant": "城關街道",
+    "name:zh-Latn-pinyin": "Chéngguān Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10929347",
+    "wikipedia": "zh:城关街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4211641319,
+  "lat": 36.6542543,
+  "lon": 119.1605221,
+  "tags": {
+    "capital": "6",
+    "name": "坊子区",
+    "name:en": "Fangzi",
+    "name:fr": "Fangzi",
+    "name:ja": "坊子区",
+    "name:ko": "팡쯔구",
+    "name:ru": "Фанцзы",
+    "name:zh": "坊子区",
+    "name:zh-Hans": "坊子区",
+    "name:zh-Hant": "坊子區",
+    "name:zh-Latn-pinyin": "Fāngzi Qū",
+    "place": "city",
+    "place:CN": "district",
+    "wikidata": "Q749267",
+    "wikipedia": "zh:坊子区"
+  }
+},
+{
+  "type": "node",
+  "id": 4225316291,
+  "lat": 36.7069978,
+  "lon": 119.1094104,
+  "tags": {
+    "name": "潍坊国际金融大酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4264059594,
+  "lat": 36.7233349,
+  "lon": 119.1951627,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "公交王谭枢纽站",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 4264059595,
+  "lat": 36.7231844,
+  "lon": 119.1948462,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "公交王谭枢纽站",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 4306153996,
+  "lat": 36.7100461,
+  "lon": 119.1053860,
+  "tags": {
+    "brand": "H&M",
+    "brand:wikidata": "Q188326",
+    "brand:wikipedia": "en:H&M",
+    "name": "H&M",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 4306910709,
+  "lat": 36.7553782,
+  "lon": 119.2054018,
+  "tags": {
+    "capital": "6",
+    "name": "寒亭区",
+    "name:en": "Hanting",
+    "name:fr": "Hanting",
+    "name:ko": "한팅구",
+    "name:ml": "ഹാന്റിങ്",
+    "name:zh": "寒亭区",
+    "name:zh-Hans": "寒亭区",
+    "name:zh-Hant": "寒亭區",
+    "name:zh-Latn-pinyin": "Hántíng Qū",
+    "place": "city",
+    "place:CN": "district",
+    "wikidata": "Q1198197",
+    "wikipedia": "zh:寒亭区"
+  }
+},
+{
+  "type": "node",
+  "id": 4435465990,
+  "lat": 36.7048111,
+  "lon": 119.1501507,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "zh:星巴克",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4435465991,
+  "lat": 36.7051522,
+  "lon": 119.1500932,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "肯德基",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "zh:肯德基",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "name:zh": "肯德基",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4435525389,
+  "lat": 36.7095460,
+  "lon": 119.1602589,
+  "tags": {
+    "name": "中国移动(东方路营业厅)",
+    "name:en": "China mobile",
+    "office": "telecommunication"
+  }
+},
+{
+  "type": "node",
+  "id": 4497798294,
+  "lat": 36.7160579,
+  "lon": 119.1229071,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "zh:星巴克",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "星巴克(潍坊万达广场店)",
+    "name:en": "Starbucks",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4586443791,
+  "lat": 36.7089325,
+  "lon": 119.1056686,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "korean",
+    "name": "土大力",
+    "name:en": "Korean Restaurant",
+    "name:zh": "土大力"
+  }
+},
+{
+  "type": "node",
+  "id": 4586475389,
+  "lat": 36.7115717,
+  "lon": 119.1049629,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "zh:星巴克",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4634392877,
+  "lat": 36.7198420,
+  "lon": 119.1548180,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "name": "中国建设银行"
+  }
+},
+{
+  "type": "node",
+  "id": 4759635941,
+  "lat": 36.6803006,
+  "lon": 119.1695394,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "宝通街金马路路口"
+  }
+},
+{
+  "type": "node",
+  "id": 4759635942,
+  "lat": 36.6799349,
+  "lon": 119.1723236,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "宝通街金马路路口"
+  }
+},
+{
+  "type": "node",
+  "id": 4788343385,
+  "lat": 36.6885822,
+  "lon": 119.1494019,
+  "tags": {
+    "capital": "8",
+    "name": "梨园街道",
+    "name:en": "Liyuan",
+    "name:zh": "梨园街道",
+    "name:zh-Hans": "梨园街道",
+    "name:zh-Hant": "梨園街道",
+    "name:zh-Latn-pinyin": "Líyuán Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q11115757",
+    "wikipedia": "zh:梨园街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4789368838,
+  "lat": 36.7272532,
+  "lon": 119.1655960,
+  "tags": {
+    "capital": "8",
+    "name": "新城街道",
+    "name:en": "Xincheng",
+    "name:zh": "新城街道",
+    "name:zh-Hans": "新城街道",
+    "name:zh-Hant": "新城街道",
+    "name:zh-Latn-pinyin": "Xīnchéng Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q11081980",
+    "wikipedia": "zh:新城街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4790064234,
+  "lat": 36.6800090,
+  "lon": 119.1365712,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "景苑小区"
+  }
+},
+{
+  "type": "node",
+  "id": 4790064235,
+  "lat": 36.6793454,
+  "lon": 119.1348197,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "庄家"
+  }
+},
+{
+  "type": "node",
+  "id": 4790064236,
+  "lat": 36.6795216,
+  "lon": 119.1350687,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "庄家"
+  }
+},
+{
+  "type": "node",
+  "id": 4790064276,
+  "lat": 36.6867610,
+  "lon": 119.1363352,
+  "tags": {
+    "amenity": "police",
+    "name": "梨园街道综治维稳中心"
+  }
+},
+{
+  "type": "node",
+  "id": 4790064277,
+  "lat": 36.6865330,
+  "lon": 119.1363512,
+  "tags": {
+    "name": "樱园社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4791609209,
+  "lat": 36.6897222,
+  "lon": 119.1268899,
+  "tags": {
+    "name": "樱北社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4792682021,
+  "lat": 36.7074551,
+  "lon": 119.1558166,
+  "tags": {
+    "capital": "5",
+    "name": "潍坊市",
+    "name:cs": "Wej-fang",
+    "name:de": "Weifang",
+    "name:en": "Weifang",
+    "name:et": "Weifang",
+    "name:eu": "Weifang",
+    "name:fr": "Weifang",
+    "name:hi": "वेफ़ांग",
+    "name:hr": "Weifang",
+    "name:ja": "イ坊市",
+    "name:ko": "웨이팡시",
+    "name:lt": "Veifangas",
+    "name:ml": "വെയ്ഫാങ്",
+    "name:ru": "Вэйфан",
+    "name:sl": "Vejfang",
+    "name:sr": "Вејфанг",
+    "name:uk": "Вейфан",
+    "name:vi": "Duy Phường",
+    "name:zh": "潍坊市",
+    "name:zh-Hans": "潍坊市",
+    "name:zh-Hant": "濰坊市",
+    "name:zh-Latn-pinyin": "Wéifāng Shì",
+    "place": "city",
+    "place:CN": "prefecture-level_city",
+    "population": "2511721",
+    "population:date": "2020-11-01",
+    "wikidata": "Q217698",
+    "wikipedia": "zh:潍坊市"
+  }
+},
+{
+  "type": "node",
+  "id": 4792682022,
+  "lat": 36.7066306,
+  "lon": 119.1268375,
+  "tags": {
+    "capital": "6",
+    "name": "奎文区",
+    "name:en": "Kuiwen",
+    "name:fr": "Kuiwen",
+    "name:ko": "쿠이원구",
+    "name:ml": "കുയിവെൻ",
+    "name:zh": "奎文区",
+    "name:zh-Hans": "奎文区",
+    "name:zh-Hant": "奎文區",
+    "name:zh-Latn-pinyin": "Kuíwén Qū",
+    "place": "city",
+    "place:CN": "district",
+    "wikidata": "Q1198369",
+    "wikipedia": "zh:奎文区"
+  }
+},
+{
+  "type": "node",
+  "id": 4805597810,
+  "lat": 36.7518462,
+  "lon": 119.0261018,
+  "tags": {
+    "capital": "8",
+    "name": "于河街道",
+    "name:en": "Yuhe",
+    "name:zh": "于河街道",
+    "name:zh-Hans": "于河街道",
+    "name:zh-Hant": "於河街道",
+    "name:zh-Latn-pinyin": "Yúhé Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10880641",
+    "wikipedia": "zh:于河街道"
+  }
+},
+{
+  "type": "node",
+  "id": 4807458633,
+  "lat": 36.7830314,
+  "lon": 119.0568832,
+  "tags": {
+    "name": "长松社区",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4809613072,
+  "lat": 36.7889630,
+  "lon": 119.1382936,
+  "tags": {
+    "amenity": "bus_station",
+    "name": "北张氏"
+  }
+},
+{
+  "type": "node",
+  "id": 4809685124,
+  "lat": 36.7053574,
+  "lon": 119.1454458,
+  "tags": {
+    "name": "潍坊市市民卡有限公司服务中心",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 4809719767,
+  "lat": 36.6400130,
+  "lon": 119.1091590,
+  "tags": {
+    "capital": "10",
+    "name": "南苑社区",
+    "name:en": "Nanyuan",
+    "name:zh": "南苑社区",
+    "name:zh-Hans": "南苑社区",
+    "name:zh-Hant": "南苑社區",
+    "name:zh-Latn-pinyin": "Nányuàn Shèqū",
+    "place": "quarter",
+    "place:CN": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4855611151,
+  "lat": 36.7710781,
+  "lon": 119.1540849,
+  "tags": {
+    "capital": "8",
+    "name": "张氏街道",
+    "name:en": "Zhangshi",
+    "name:zh": "张氏街道",
+    "name:zh-Hans": "张氏街道",
+    "name:zh-Hant": "張氏街道",
+    "name:zh-Latn-pinyin": "Zhāngshì Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "population": "73500",
+    "wikipedia": "zh:张氏街道"
+  }
+},
+{
+  "type": "node",
+  "id": 4855611165,
+  "lat": 36.7691272,
+  "lon": 119.0985417,
+  "tags": {
+    "capital": "8",
+    "name": "北城街道",
+    "name:en": "Beicheng",
+    "name:zh": "北城街道",
+    "name:zh-Hans": "北城街道",
+    "name:zh-Hant": "北城街道",
+    "name:zh-Latn-pinyin": "Běichéng Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikipedia": "zh:北城街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4856933452,
+  "lat": 36.7893425,
+  "lon": 119.1583283,
+  "tags": {
+    "capital": "8",
+    "name": "开元街道",
+    "name:en": "Kaiyuan",
+    "name:zh": "开元街道",
+    "name:zh-Hans": "开元街道",
+    "name:zh-Hant": "開元街道",
+    "name:zh-Latn-pinyin": "Kāiyuán Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q35867374",
+    "wikipedia": "zh:开元街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4916957940,
+  "lat": 36.7148986,
+  "lon": 119.1160628,
+  "tags": {
+    "capital": "8",
+    "name": "东关街道",
+    "name:en": "Dongguan",
+    "name:zh": "东关街道",
+    "name:zh-Hans": "东关街道",
+    "name:zh-Hant": "東關街道",
+    "name:zh-Latn-pinyin": "Dōngguān Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10869506",
+    "wikipedia": "zh:东关街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4920475492,
+  "lat": 36.7249980,
+  "lon": 119.0826737,
+  "tags": {
+    "capital": "8",
+    "name": "北关街道",
+    "name:en": "Beiguan",
+    "name:zh": "北关街道",
+    "name:zh-Hans": "北关街道",
+    "name:zh-Hant": "北關街道",
+    "name:zh-Latn-pinyin": "Běiguān Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10902517",
+    "wikipedia": "zh:北关街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394070,
+  "lat": 36.7100699,
+  "lon": 119.1116350,
+  "tags": {
+    "amenity": "clinic",
+    "name": "中和街社区卫生室"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394080,
+  "lat": 36.7122798,
+  "lon": 119.1124765,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "苇湾社区"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394081,
+  "lat": 36.7119084,
+  "lon": 119.1126666,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "苇湾社区"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394085,
+  "lat": 36.7115918,
+  "lon": 119.1053970,
+  "tags": {
+    "brand": "小米",
+    "brand:en": "Xiaomi",
+    "brand:wikidata": "Q1636958",
+    "brand:wikipedia": "zh:小米集團",
+    "brand:zh": "小米之家",
+    "name": "小米之家",
+    "name:en": "Xiaomi",
+    "name:zh": "小米之家",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394086,
+  "lat": 36.7118018,
+  "lon": 119.1071721,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "泰华城"
+  }
+},
+{
+  "type": "node",
+  "id": 4966394089,
+  "lat": 36.7122167,
+  "lon": 119.1071611,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "泰华城"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811328,
+  "lat": 36.6964147,
+  "lon": 119.0917041,
+  "tags": {
+    "name": "潍坊",
+    "name:zh": "潍坊",
+    "public_transport": "stop_position",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811358,
+  "lat": 36.7011900,
+  "lon": 119.0939266,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(向阳大厦)(19 23 38 59 62顺 67 71)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811361,
+  "lat": 36.6982863,
+  "lon": 119.0949921,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(和平路)(1 10 28 30 36 55 78 78区 81)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811364,
+  "lat": 36.6989680,
+  "lon": 119.0927589,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(68)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811365,
+  "lat": 36.6991061,
+  "lon": 119.0928235,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(101 102)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811366,
+  "lat": 36.6988084,
+  "lon": 119.0935230,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(56)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811367,
+  "lat": 36.6983856,
+  "lon": 119.0941526,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(6 12 12区 18 21摆渡)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811368,
+  "lat": 36.6984507,
+  "lon": 119.0943454,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(33 79)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811369,
+  "lat": 36.6994386,
+  "lon": 119.0930011,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(向阳路)(2 3 75)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811370,
+  "lat": 36.6986703,
+  "lon": 119.0953042,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(和平路)(17 25 86)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811371,
+  "lat": 36.6986309,
+  "lon": 119.0939457,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(公交专用道)(20 69)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811372,
+  "lat": 36.6997492,
+  "lon": 119.0931464,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(向阳路)(5 57)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811373,
+  "lat": 36.6976653,
+  "lon": 119.0957481,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站(潍坊公路客运总站)(80 90)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811374,
+  "lat": 36.7009836,
+  "lon": 119.0925348,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站广场(9 19 50 61顺 75)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811375,
+  "lat": 36.7005965,
+  "lon": 119.0923203,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "火车站广场(9 19 50 61逆 75)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811376,
+  "lat": 36.6993277,
+  "lon": 119.0967566,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "(安丘 诸城 高密 五莲客车)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811377,
+  "lat": 36.6995212,
+  "lon": 119.0968156,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "健康街和平路路口(6 9 12 12区 26 32逆 33 35 39 50 62逆 69 71)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811378,
+  "lat": 36.6999406,
+  "lon": 119.0970034,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "健康街和平路路口(9 19 26 32顺 35 39 51 62顺 71 )"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811379,
+  "lat": 36.7007578,
+  "lon": 119.0965957,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "和平路健康街路口(59 62逆 67)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811380,
+  "lat": 36.7008782,
+  "lon": 119.0961451,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "和平路健康街路口(23 38 59 62顺)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811381,
+  "lat": 36.6968803,
+  "lon": 119.0977222,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "青年路铁路桥(10 17 25 30 55 86)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811382,
+  "lat": 36.6947899,
+  "lon": 119.0968961,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "青年路铁路桥(13 26 29 36 39 D1 51 63 69 71)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811383,
+  "lat": 36.6943942,
+  "lon": 119.0973360,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "青年路铁路桥(13 26 29 39 D1 51 63 69 71)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811384,
+  "lat": 36.6982545,
+  "lon": 119.1006351,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民公园南门(6 12 12区 32逆 33 35 D1 50 62逆 )"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811385,
+  "lat": 36.6979750,
+  "lon": 119.1004152,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民公园南门(6 12 12区 32逆 33 35 D1 50 55 62逆 86)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811386,
+  "lat": 36.6990072,
+  "lon": 119.1003293,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民公园(1 2 9 13 17 25 28 29 30 52 63 81)"
+  }
+},
+{
+  "type": "node",
+  "id": 4979811387,
+  "lat": 36.6991664,
+  "lon": 119.0999485,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民公园(1 2 9 10 13 17 19 25 28 29 30 51 63 81)"
+  }
+},
+{
+  "type": "node",
+  "id": 5305800507,
+  "lat": 36.7690721,
+  "lon": 119.0968666,
+  "tags": {
+    "name": "潍坊经济区",
+    "name:en": "Weifang Economic Development Zone",
+    "name:fr": "Zone de développement économique de Weifang",
+    "name:zh": "潍坊经济区",
+    "name:zh-Hans": "潍坊经济区",
+    "name:zh-Hant": "濰坊經濟區",
+    "official_name": "山东潍坊经济开发区",
+    "place": "city",
+    "place:CN": "EDZ"
+  }
+},
+{
+  "type": "node",
+  "id": 5462456894,
+  "lat": 36.6536129,
+  "lon": 119.1953143,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊丽声电子有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 5472125192,
+  "lat": 36.7188589,
+  "lon": 119.1937056,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊立天纺织有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 5472125193,
+  "lat": 36.7187944,
+  "lon": 119.1927271,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊市嘉华制衣有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 5521602281,
+  "lat": 36.6600665,
+  "lon": 119.1262685,
+  "tags": {
+    "alt_name": "二十里堡站;二十里堡火车站;Ershilipu Railway Station",
+    "name": "二十里堡",
+    "name:en": "Ershilipu",
+    "name:zh": "二十里堡",
+    "operator": "中国铁路济南局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:坊子": "4.973",
+    "railway:ref": "17927",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5529664203,
+  "lat": 36.7200004,
+  "lon": 119.2344554,
+  "tags": {
+    "capital": "8",
+    "name": "新昌街道",
+    "name:en": "Xinchang",
+    "name:zh": "新昌街道",
+    "name:zh-Hans": "新昌街道",
+    "name:zh-Hant": "新昌街道",
+    "name:zh-Latn-pinyin": "Xīnchāng Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikipedia": "zh:新昌街道"
+  }
+},
+{
+  "type": "node",
+  "id": 5551764569,
+  "lat": 36.7060278,
+  "lon": 119.2356915,
+  "tags": {
+    "name": "潍坊综合保税区",
+    "place": "town"
+  }
+},
+{
+  "type": "node",
+  "id": 5551764570,
+  "lat": 36.7068980,
+  "lon": 119.2356799,
+  "tags": {
+    "capital": "8",
+    "name": "汶泉街道",
+    "name:en": "Wenquan",
+    "name:zh": "汶泉街道",
+    "name:zh-Hans": "汶泉街道",
+    "name:zh-Hant": "汶泉街道",
+    "name:zh-Latn-pinyin": "Wènquán Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikipedia": "zh:汶泉街道"
+  }
+},
+{
+  "type": "node",
+  "id": 5562252665,
+  "lat": 36.7825580,
+  "lon": 119.1913098,
+  "tags": {
+    "name": "五里埠站"
+  }
+},
+{
+  "type": "node",
+  "id": 5562254569,
+  "lat": 36.7700647,
+  "lon": 119.1921885,
+  "tags": {
+    "name": "体育广场站"
+  }
+},
+{
+  "type": "node",
+  "id": 5562257237,
+  "lat": 36.7612684,
+  "lon": 119.1933609,
+  "tags": {
+    "name": "泰祥花园站"
+  }
+},
+{
+  "type": "node",
+  "id": 5650696430,
+  "lat": 36.6994214,
+  "lon": 119.1616161,
+  "tags": {
+    "name": "祥业国际商务大厦"
+  }
+},
+{
+  "type": "node",
+  "id": 5773113588,
+  "lat": 36.6940454,
+  "lon": 119.0954654,
+  "tags": {
+    "name": "124#",
+    "railway": "switch",
+    "railway:switch": "default",
+    "ref": "124"
+  }
+},
+{
+  "type": "node",
+  "id": 5773113589,
+  "lat": 36.6944248,
+  "lon": 119.0949567,
+  "tags": {
+    "name": "126#",
+    "railway": "switch",
+    "railway:switch": "default",
+    "ref": "126"
+  }
+},
+{
+  "type": "node",
+  "id": 5773113593,
+  "lat": 36.6935392,
+  "lon": 119.0962764,
+  "tags": {
+    "name": "120#",
+    "railway": "switch",
+    "railway:switch": "default",
+    "ref": "120"
+  }
+},
+{
+  "type": "node",
+  "id": 5773113600,
+  "lat": 36.6942046,
+  "lon": 119.0951196,
+  "tags": {
+    "name": "128#",
+    "railway": "switch",
+    "railway:switch": "default",
+    "ref": "128"
+  }
+},
+{
+  "type": "node",
+  "id": 5773113601,
+  "lat": 36.6945372,
+  "lon": 119.0945016,
+  "tags": {
+    "name": "130#",
+    "railway": "switch",
+    "railway:switch": "default",
+    "ref": "130"
+  }
+},
+{
+  "type": "node",
+  "id": 6210210278,
+  "lat": 36.6961413,
+  "lon": 119.0915313,
+  "tags": {
+    "alt_name": "潍坊站;潍坊火车站;Weifang Railway Station",
+    "name": "潍坊",
+    "name:de": "Wéifang",
+    "name:en": "Weifang",
+    "name:zh": "潍坊",
+    "name:zh-Latn-pinyin": "wéifang zhàn",
+    "operator": "中国铁路济南局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "17912",
+    "train": "yes",
+    "wikidata": "Q7979839"
+  }
+},
+{
+  "type": "node",
+  "id": 6210465086,
+  "lat": 36.7107030,
+  "lon": 119.0201900,
+  "tags": {
+    "alt_name": "潍坊西站;Weifang West;Weifang West Railway Station;Weifangxi Railway Station",
+    "name": "潍坊西",
+    "name:de": "Wéifang West",
+    "name:en": "Weifangxi",
+    "name:zh": "潍坊西",
+    "operator": "中国铁路济南局集团有限公司",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact:胶济": "186.800",
+    "railway:ref": "17909",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6214088059,
+  "lat": 36.6508178,
+  "lon": 119.2380860,
+  "tags": {
+    "alt_name": "潍坊东站;Weifang East;Weifang East Railway Station;Weifangdong Railway Station",
+    "name": "潍坊东",
+    "name:de": "Weifang Ost",
+    "name:en": "Weifangdong",
+    "name:zh": "潍坊东",
+    "note": "低质量，修复请求;Low quality, fix request.",
+    "operator": "中国铁路济南局集团有限公司",
+    "railway": "station",
+    "railway:position:exact:胶济": "157.536",
+    "railway:ref": "17924",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6745882594,
+  "lat": 36.6842481,
+  "lon": 119.1530248,
+  "tags": {
+    "ele": "51",
+    "name": "九龙山",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6760355197,
+  "lat": 36.7410759,
+  "lon": 119.0219550,
+  "tags": {
+    "name": "潍坊三友石油机械有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 6845168251,
+  "lat": 36.7140452,
+  "lon": 119.0974316,
+  "tags": {
+    "name": "潍坊市美术馆",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 7066120524,
+  "lat": 36.6903290,
+  "lon": 119.1641200,
+  "tags": {
+    "emergency": "ambulance_station",
+    "name": "急诊"
+  }
+},
+{
+  "type": "node",
+  "id": 7139691541,
+  "lat": 36.7163470,
+  "lon": 119.1792646,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "瑞斯东街"
+  }
+},
+{
+  "type": "node",
+  "id": 7335351617,
+  "lat": 36.7017861,
+  "lon": 119.2161645,
+  "tags": {
+    "capital": "8",
+    "name": "清池街道",
+    "name:en": "Qingchi",
+    "name:zh": "清池街道",
+    "name:zh-Hans": "清池街道",
+    "name:zh-Hant": "清池街道",
+    "name:zh-Latn-pinyin": "Qīngchí Jiēdào",
+    "place": "town",
+    "place:CN": "subdistrict",
+    "wikidata": "Q14767949",
+    "wikipedia": "zh:清池街道"
+  }
+},
+{
+  "type": "node",
+  "id": 7335351635,
+  "lat": 36.7120853,
+  "lon": 119.2172469,
+  "tags": {
+    "name": "山东新兴建筑规划设计研究院",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 7335351636,
+  "lat": 36.7113936,
+  "lon": 119.2177846,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "高新区人民医院",
+    "old_name": "新兴设计集团",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7335351637,
+  "lat": 36.7109737,
+  "lon": 119.2178377,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "高新区人民医院",
+    "old_name": "新兴设计集团",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7370624684,
+  "lat": 36.7149976,
+  "lon": 119.1729047,
+  "tags": {
+    "amenity": "college",
+    "name": "潍坊学院美术学院"
+  }
+},
+{
+  "type": "node",
+  "id": 7392373923,
+  "lat": 36.7152539,
+  "lon": 119.1723570,
+  "tags": {
+    "amenity": "college",
+    "name": "潍坊学院马克思主义学院"
+  }
+},
+{
+  "type": "node",
+  "id": 7392373924,
+  "lat": 36.7163552,
+  "lon": 119.1714577,
+  "tags": {
+    "amenity": "college",
+    "name": "潍坊学院外国语学院"
+  }
+},
+{
+  "type": "node",
+  "id": 7425387208,
+  "lat": 36.7071392,
+  "lon": 119.1178714,
+  "tags": {
+    "brand": "Canon;SONY;Nicon",
+    "name": "潍坊恒盛达商贸有限公司",
+    "shop": "camera"
+  }
+},
+{
+  "type": "node",
+  "id": 7425387238,
+  "lat": 36.7063724,
+  "lon": 119.1210196,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "胜利街鸢飞路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7425387239,
+  "lat": 36.7060365,
+  "lon": 119.1211642,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "胜利街鸢飞路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7455480580,
+  "lat": 36.7620968,
+  "lon": 119.1483582,
+  "tags": {
+    "amenity": "post_office",
+    "name": "顺丰速运(潍坊集配站)"
+  }
+},
+{
+  "type": "node",
+  "id": 7473748990,
+  "lat": 36.7046393,
+  "lon": 119.1503269,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "必胜客",
+    "brand:en": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "zh:必胜客",
+    "brand:zh": "必胜客",
+    "cuisine": "pizza",
+    "name": "必胜客",
+    "name:en": "Pizza Hut",
+    "name:zh": "必胜客"
+  }
+},
+{
+  "type": "node",
+  "id": 7483758064,
+  "lat": 36.7027538,
+  "lon": 119.1031440,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "chinese",
+    "name": "永和大王(潍坊青年路店)"
+  }
+},
+{
+  "type": "node",
+  "id": 7483758068,
+  "lat": 36.7028889,
+  "lon": 119.1032150,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:en": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "zh:麦当劳",
+    "brand:zh": "麦当劳",
+    "brand:zh-Hans": "麦当劳",
+    "cuisine": "burger",
+    "name": "麦当劳",
+    "name:en": "McDonald's",
+    "name:zh": "麦当劳",
+    "name:zh-Hans": "麦当劳",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7483758069,
+  "lat": 36.7025943,
+  "lon": 119.1030313,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "zh:肯德基",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774791,
+  "lat": 36.7029888,
+  "lon": 119.0975885,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民路小商品城",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774792,
+  "lat": 36.7029509,
+  "lon": 119.0979651,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民路小商品城",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774793,
+  "lat": 36.7029040,
+  "lon": 119.1023833,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "潍坊市妇幼保健院",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774794,
+  "lat": 36.7022788,
+  "lon": 119.1025141,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "潍坊市妇幼保健院",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774795,
+  "lat": 36.7035448,
+  "lon": 119.1041977,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "noodle",
+    "name": "潍州和乐王(民生西街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774796,
+  "lat": 36.7032385,
+  "lon": 119.1039142,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "民生街青年路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7483774797,
+  "lat": 36.7033472,
+  "lon": 119.1041854,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "民生街青年路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7489605618,
+  "lat": 36.7318610,
+  "lon": 119.1089153,
+  "tags": {
+    "capital": "10",
+    "name": "卧龙社区",
+    "name:en": "Wolong",
+    "name:zh": "卧龙社区",
+    "name:zh-Hans": "卧龙社区",
+    "name:zh-Hant": "臥龍社區",
+    "name:zh-Latn-pinyin": "Wòlóng Shèqū",
+    "place": "quarter",
+    "place:CN": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7489605667,
+  "lat": 36.7478666,
+  "lon": 119.1106899,
+  "tags": {
+    "capital": "8",
+    "name": "北苑街道",
+    "name:en": "Beiyuan",
+    "name:zh": "北苑街道",
+    "name:zh-Hans": "北苑街道",
+    "name:zh-Hant": "北苑街道",
+    "name:zh-Latn-pinyin": "Běiyuàn Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10903887",
+    "wikipedia": "zh:北苑街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 7498208770,
+  "lat": 36.6670009,
+  "lon": 119.1292343,
+  "tags": {
+    "capital": "8",
+    "name": "廿里堡街道",
+    "name:en": "Nianlibao",
+    "name:zh": "廿里堡街道",
+    "name:zh-Hans": "廿里堡街道",
+    "name:zh-Hant": "廿里堡街道",
+    "name:zh-Latn-pinyin": "Niànlǐbǎo Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q11065633",
+    "wikipedia": "zh:廿里堡街道"
+  }
+},
+{
+  "type": "node",
+  "id": 7498371045,
+  "lat": 36.6988245,
+  "lon": 119.1280241,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民医院东门",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7498371046,
+  "lat": 36.6980636,
+  "lon": 119.1275989,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "人民医院东门",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013789,
+  "lat": 36.7158500,
+  "lon": 119.1229368,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013790,
+  "lat": 36.7180567,
+  "lon": 119.1224909,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "必胜客",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "en:Pizza Hut",
+    "brand:zh": "必胜客",
+    "cuisine": "pizza",
+    "name": "必胜客(潍坊万达店)"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013791,
+  "lat": 36.7186476,
+  "lon": 119.1229237,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "zh:肯德基",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基(潍坊万达餐厅)",
+    "name:en": "KFC",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013835,
+  "lat": 36.7172961,
+  "lon": 119.1221623,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "鸢飞路福寿街路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013836,
+  "lat": 36.7173373,
+  "lon": 119.1219942,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "鸢飞路福寿街路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013837,
+  "lat": 36.7165959,
+  "lon": 119.1227229,
+  "tags": {
+    "brand": "H&M",
+    "brand:wikidata": "Q188326",
+    "brand:wikipedia": "en:H&M",
+    "name": "H&M(奎文万达广场店)",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013838,
+  "lat": 36.7169590,
+  "lon": 119.1228787,
+  "tags": {
+    "brand": "Uniqlo",
+    "brand:wikidata": "Q26070",
+    "brand:wikipedia": "en:Uniqlo",
+    "name": "优衣库(潍坊万达广场店)",
+    "name:en": "Uniqlo",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013839,
+  "lat": 36.7147419,
+  "lon": 119.1104905,
+  "tags": {
+    "name": "小米授权服务中心(四平路店)",
+    "operator": "潍坊景致通讯技术有限公司",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013849,
+  "lat": 36.7155414,
+  "lon": 119.1096269,
+  "tags": {
+    "name": "佳乐家(四平店)",
+    "phone": "+86 536 685 8520",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013850,
+  "lat": 36.7135458,
+  "lon": 119.1102801,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "四平路通济门街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013851,
+  "lat": 36.7141622,
+  "lon": 119.1099661,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "四平路通济门街路口北",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013867,
+  "lat": 36.7106672,
+  "lon": 119.1048707,
+  "tags": {
+    "brand": "西西弗书店",
+    "brand:en": "Sisyphe Bookstore",
+    "brand:wikidata": "Q15904402",
+    "brand:wikipedia": "zh:西西弗书店",
+    "brand:zh": "西西弗书店",
+    "name": "西西弗书店",
+    "name:en": "Sisyphe Bookstore",
+    "name:zh": "西西弗书店",
+    "shop": "books"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013868,
+  "lat": 36.7105858,
+  "lon": 119.1047321,
+  "tags": {
+    "amenity": "cafe",
+    "name": "矢量咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013904,
+  "lat": 36.7116808,
+  "lon": 119.1068438,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "必胜客",
+    "brand:en": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "zh:必胜客",
+    "brand:zh": "必胜客",
+    "cuisine": "pizza",
+    "name": "必胜客",
+    "name:en": "Pizza Hut",
+    "name:zh": "必胜客"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013921,
+  "lat": 36.7107060,
+  "lon": 119.1067563,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "呷哺呷哺",
+    "brand:en": "Xiabuxiabu",
+    "brand:wikidata": "Q10866036",
+    "brand:wikipedia": "zh:呷哺呷哺",
+    "brand:zh": "呷哺呷哺",
+    "cuisine": "chinese",
+    "name": "呷哺呷哺",
+    "name:en": "Xiabuxiabu",
+    "name:zh": "呷哺呷哺"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013924,
+  "lat": 36.7100594,
+  "lon": 119.1052372,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "海底捞火锅",
+    "brand:en": "Hai Di Lao Hot Pot",
+    "brand:wikidata": "Q5638920",
+    "brand:wikipedia": "zh:海底捞",
+    "cuisine": "chinese;hotpot",
+    "name": "海底捞火锅",
+    "name:en": "Hai Di Lao Hot Pot",
+    "name:zh-Hans": "海底捞火锅",
+    "name:zh-Hant": "海底撈火鍋"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013925,
+  "lat": 36.7118646,
+  "lon": 119.1130948,
+  "tags": {
+    "name": "北京稻香村(潍坊东风街店)",
+    "shop": "pastry"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013947,
+  "lat": 36.7218124,
+  "lon": 119.1633973,
+  "tags": {
+    "amenity": "restaurant",
+    "branch": "海底捞火锅(谷德广场店)",
+    "brand": "海底捞火锅",
+    "brand:en": "Hai Di Lao Hot Pot",
+    "brand:wikidata": "Q5638920",
+    "brand:wikipedia": "zh:海底捞",
+    "cuisine": "chinese;hot_pot",
+    "name": "海底捞火锅",
+    "name:en": "Hai Di Lao Hot Pot",
+    "name:zh-Hans": "海底捞火锅",
+    "name:zh-Hant": "海底撈火鍋"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013948,
+  "lat": 36.7215930,
+  "lon": 119.1654230,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "zh:星巴克",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013949,
+  "lat": 36.7216274,
+  "lon": 119.1656912,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "必胜客",
+    "brand:en": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:wikipedia": "zh:必胜客",
+    "brand:zh": "必胜客",
+    "cuisine": "pizza",
+    "name": "必胜客",
+    "name:en": "Pizza Hut",
+    "name:zh": "必胜客"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013950,
+  "lat": 36.7215758,
+  "lon": 119.1637600,
+  "tags": {
+    "amenity": "fast_food",
+    "branch": "潍坊上东店",
+    "brand": "德克士",
+    "brand:en": "Dicos",
+    "brand:wikidata": "Q5273883",
+    "brand:zh": "德克士",
+    "cuisine": "burger;chicken",
+    "name": "德克士",
+    "name:en": "Dicos",
+    "name:zh": "德克士",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7501013951,
+  "lat": 36.7220345,
+  "lon": 119.1634782,
+  "tags": {
+    "brand": "佳乐家",
+    "name": "佳乐家(谷德店)",
+    "phone": "+86 536 685 8366;+86 536 685 8367",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 7511865416,
+  "lat": 36.7117553,
+  "lon": 119.1602036,
+  "tags": {
+    "name": "潍坊市环境保护局;潍坊市国有资产监督管理委员会;潍坊市老年人体育活动服务中心",
+    "note": "11潍坊市环境保护局;22潍坊市国有资产监督管理委员会;24潍坊市老年人体育活动服务中心",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7511865417,
+  "lat": 36.7117751,
+  "lon": 119.1608438,
+  "tags": {
+    "name": "潍坊市民政局;潍坊市交通运输局;潍坊市财政局;潍坊市医疗保障局;潍坊市大数据局",
+    "note": "11潍坊市民政局;13潍坊市交通运输局;23潍坊市财政局;24潍坊市医疗保障局;25潍坊市大数据局",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7511865422,
+  "lat": 36.7110830,
+  "lon": 119.1606195,
+  "tags": {
+    "name": "潍坊市行政审批局",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7523469606,
+  "lat": 36.7128208,
+  "lon": 119.1277180,
+  "tags": {
+    "amenity": "bank",
+    "brand": "中国农业银行",
+    "brand:en": "Agricultural Bank of China",
+    "brand:wikidata": "Q26298",
+    "brand:wikipedia": "en:Agricultural Bank of China",
+    "name": "中国农业银行(东风大街分理处)",
+    "name:en": "Agricultural Bank of China"
+  }
+},
+{
+  "type": "node",
+  "id": 7523469646,
+  "lat": 36.7128166,
+  "lon": 119.1295258,
+  "tags": {
+    "amenity": "bank",
+    "name": "潍坊银行(东城支行)"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495098,
+  "lat": 36.7131496,
+  "lon": 119.1302955,
+  "tags": {
+    "amenity": "bank",
+    "name": "临商银行(潍坊分行)"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495099,
+  "lat": 36.7137510,
+  "lon": 119.1309572,
+  "tags": {
+    "name": "国家税务总局潍坊市奎文区税务局第一税务分局",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495107,
+  "lat": 36.7127033,
+  "lon": 119.1313043,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "早春园",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495108,
+  "lat": 36.7123593,
+  "lon": 119.1312720,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "早春园",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495120,
+  "lat": 36.7137976,
+  "lon": 119.1073092,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "饼帮墨西哥餐厅"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495165,
+  "lat": 36.7111397,
+  "lon": 119.1076075,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:wikipedia": "zh:瑞幸咖啡",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495166,
+  "lat": 36.7117511,
+  "lon": 119.1076398,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "汉堡王",
+    "brand:en": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "zh:漢堡王",
+    "brand:zh": "汉堡王",
+    "cuisine": "burger",
+    "name": "汉堡王",
+    "name:en": "Burger King",
+    "name:zh": "汉堡王",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495167,
+  "lat": 36.7117798,
+  "lon": 119.1074259,
+  "tags": {
+    "name": "三只松鼠(潍坊店)",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7523495168,
+  "lat": 36.7053909,
+  "lon": 119.1050794,
+  "tags": {
+    "name": "威尼斯数码广场",
+    "shop": "computer"
+  }
+},
+{
+  "type": "node",
+  "id": 7549387538,
+  "lat": 36.7073215,
+  "lon": 119.1094830,
+  "tags": {
+    "addr:housenumber": "5161",
+    "addr:postcode": "261041",
+    "addr:street": "胜利东街",
+    "amenity": "bank",
+    "name": "中国银行(潍坊分行)",
+    "phone": "+86 536 823 4761"
+  }
+},
+{
+  "type": "node",
+  "id": 7549387569,
+  "lat": 36.7195061,
+  "lon": 119.1337366,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街文化路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7549387576,
+  "lat": 36.7191331,
+  "lon": 119.1329313,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街文化路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391188,
+  "lat": 36.6520104,
+  "lon": 119.1561161,
+  "tags": {
+    "capital": "8",
+    "name": "凤凰街道",
+    "name:en": "Fenghuang",
+    "name:zh": "凤凰街道",
+    "name:zh-Hans": "凤凰街道",
+    "name:zh-Hant": "鳳凰街道",
+    "name:zh-Latn-pinyin": "Fènghuáng Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10896151",
+    "wikipedia": "zh:凤凰街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391244,
+  "lat": 36.6513622,
+  "lon": 119.1572728,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "凤凰街郑营路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391245,
+  "lat": 36.6510782,
+  "lon": 119.1566958,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "凤凰街郑营路路口",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391264,
+  "lat": 36.7052217,
+  "lon": 119.1418153,
+  "tags": {
+    "addr:housenumber": "4616",
+    "addr:postcode": "261041",
+    "addr:street": "胜利东街",
+    "amenity": "bank",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊胜利东支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊胜利东支行",
+    "phone": "+86 536 879 7785"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391275,
+  "lat": 36.6993046,
+  "lon": 119.1343625,
+  "tags": {
+    "addr:postcode": "8231214",
+    "addr:street": "文化路",
+    "amenity": "bank",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊文化路支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊文化路支行",
+    "phone": "+86 536 823 1214"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391276,
+  "lat": 36.7022093,
+  "lon": 119.0839239,
+  "tags": {
+    "addr:housenumber": "6599",
+    "addr:street": "安顺路",
+    "amenity": "bank",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊西城支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊西城支行",
+    "phone": "+86 536 832 3610"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391285,
+  "lat": 36.7236615,
+  "lon": 119.1220763,
+  "tags": {
+    "addr:housenumber": "276",
+    "addr:postcode": "261031",
+    "addr:street": "北宫东街",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊奎文支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊奎文支行",
+    "phone": "+86 536 820 4938"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391286,
+  "lat": 36.7208339,
+  "lon": 119.1622490,
+  "tags": {
+    "addr:postcode": "261031",
+    "amenity": "bank",
+    "atm": "yes",
+    "branch": "中国银行(潍坊开发区支行)",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "brand:zh": "中国银行",
+    "name": "中国银行",
+    "name:en": "Bank of China",
+    "name:zh": "中国银行",
+    "operator": "中国银行股份有限公司潍坊开发区支行",
+    "phone": "+86 536 888 2296"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391331,
+  "lat": 36.6895989,
+  "lon": 119.1128468,
+  "tags": {
+    "addr:housenumber": "616甲",
+    "addr:street": "潍州路",
+    "amenity": "bank",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊潍州路支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊潍州路支行"
+  }
+},
+{
+  "type": "node",
+  "id": 7549391336,
+  "lat": 36.7720276,
+  "lon": 119.1881080,
+  "tags": {
+    "addr:housenumber": "458",
+    "addr:postcode": "261100",
+    "addr:street": "民主街",
+    "amenity": "bank",
+    "brand": "中国银行",
+    "brand:en": "Bank of China",
+    "brand:wikidata": "Q790068",
+    "brand:wikipedia": "en:Bank of China",
+    "name": "中国银行(潍坊寒亭支行)",
+    "name:en": "Bank of China",
+    "operator": "中国银行股份有限公司潍坊寒亭支行",
+    "phone": "+86 536 725 0666"
+  }
+},
+{
+  "type": "node",
+  "id": 7609366251,
+  "lat": 36.7667551,
+  "lon": 119.1929608,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "weifang",
+    "name": "酥皮肉火烧"
+  }
+},
+{
+  "type": "node",
+  "id": 7609366256,
+  "lat": 36.7666388,
+  "lon": 119.1929616,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "豆腐脑"
+  }
+},
+{
+  "type": "node",
+  "id": 7609366257,
+  "lat": 36.7668652,
+  "lon": 119.1929215,
+  "tags": {
+    "name": "寒亭区金帝利百货超市",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 7626272625,
+  "lat": 36.7705622,
+  "lon": 119.2010186,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(寒亭店)",
+    "phone": "+86 536 254 1388"
+  }
+},
+{
+  "type": "node",
+  "id": 7734379719,
+  "lat": 36.7082424,
+  "lon": 119.1424241,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "新华路东风街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7734379720,
+  "lat": 36.7088616,
+  "lon": 119.1427596,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "新华路东风街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 7741399198,
+  "lat": 36.7135511,
+  "lon": 119.1447968,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "汉巴味德(潍坊店)",
+    "operator": "潍坊杰友德餐饮有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 7741399199,
+  "lat": 36.7128838,
+  "lon": 119.1451283,
+  "tags": {
+    "amenity": "charging_station",
+    "name": "特斯拉目的地充电站(潍坊·印象汇)"
+  }
+},
+{
+  "type": "node",
+  "id": 7805223145,
+  "lat": 36.7138370,
+  "lon": 119.0965928,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "潍城区老潍县城隍庙火烧铺"
+  }
+},
+{
+  "type": "node",
+  "id": 7829495921,
+  "lat": 36.7156557,
+  "lon": 119.1743350,
+  "tags": {
+    "amenity": "fountain",
+    "name": "音乐喷泉"
+  }
+},
+{
+  "type": "node",
+  "id": 7829495922,
+  "lat": 36.7195134,
+  "lon": 119.1719653,
+  "tags": {
+    "name": "社团文化广场",
+    "place": "square"
+  }
+},
+{
+  "type": "node",
+  "id": 7834042271,
+  "lat": 36.7204569,
+  "lon": 119.1757339,
+  "tags": {
+    "amenity": "college",
+    "name": "体育学院"
+  }
+},
+{
+  "type": "node",
+  "id": 7834042272,
+  "lat": 36.7200971,
+  "lon": 119.1751811,
+  "tags": {
+    "amenity": "college",
+    "name": "音乐学院"
+  }
+},
+{
+  "type": "node",
+  "id": 7919082186,
+  "lat": 36.7175920,
+  "lon": 119.1716467,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "潍坊学院校医院"
+  }
+},
+{
+  "type": "node",
+  "id": 7919094085,
+  "lat": 36.7183409,
+  "lon": 119.1726015,
+  "tags": {
+    "amenity": "bank",
+    "brand": "交通银行",
+    "brand:en": "Bank of Communications",
+    "brand:wikidata": "Q806680",
+    "brand:wikipedia": "en:Bank of Communications",
+    "brand:zh": "交通银行",
+    "name": "交通银行",
+    "name:en": "Bank of Communications",
+    "name:zh": "交通银行"
+  }
+},
+{
+  "type": "node",
+  "id": 7995489835,
+  "lat": 36.7074645,
+  "lon": 119.1828615,
+  "tags": {
+    "name": "山东潍坊百货集团股份有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 7995489854,
+  "lat": 36.7232218,
+  "lon": 119.1945983,
+  "tags": {
+    "name": "谭里社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8025612264,
+  "lat": 36.7077189,
+  "lon": 119.0998205,
+  "tags": {
+    "brand": "佳乐家",
+    "name": "佳乐家(胜利店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025612269,
+  "lat": 36.7057314,
+  "lon": 119.1712253,
+  "tags": {
+    "brand": "佳乐家",
+    "name": "佳乐家(金马店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642292,
+  "lat": 36.7204653,
+  "lon": 119.1429673,
+  "tags": {
+    "brand": "佳乐家",
+    "name": "佳乐家(福东店)",
+    "phone": "+86 536 685 8566",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642314,
+  "lat": 36.7068712,
+  "lon": 119.1153780,
+  "tags": {
+    "name": "佳乐家(金融街店)",
+    "phone": "+86 536 685 8168",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642353,
+  "lat": 36.7265386,
+  "lon": 119.1312384,
+  "tags": {
+    "addr:housenumber": "5999",
+    "addr:street": "北宫街",
+    "name": "佳乐家(北宫店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642369,
+  "lat": 36.7201106,
+  "lon": 119.0923280,
+  "tags": {
+    "capital": "10",
+    "name": "北关社区",
+    "name:en": "Beiguan",
+    "name:zh": "北关社区",
+    "name:zh-Hans": "北关社区",
+    "name:zh-Hant": "北關社區",
+    "name:zh-Latn-pinyin": "Běiguān Shèqū",
+    "place": "quarter",
+    "place:CN": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642383,
+  "lat": 36.7161905,
+  "lon": 119.0618768,
+  "tags": {
+    "name": "佳乐家(上城店)",
+    "phone": "+86 536 685 9377",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8025642415,
+  "lat": 36.6519878,
+  "lon": 119.1715258,
+  "tags": {
+    "name": "佳乐家(坊子店)",
+    "phone": "+86 536 685 8586",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8038841291,
+  "lat": 36.7127107,
+  "lon": 119.1208442,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "公交总公司",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8038841292,
+  "lat": 36.7122623,
+  "lon": 119.1210266,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "公交总公司",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8063128418,
+  "lat": 36.7071344,
+  "lon": 119.1308946,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "奎文区广文金燕小吃店(金马和乐)"
+  }
+},
+{
+  "type": "node",
+  "id": 8063128461,
+  "lat": 36.7061946,
+  "lon": 119.1356072,
+  "tags": {
+    "brand": "新华书店",
+    "brand:en": "Xinhua Bookstore",
+    "brand:wikidata": "Q6124193",
+    "brand:wikipedia": "en:Xinhua Bookstore",
+    "brand:zh": "新华书店",
+    "name": "新华书店(奎文新华书城)",
+    "name:en": "Xinhua Bookstore",
+    "shop": "books"
+  }
+},
+{
+  "type": "node",
+  "id": 8063128482,
+  "lat": 36.6992127,
+  "lon": 119.1429671,
+  "tags": {
+    "name": "潍坊市红十字会",
+    "office": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 8063128483,
+  "lat": 36.7000484,
+  "lon": 119.1429142,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "中国邮政",
+    "brand:en": "China Post",
+    "brand:wikidata": "Q1066476",
+    "brand:wikipedia": "en:China Post",
+    "name": "中国邮政(山东潍坊新华路邮电支局)",
+    "name:en": "China Post"
+  }
+},
+{
+  "type": "node",
+  "id": 8063129305,
+  "lat": 36.6981814,
+  "lon": 119.1429025,
+  "tags": {
+    "name": "山东潍州律师事务所",
+    "office": "lawyer"
+  }
+},
+{
+  "type": "node",
+  "id": 8063129308,
+  "lat": 36.7210191,
+  "lon": 119.1684776,
+  "tags": {
+    "name": "潍坊高新区迪克多蛋糕店",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 8063129309,
+  "lat": 36.7203482,
+  "lon": 119.1657156,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街富华路路口东",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8063129310,
+  "lat": 36.7207230,
+  "lon": 119.1665194,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街富华路路口东",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8063129334,
+  "lat": 36.7070813,
+  "lon": 119.1190432,
+  "tags": {
+    "amenity": "cinema",
+    "name": "潍坊新世纪阳光壹佰电影城有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 8066030907,
+  "lat": 36.7086648,
+  "lon": 119.2362006,
+  "tags": {
+    "name": "潍坊中科生物科技有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8090717952,
+  "lat": 36.7269082,
+  "lon": 119.1315394,
+  "tags": {
+    "amenity": "cinema",
+    "name": "潍坊世纪创美国际影城管理有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 8090717953,
+  "lat": 36.7265113,
+  "lon": 119.1316241,
+  "tags": {
+    "amenity": "bank",
+    "brand": "中国工商银行",
+    "brand:en": "Industrial and Commercial Bank of China",
+    "brand:wikidata": "Q26463",
+    "brand:wikipedia": "en:Industrial and Commercial Bank of China",
+    "name": "中国工商银行(潍坊支行东郊分理处)",
+    "name:en": "Industrial and Commercial Bank of China"
+  }
+},
+{
+  "type": "node",
+  "id": 8090774937,
+  "lat": 36.7665525,
+  "lon": 119.1799191,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "潍县北路帝都街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8090774939,
+  "lat": 36.7666504,
+  "lon": 119.1791500,
+  "tags": {
+    "amenity": "bank",
+    "brand": "中国农业银行",
+    "brand:en": "Agricultural Bank of China",
+    "brand:wikidata": "Q26298",
+    "brand:wikipedia": "en:Agricultural Bank of China",
+    "name": "中国农业银行(潍坊寒亭城关分理处)",
+    "name:en": "Agricultural Bank of China"
+  }
+},
+{
+  "type": "node",
+  "id": 8113994855,
+  "lat": 36.7212078,
+  "lon": 119.1733640,
+  "tags": {
+    "name": "百世邻里",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8113994882,
+  "lat": 36.7176921,
+  "lon": 119.1710371,
+  "tags": {
+    "landuse": "residential",
+    "name": "13号公寓",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "node",
+  "id": 8113994899,
+  "lat": 36.7174611,
+  "lon": 119.1701117,
+  "tags": {
+    "name": "学院理发",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 8113994900,
+  "lat": 36.7176007,
+  "lon": 119.1701846,
+  "tags": {
+    "name": "菜鸟驿站",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8113995063,
+  "lat": 36.7170547,
+  "lon": 119.1700580,
+  "tags": {
+    "name": "博视眼镜",
+    "shop": "optician"
+  }
+},
+{
+  "type": "node",
+  "id": 8113995064,
+  "lat": 36.7171823,
+  "lon": 119.1700589,
+  "tags": {
+    "name": "中公教育",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "node",
+  "id": 8113995065,
+  "lat": 36.7173798,
+  "lon": 119.1700580,
+  "tags": {
+    "name": "晨光考文具书店",
+    "shop": "books"
+  }
+},
+{
+  "type": "node",
+  "id": 8138018143,
+  "lat": 36.6525180,
+  "lon": 119.0868125,
+  "tags": {
+    "name": "赵家文庄",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541876,
+  "lat": 36.7143866,
+  "lon": 119.1544184,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "梦幻古堡"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541877,
+  "lat": 36.7154451,
+  "lon": 119.1550784,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "星际战舰"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541878,
+  "lat": 36.7153234,
+  "lon": 119.1552434,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "魔术自行车"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541880,
+  "lat": 36.7136251,
+  "lon": 119.1538548,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "弹跳机"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541881,
+  "lat": 36.7140012,
+  "lon": 119.1537668,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "自由飞翔"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541882,
+  "lat": 36.7136133,
+  "lon": 119.1558632,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "快乐的小鸟"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541883,
+  "lat": 36.7140761,
+  "lon": 119.1559340,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "超级无天网碰碰车"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541884,
+  "lat": 36.7155706,
+  "lon": 119.1544062,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "环园列车"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541885,
+  "lat": 36.7150309,
+  "lon": 119.1544192,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "脱口秀"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541886,
+  "lat": 36.7149790,
+  "lon": 119.1551183,
+  "tags": {
+    "amenity": "theatre",
+    "name": "演艺中心"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541887,
+  "lat": 36.7146573,
+  "lon": 119.1550277,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "大摆锤"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541889,
+  "lat": 36.7142629,
+  "lon": 119.1553902,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "翻滚音乐船"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541890,
+  "lat": 36.7139204,
+  "lon": 119.1554161,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "海盗船"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541891,
+  "lat": 36.7137024,
+  "lon": 119.1550277,
+  "tags": {
+    "attraction": "amusement_ride",
+    "name": "风之星"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541892,
+  "lat": 36.7140761,
+  "lon": 119.1548205,
+  "tags": {
+    "attraction": "carousel",
+    "name": "梦幻旋转木马"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541893,
+  "lat": 36.7212636,
+  "lon": 119.1735433,
+  "tags": {
+    "brand": "速8酒店",
+    "brand:en": "Super 8",
+    "brand:wikidata": "Q5364003",
+    "brand:wikipedia": "zh:速8酒店",
+    "brand:zh": "速8酒店",
+    "name": "速8酒店",
+    "name:en": "Super_8",
+    "name:zh": "速8酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541894,
+  "lat": 36.7173160,
+  "lon": 119.1700558,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "bubble_tea",
+    "name": "奶茶小屋"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541896,
+  "lat": 36.7172724,
+  "lon": 119.1700570,
+  "tags": {
+    "name": "金地美业",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541897,
+  "lat": 36.7172371,
+  "lon": 119.1700572,
+  "tags": {
+    "name": "创业文印",
+    "shop": "copyshop"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541898,
+  "lat": 36.7171497,
+  "lon": 119.1700581,
+  "tags": {
+    "craft": "key_cutter;electronics_repair",
+    "name": "E诚科技",
+    "shop": "computer"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541899,
+  "lat": 36.7170859,
+  "lon": 119.1700567,
+  "tags": {
+    "name": "学海图文",
+    "shop": "copyshop"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541900,
+  "lat": 36.7192822,
+  "lon": 119.1715459,
+  "tags": {
+    "name": "卷饼麻辣串",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541901,
+  "lat": 36.7192646,
+  "lon": 119.1715203,
+  "tags": {
+    "name": "茶美客美食",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541902,
+  "lat": 36.7192528,
+  "lon": 119.1715032,
+  "tags": {
+    "name": "朝吒吒",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541903,
+  "lat": 36.7192323,
+  "lon": 119.1714763,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "906004",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8170541904,
+  "lat": 36.7192098,
+  "lon": 119.1714543,
+  "tags": {
+    "craft": "confectionery",
+    "name": "百香林"
+  }
+},
+{
+  "type": "node",
+  "id": 8170704741,
+  "lat": 36.7178704,
+  "lon": 119.1725694,
+  "tags": {
+    "amenity": "police",
+    "name": "学院派出所"
+  }
+},
+{
+  "type": "node",
+  "id": 8276675630,
+  "lat": 36.6973539,
+  "lon": 119.0920999,
+  "tags": {
+    "name": "售票处(北)",
+    "shop": "ticket"
+  }
+},
+{
+  "type": "node",
+  "id": 8276675631,
+  "lat": 36.6968140,
+  "lon": 119.0933467,
+  "tags": {
+    "name": "中铁快运股份有限公司潍坊站营业部",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8303155651,
+  "lat": 36.6975261,
+  "lon": 119.1048199,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "汽车总站(123)",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8308523964,
+  "lat": 36.7752702,
+  "lon": 119.2058579,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "“商业街”牌坊",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 8308544318,
+  "lat": 36.7752543,
+  "lon": 119.2045769,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "\"自强不息\"牌坊",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 8336650140,
+  "lat": 36.7632003,
+  "lon": 119.1334013,
+  "tags": {
+    "amenity": "post_office",
+    "name": "申通快递(潍坊转运中心)"
+  }
+},
+{
+  "type": "node",
+  "id": 8354108686,
+  "lat": 36.7856996,
+  "lon": 119.0581146,
+  "tags": {
+    "name": "山东省潍坊生建机械有限责任公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8354108701,
+  "lat": 36.6952944,
+  "lon": 119.1141987,
+  "tags": {
+    "capital": "8",
+    "name": "潍州路街道",
+    "name:en": "Weizhoulu",
+    "name:zh": "潍州路街道",
+    "name:zh-Hans": "潍州路街道",
+    "name:zh-Hant": "濰州路街道",
+    "name:zh-Latn-pinyin": "Wéizhōulù Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q14767844",
+    "wikipedia": "zh:潍州路街道"
+  }
+},
+{
+  "type": "node",
+  "id": 8354108713,
+  "lat": 36.6894681,
+  "lon": 119.1100216,
+  "tags": {
+    "name": "黄家社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376378832,
+  "lat": 36.6803121,
+  "lon": 119.0494607,
+  "tags": {
+    "name": "官家庄",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376422005,
+  "lat": 36.7042809,
+  "lon": 119.0978008,
+  "tags": {
+    "capital": "8",
+    "name": "南关街道",
+    "name:en": "Nanguan",
+    "name:zh": "南关街道",
+    "name:zh-Hans": "南关街道",
+    "name:zh-Hant": "南關街道",
+    "name:zh-Latn-pinyin": "Nánguān Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10906995",
+    "wikipedia": "zh:南关街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 8376422009,
+  "lat": 36.7003393,
+  "lon": 119.0926815,
+  "tags": {
+    "amenity": "bank",
+    "name": "潍坊银行(火车站支行)"
+  }
+},
+{
+  "type": "node",
+  "id": 8376422010,
+  "lat": 36.6981111,
+  "lon": 119.0950926,
+  "tags": {
+    "name": "可好",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8381428944,
+  "lat": 36.7197518,
+  "lon": 119.1226042,
+  "tags": {
+    "capital": "8",
+    "name": "大虞街道",
+    "name:en": "Dayu",
+    "name:zh": "大虞街道",
+    "name:zh-Hans": "大虞街道",
+    "name:zh-Hant": "大虞街道",
+    "name:zh-Latn-pinyin": "Dàyú Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10937921",
+    "wikipedia": "zh:大虞街道"
+  }
+},
+{
+  "type": "node",
+  "id": 8381428962,
+  "lat": 36.7143000,
+  "lon": 119.1416076,
+  "tags": {
+    "capital": "10",
+    "name": "陈家社区",
+    "name:en": "Chenjia",
+    "name:zh": "陈家社区",
+    "name:zh-Hans": "陈家社区",
+    "name:zh-Hant": "陳家社區",
+    "name:zh-Latn-pinyin": "Chénjiā Shèqū",
+    "place": "quarter",
+    "place:CN": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8381429135,
+  "lat": 36.7092548,
+  "lon": 119.1575605,
+  "tags": {
+    "amenity": "police",
+    "name": "潍坊市公安消防分局"
+  }
+},
+{
+  "type": "node",
+  "id": 8381429217,
+  "lat": 36.7132911,
+  "lon": 119.1989536,
+  "tags": {
+    "name": "上实环境水务股份有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8434690258,
+  "lat": 36.6989508,
+  "lon": 119.2157482,
+  "tags": {
+    "man_made": "works",
+    "name": "山东雅士股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 8477827944,
+  "lat": 36.7305513,
+  "lon": 119.1791812,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "北宫东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8477827966,
+  "lat": 36.7239772,
+  "lon": 119.1793414,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "北宫东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8477827973,
+  "lat": 36.7228368,
+  "lon": 119.1790936,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "福寿东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479374706,
+  "lat": 36.7195335,
+  "lon": 119.1792836,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "福寿东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479374709,
+  "lat": 36.7154625,
+  "lon": 119.1789728,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "东风东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479374711,
+  "lat": 36.7330656,
+  "lon": 119.1794321,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "卧龙东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479374713,
+  "lat": 36.7355619,
+  "lon": 119.1791281,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "卧龙东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479391622,
+  "lat": 36.7097790,
+  "lon": 119.1787773,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "东风东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8479391630,
+  "lat": 36.7079234,
+  "lon": 119.1785300,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "西金马巷"
+  }
+},
+{
+  "type": "node",
+  "id": 8479391636,
+  "lat": 36.7086106,
+  "lon": 119.1783451,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "胜利东街"
+  }
+},
+{
+  "type": "node",
+  "id": 8510929032,
+  "lat": 36.7619455,
+  "lon": 119.2500068,
+  "tags": {
+    "amenity": "post_office",
+    "name": "中通快递(潍坊中转部)"
+  }
+},
+{
+  "type": "node",
+  "id": 8510929043,
+  "lat": 36.7727766,
+  "lon": 119.2000051,
+  "tags": {
+    "capital": "8",
+    "name": "寒亭街道",
+    "name:en": "Hanting",
+    "name:zh": "寒亭街道",
+    "name:zh-Hans": "寒亭街道",
+    "name:zh-Hant": "寒亭街道",
+    "name:zh-Latn-pinyin": "Hántíng Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10954960",
+    "wikipedia": "zh:寒亭街道"
+  }
+},
+{
+  "type": "node",
+  "id": 8526940941,
+  "lat": 36.7323928,
+  "lon": 119.1287373,
+  "tags": {
+    "amenity": "college",
+    "name": "潍坊市建设职业中等专业学校"
+  }
+},
+{
+  "type": "node",
+  "id": 8569257700,
+  "lat": 36.7293391,
+  "lon": 119.1382158,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区大虞街道社区卫生服务中心",
+    "phone": "+86 536 507 8370"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323824,
+  "lat": 36.7344347,
+  "lon": 119.1267973,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区大虞街道红旗社区卫生服务站",
+    "phone": "+86 536 899 6859"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323835,
+  "lat": 36.7079636,
+  "lon": 119.1327130,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区广文街道社区卫生服务中心",
+    "phone": "+86 536 898 5938"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323852,
+  "lat": 36.7005445,
+  "lon": 119.1147921,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区潍州路街道社区卫生服务中心",
+    "phone": "+86 536 822 3686"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323867,
+  "lat": 36.7053485,
+  "lon": 119.1391775,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区梨园街道社区卫生服务中心",
+    "phone": "+86 536 225 9361"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323898,
+  "lat": 36.6894718,
+  "lon": 119.1239021,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区梨园街道社区卫生服务中心"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323899,
+  "lat": 36.7143404,
+  "lon": 119.1173709,
+  "tags": {
+    "addr:city": "潍坊市",
+    "addr:district": "奎文区",
+    "addr:housenumber": "7",
+    "addr:postcode": "261041",
+    "addr:province": "山东省",
+    "addr:street": "中学街",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "东关街道中学街社区卫生服务中心",
+    "operator": "潍坊市第二人民医院"
+  }
+},
+{
+  "type": "node",
+  "id": 8569323909,
+  "lat": 36.6674214,
+  "lon": 119.1196889,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "奎文区廿里堡街道社区卫生服务中心",
+    "phone": "+86 536 852 0007"
+  }
+},
+{
+  "type": "node",
+  "id": 8572207639,
+  "lat": 36.7103958,
+  "lon": 119.0867008,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "潍城区城关街道社区卫生服务中心",
+    "phone": "+86 183 6960 3717"
+  }
+},
+{
+  "type": "node",
+  "id": 8572207661,
+  "lat": 36.7079776,
+  "lon": 119.0932866,
+  "tags": {
+    "name": "潍坊市潍城区疾病预防控制中心",
+    "office": "quango"
+  }
+},
+{
+  "type": "node",
+  "id": 8572207668,
+  "lat": 36.7078023,
+  "lon": 119.0930434,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "潍城区南关街道社区卫生服务中心",
+    "phone": "+86 536 818 0627"
+  }
+},
+{
+  "type": "node",
+  "id": 8586984333,
+  "lat": 36.7087007,
+  "lon": 119.1969345,
+  "tags": {
+    "brand": "佳乐家",
+    "name": "佳乐家TOP会员店(谷德茂店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8586984334,
+  "lat": 36.7086094,
+  "lon": 119.1989255,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(茂街店)",
+    "phone": "+86 536 812 6025"
+  }
+},
+{
+  "type": "node",
+  "id": 8586984375,
+  "lat": 36.7210783,
+  "lon": 119.1560660,
+  "tags": {
+    "addr:housenumber": "220",
+    "addr:street": "创业街",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "高新区新城社区卫生服务中心",
+    "phone": "+86 536 888 0225"
+  }
+},
+{
+  "type": "node",
+  "id": 8609308433,
+  "lat": 36.6857763,
+  "lon": 119.1761285,
+  "tags": {
+    "amenity": "cinema",
+    "name": "恒大嘉凯影城(潍坊高新店)",
+    "operator": "山东省恒大嘉凯影城管理有限公司潍坊高新分公司"
+  }
+},
+{
+  "type": "node",
+  "id": 8609308441,
+  "lat": 36.6850680,
+  "lon": 119.1752686,
+  "tags": {
+    "addr:housenumber": "132",
+    "addr:street": "杏林街",
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(杏林街店)",
+    "phone": "+86 156 8915 7717"
+  }
+},
+{
+  "type": "node",
+  "id": 8647951284,
+  "lat": 36.7026675,
+  "lon": 119.0979525,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "branch": "和平路店",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "907382",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8655921505,
+  "lat": 36.7106149,
+  "lon": 119.1102888,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "四平路东风街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 8660967278,
+  "lat": 36.7148196,
+  "lon": 119.0908855,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(月河店)"
+  }
+},
+{
+  "type": "node",
+  "id": 8706618575,
+  "lat": 36.7135184,
+  "lon": 119.2481624,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "中国石化",
+    "brand:en": "Sinopec",
+    "brand:wikidata": "Q831445",
+    "brand:wikipedia": "en:Sinopec",
+    "brand:zh": "中国石化",
+    "name": "中国石化(山东潍坊第二十二加油站)",
+    "name:en": "Sinopec",
+    "name:zh": "中国石化"
+  }
+},
+{
+  "type": "node",
+  "id": 8706618579,
+  "lat": 36.7143610,
+  "lon": 119.2488972,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "中国石化",
+    "brand:en": "Sinopec",
+    "brand:wikidata": "Q831445",
+    "brand:wikipedia": "en:Sinopec",
+    "brand:zh": "中国石化",
+    "name": "中国石化(山东潍坊第二十六加油站)",
+    "name:en": "Sinopec",
+    "name:zh": "中国石化"
+  }
+},
+{
+  "type": "node",
+  "id": 8719017182,
+  "lat": 36.6630094,
+  "lon": 119.1154983,
+  "tags": {
+    "name": "南屯社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8725462307,
+  "lat": 36.7149506,
+  "lon": 119.2160634,
+  "tags": {
+    "addr:city": "潍坊市",
+    "addr:district": "高新区",
+    "addr:housenumber": "431号",
+    "addr:postcode": "261000",
+    "addr:province": "山东省",
+    "addr:street": "东风东街",
+    "amenity": "restaurant",
+    "cuisine": "chinese;特色砂锅火锅;hotpot",
+    "name": "小地方甲鱼店",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "phone": "+86 135 6261 6978"
+  }
+},
+{
+  "type": "node",
+  "id": 8725499386,
+  "lat": 36.7065921,
+  "lon": 119.1277834,
+  "tags": {
+    "amenity": "bank",
+    "name": "上海浦东发展银行(潍坊分行)"
+  }
+},
+{
+  "type": "node",
+  "id": 8725499605,
+  "lat": 36.7064194,
+  "lon": 119.1343057,
+  "tags": {
+    "name": "潍坊市昌潍公证处",
+    "office": "notary"
+  }
+},
+{
+  "type": "node",
+  "id": 8725499627,
+  "lat": 36.7006487,
+  "lon": 119.1445785,
+  "tags": {
+    "name": "潍坊市工业发展促进中心",
+    "office": "quango"
+  }
+},
+{
+  "type": "node",
+  "id": 8725500155,
+  "lat": 36.7283225,
+  "lon": 119.1467356,
+  "tags": {
+    "capital": "8",
+    "name": "北海路街道",
+    "name:en": "Beihailu",
+    "name:zh": "北海路街道",
+    "name:zh-Hans": "北海路街道",
+    "name:zh-Hant": "北海路街道",
+    "name:zh-Latn-pinyin": "Běihǎilù Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q10903287",
+    "wikipedia": "zh:北海路街道"
+  }
+},
+{
+  "type": "node",
+  "id": 8740029802,
+  "lat": 36.7759685,
+  "lon": 119.0940368,
+  "tags": {
+    "amenity": "fuel",
+    "fuel:cng": "yes",
+    "fuel:lng": "yes",
+    "name": "港华公交(月河CNG加气站)"
+  }
+},
+{
+  "type": "node",
+  "id": 8740033529,
+  "lat": 36.7771509,
+  "lon": 119.0933337,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "经济区枢纽站",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8740033530,
+  "lat": 36.7771287,
+  "lon": 119.0929219,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "经济区枢纽站",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8741318447,
+  "lat": 36.7100081,
+  "lon": 119.2062398,
+  "tags": {
+    "name": "山东潍坊烟草有限公司;潍坊市烟草专卖局",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8741318589,
+  "lat": 36.7095787,
+  "lon": 119.2046178,
+  "tags": {
+    "name": "潍坊昌大建设集团有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8741318590,
+  "lat": 36.7098091,
+  "lon": 119.2054553,
+  "tags": {
+    "name": "潍坊港华燃气有限公司;潍坊港华公交燃气有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8741318712,
+  "lat": 36.7590169,
+  "lon": 119.1768833,
+  "tags": {
+    "addr:housenumber": "551",
+    "addr:street": "通亭街",
+    "amenity": "fuel",
+    "fuel:cng": "yes",
+    "name": "港华公交(通亭CNG加气站)"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369553,
+  "lat": 36.7081752,
+  "lon": 119.1977641,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "麦当劳",
+    "brand:en": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "zh:麦当劳",
+    "brand:zh": "麦当劳",
+    "brand:zh-Hans": "麦当劳",
+    "cuisine": "burger",
+    "name": "麦当劳",
+    "name:en": "McDonald's",
+    "name:zh": "麦当劳",
+    "name:zh-Hans": "麦当劳",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369554,
+  "lat": 36.7083234,
+  "lon": 119.1975148,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "肯德基",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:wikipedia": "zh:肯德基",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "name:zh": "肯德基",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369555,
+  "lat": 36.7084155,
+  "lon": 119.1975877,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:wikipedia": "zh:瑞幸咖啡",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369556,
+  "lat": 36.7085974,
+  "lon": 119.1977389,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "914973",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369558,
+  "lat": 36.7088712,
+  "lon": 119.1968985,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(谷德茂店)"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369559,
+  "lat": 36.7084273,
+  "lon": 119.1980146,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "CoCo都可",
+    "brand:en": "CoCo Fresh Tea & Juice",
+    "brand:wikidata": "Q65084369",
+    "brand:wikipedia": "zh:CoCo都可",
+    "brand:zh": "CoCo都可",
+    "cuisine": "bubble_tea",
+    "name": "CoCo都可",
+    "name:en": "CoCo Fresh Tea & Juice",
+    "name:zh": "CoCo都可",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8746369560,
+  "lat": 36.7082804,
+  "lon": 119.1925954,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "中国邮政",
+    "brand:en": "China Post",
+    "brand:wikidata": "Q1066476",
+    "brand:wikipedia": "en:China Post",
+    "name": "中国邮政(山东潍坊清池邮电支局)",
+    "name:en": "China Post"
+  }
+},
+{
+  "type": "node",
+  "id": 8748095983,
+  "lat": 36.7152288,
+  "lon": 119.1818431,
+  "tags": {
+    "name": "潍坊市鲁中金融资产运营管理股份有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 8821309738,
+  "lat": 36.6860369,
+  "lon": 119.1141985,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "branch": "北王佳乐家店",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8825554884,
+  "lat": 36.6931139,
+  "lon": 119.1685181,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "高新区新城街道府佑社区十甲社区卫生室;潍坊高新区人民医院新城第二接种门诊"
+  }
+},
+{
+  "type": "node",
+  "id": 8825554890,
+  "lat": 36.7317370,
+  "lon": 119.1786546,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "潍坊高新区人民医院新城第三接种门诊"
+  }
+},
+{
+  "type": "node",
+  "id": 8825554895,
+  "lat": 36.7170901,
+  "lon": 119.1816218,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "潍坊高新区人民医院清新社区卫生服务站、金融广场接种门诊"
+  }
+},
+{
+  "type": "node",
+  "id": 8828817536,
+  "lat": 36.7072689,
+  "lon": 119.1138063,
+  "tags": {
+    "name": "潍坊市糖酒食品协会;潍坊市饭店和烹饪协会;潍坊市电梯协会",
+    "office": "quango"
+  }
+},
+{
+  "type": "node",
+  "id": 8828817598,
+  "lat": 36.7011121,
+  "lon": 119.1358280,
+  "tags": {
+    "brand": "友客",
+    "name": "友客(潍坊市文化路中城国际加盟店)",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8828817604,
+  "lat": 36.7162991,
+  "lon": 119.1230324,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡(潍坊万达广场店)",
+    "ref": "A1474"
+  }
+},
+{
+  "type": "node",
+  "id": 8828817605,
+  "lat": 36.7169687,
+  "lon": 119.1231718,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "奎文区东关京味斋老北京炸酱面馆"
+  }
+},
+{
+  "type": "node",
+  "id": 8828817606,
+  "lat": 36.7139792,
+  "lon": 119.1445753,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡(印象汇商场店)"
+  }
+},
+{
+  "type": "node",
+  "id": 9013297269,
+  "lat": 36.6430873,
+  "lon": 119.1765014,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "渤海路双羊街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 9013297281,
+  "lat": 36.6478310,
+  "lon": 119.1764210,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "凤凰街"
+  }
+},
+{
+  "type": "node",
+  "id": 9013297285,
+  "lat": 36.6495613,
+  "lon": 119.1765512,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "渤海路凤凰街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 9056152096,
+  "lat": 36.6546208,
+  "lon": 119.1761430,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "凤凰街"
+  }
+},
+{
+  "type": "node",
+  "id": 9081996515,
+  "lat": 36.7174830,
+  "lon": 119.1703993,
+  "tags": {
+    "name": "学院超市",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9226607227,
+  "lat": 36.7205054,
+  "lon": 119.1175011,
+  "tags": {
+    "man_made": "works",
+    "name": "山东新华印刷厂潍坊厂"
+  }
+},
+{
+  "type": "node",
+  "id": 9245910487,
+  "lat": 36.7047095,
+  "lon": 119.1497455,
+  "tags": {
+    "brand": "Converse",
+    "brand:wikidata": "Q319515",
+    "brand:wikipedia": "en:Converse (shoe company)",
+    "name": "Converse",
+    "shop": "shoes"
+  }
+},
+{
+  "type": "node",
+  "id": 9245910488,
+  "lat": 36.7042140,
+  "lon": 119.1501887,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9245910489,
+  "lat": 36.7087145,
+  "lon": 119.1966924,
+  "tags": {
+    "brand": "Jack & Jones",
+    "brand:wikidata": "Q6077665",
+    "brand:wikipedia": "en:Jack & Jones",
+    "name": "Jack & Jones",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 9245910490,
+  "lat": 36.7043289,
+  "lon": 119.1506269,
+  "tags": {
+    "brand": "ONLY",
+    "brand:wikidata": "Q61799370",
+    "name": "ONLY",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046153,
+  "lat": 36.7112060,
+  "lon": 119.1049748,
+  "tags": {
+    "brand": "無印良品",
+    "brand:en": "Muji",
+    "brand:ja": "無印良品",
+    "brand:wikidata": "Q708789",
+    "brand:wikipedia": "ja:良品計画",
+    "name": "無印良品",
+    "name:en": "Muji",
+    "name:ja": "無印良品",
+    "official_name:en": "Ryohin Keikaku",
+    "shop": "department_store"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046154,
+  "lat": 36.7114426,
+  "lon": 119.1054157,
+  "tags": {
+    "brand": "华为",
+    "brand:en": "Huawei",
+    "brand:wikidata": "Q160120",
+    "brand:wikipedia": "en:Huawei",
+    "brand:zh": "华为",
+    "name": "华为",
+    "name:en": "Huawei",
+    "name:zh": "华为",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046155,
+  "lat": 36.7110795,
+  "lon": 119.1047945,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Dairy Queen",
+    "brand:wikidata": "Q1141226",
+    "brand:wikipedia": "en:Dairy Queen",
+    "cuisine": "ice_cream;burger",
+    "name": "Dairy Queen",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046156,
+  "lat": 36.7099320,
+  "lon": 119.1051766,
+  "tags": {
+    "brand": "Sephora",
+    "brand:wikidata": "Q2408041",
+    "brand:wikipedia": "en:Sephora",
+    "name": "Sephora",
+    "shop": "cosmetics"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046157,
+  "lat": 36.7099294,
+  "lon": 119.1060122,
+  "tags": {
+    "brand": "Nike",
+    "brand:wikidata": "Q483915",
+    "brand:wikipedia": "en:Nike, Inc.",
+    "name": "Nike",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046158,
+  "lat": 36.7095249,
+  "lon": 119.1061576,
+  "tags": {
+    "brand": "屈臣氏",
+    "brand:en": "Watson",
+    "brand:wikidata": "Q7974785",
+    "brand:wikipedia": "zh:屈臣氏個人護理店",
+    "brand:zh": "屈臣氏",
+    "name": "屈臣氏",
+    "name:en": "Watson",
+    "name:zh": "屈臣氏",
+    "shop": "chemist"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046159,
+  "lat": 36.7106705,
+  "lon": 119.1062277,
+  "tags": {
+    "brand": "Lego",
+    "brand:wikidata": "Q1063455",
+    "brand:wikipedia": "en:The Lego Group",
+    "name": "Lego",
+    "shop": "toys"
+  }
+},
+{
+  "type": "node",
+  "id": 9246046160,
+  "lat": 36.7104196,
+  "lon": 119.1059428,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "德克士",
+    "brand:en": "Dicos",
+    "brand:wikidata": "Q5273883",
+    "brand:wikipedia": "zh:德克士",
+    "brand:zh": "德克士",
+    "cuisine": "burger;chicken",
+    "name": "德克士",
+    "name:en": "Dicos",
+    "name:zh": "德克士",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9294925840,
+  "lat": 36.7215559,
+  "lon": 119.1753794,
+  "tags": {
+    "name": "潍苑超市",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 9321287955,
+  "lat": 36.6703789,
+  "lon": 119.1012746,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "青年路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308717,
+  "lat": 36.6796379,
+  "lon": 119.1406500,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "北海路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308790,
+  "lat": 36.6707230,
+  "lon": 119.1090941,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍州路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308802,
+  "lat": 36.6720709,
+  "lon": 119.1266204,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "潍州路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308846,
+  "lat": 36.6801913,
+  "lon": 119.1630610,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "北海路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308855,
+  "lat": 36.6800536,
+  "lon": 119.1674377,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "渤海路"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308870,
+  "lat": 36.6765797,
+  "lon": 119.1763962,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "宝通东街"
+  }
+},
+{
+  "type": "node",
+  "id": 9321308878,
+  "lat": 36.6828253,
+  "lon": 119.1768058,
+  "tags": {
+    "name": "宝通东街"
+  }
+},
+{
+  "type": "node",
+  "id": 9417280259,
+  "lat": 36.6764457,
+  "lon": 119.0304771,
+  "tags": {
+    "name": "夏家村",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9417280260,
+  "lat": 36.6788715,
+  "lon": 119.0366892,
+  "tags": {
+    "name": "姜家村",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9427039755,
+  "lat": 36.6947031,
+  "lon": 119.0230158,
+  "tags": {
+    "name": "团结村",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9427066556,
+  "lat": 36.7004427,
+  "lon": 119.0263351,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "潍坊鸿浩"
+  }
+},
+{
+  "type": "node",
+  "id": 9427087130,
+  "lat": 36.6981975,
+  "lon": 119.0243159,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "潍海物资"
+  }
+},
+{
+  "type": "node",
+  "id": 9427419876,
+  "lat": 36.7077891,
+  "lon": 119.0285815,
+  "tags": {
+    "man_made": "works",
+    "name": "锐泰精工"
+  }
+},
+{
+  "type": "node",
+  "id": 9427419877,
+  "lat": 36.7066210,
+  "lon": 119.0296276,
+  "tags": {
+    "man_made": "works",
+    "name": "浙江得力锯床"
+  }
+},
+{
+  "type": "node",
+  "id": 9427419878,
+  "lat": 36.7059321,
+  "lon": 119.0288617,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊市西苑水泥制品厂"
+  }
+},
+{
+  "type": "node",
+  "id": 9427419879,
+  "lat": 36.7053031,
+  "lon": 119.0291606,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊豪迪机械公司"
+  }
+},
+{
+  "type": "node",
+  "id": 9427422205,
+  "lat": 36.7076992,
+  "lon": 119.0270311,
+  "tags": {
+    "man_made": "works",
+    "name": "三江机床"
+  }
+},
+{
+  "type": "node",
+  "id": 9427430156,
+  "lat": 36.7068441,
+  "lon": 119.0265209,
+  "tags": {
+    "amenity": "vehicle_inspection",
+    "name": "潍坊市车管所瑞华机动车登记服务站"
+  }
+},
+{
+  "type": "node",
+  "id": 9472448592,
+  "lat": 36.7145916,
+  "lon": 119.1105044,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "branch": "四平路店",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9491442874,
+  "lat": 36.7223464,
+  "lon": 119.1638677,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "908964",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9491442890,
+  "lat": 36.7325984,
+  "lon": 119.1602343,
+  "tags": {
+    "amenity": "bar",
+    "name": "潍坊高新区星空精酿啤酒超市"
+  }
+},
+{
+  "type": "node",
+  "id": 9491442895,
+  "lat": 36.7153189,
+  "lon": 119.0962583,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "潍城区城关奇奇火烧店(十笏园土炉火烧)"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287364,
+  "lat": 36.7417735,
+  "lon": 119.1541456,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "919792",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287365,
+  "lat": 36.7217831,
+  "lon": 119.1738005,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "905928",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287366,
+  "lat": 36.7212244,
+  "lon": 119.1748032,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "906941",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287367,
+  "lat": 36.7086465,
+  "lon": 119.1983571,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "919503",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287368,
+  "lat": 36.6913390,
+  "lon": 119.1717676,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "910120",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9520287369,
+  "lat": 36.6862321,
+  "lon": 119.1668448,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:wikipedia": "zh:蜜雪冰城",
+    "brand:zh": "蜜雪冰城",
+    "changing_table": "no",
+    "cuisine": "ice_cream;bubble_tea",
+    "delivery": "yes",
+    "description": "中国连锁冰淇淋与茶饮品牌，提供高性价比的现制饮品",
+    "description:en": "Chinese chain store offering affordable ice cream and bubble tea",
+    "indoor_seating": "yes",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "outdoor_seating": "no",
+    "payment:alipay": "yes",
+    "payment:wechat": "yes",
+    "ref": "905265",
+    "smoking": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9685819528,
+  "lat": 36.7077059,
+  "lon": 119.0994847,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "蜜雪冰城",
+    "brand:en": "MIXUEBINGCHENG",
+    "brand:wikidata": "Q107406476",
+    "brand:zh": "蜜雪冰城",
+    "cuisine": "ice_cream;bubble_tea",
+    "name": "蜜雪冰城",
+    "name:en": "MIXUEBINGCHENG",
+    "name:zh": "蜜雪冰城",
+    "ref": "904028",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9685819541,
+  "lat": 36.7076139,
+  "lon": 119.0996023,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "胜利街和平路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 9685819542,
+  "lat": 36.7093127,
+  "lon": 119.1421386,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "肯德基",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "name:zh": "肯德基",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9769355651,
+  "lat": 36.6842101,
+  "lon": 119.1452136,
+  "tags": {
+    "landuse": "residential",
+    "name": "东岳花园小区",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "node",
+  "id": 9776871712,
+  "lat": 36.7145422,
+  "lon": 119.1213073,
+  "tags": {
+    "amenity": "school",
+    "name": "潍坊市游泳中心(潍坊市游泳学校)"
+  }
+},
+{
+  "type": "node",
+  "id": 9822332221,
+  "lat": 36.7079312,
+  "lon": 119.2045949,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "蓝色智谷",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 9822332313,
+  "lat": 36.7074732,
+  "lon": 119.2060063,
+  "tags": {
+    "name": "潍坊启迪创业孵化器有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 9822332314,
+  "lat": 36.7057837,
+  "lon": 119.1792849,
+  "tags": {
+    "name": "山东港口渤海湾港集团有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339528,
+  "lat": 36.7050825,
+  "lon": 119.1900753,
+  "tags": {
+    "name": "潍坊天歌酒店管理有限公司",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339731,
+  "lat": 36.7306230,
+  "lon": 119.1683231,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(桐荫街店)",
+    "phone": "+86 536 210 6075"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339828,
+  "lat": 36.7504993,
+  "lon": 119.1694304,
+  "tags": {
+    "name": "潍坊国安工程机械有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339830,
+  "lat": 36.7491414,
+  "lon": 119.1693820,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(首府店)",
+    "phone": "+86 536 868 8875"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339861,
+  "lat": 36.7040271,
+  "lon": 119.1027362,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(民生西街店)",
+    "phone": "+86 536 821 6608"
+  }
+},
+{
+  "type": "node",
+  "id": 9822339913,
+  "lat": 36.6875330,
+  "lon": 119.1649859,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(大观天下店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536 888 1019"
+  }
+},
+{
+  "type": "node",
+  "id": 9822340059,
+  "lat": 36.7044364,
+  "lon": 119.1894532,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(呼叫中心店)",
+    "phone": "+86 536 822 3662"
+  }
+},
+{
+  "type": "node",
+  "id": 9822340141,
+  "lat": 36.7122709,
+  "lon": 119.1645383,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(富华路店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536 899 1287"
+  }
+},
+{
+  "type": "node",
+  "id": 9828813621,
+  "lat": 36.7678549,
+  "lon": 119.1793235,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "中国石化",
+    "brand:en": "Sinopec",
+    "brand:wikidata": "Q831445",
+    "brand:zh": "中国石化",
+    "name": "中国石化",
+    "name:en": "Sinopec",
+    "name:zh": "中国石化"
+  }
+},
+{
+  "type": "node",
+  "id": 9829072811,
+  "lat": 36.7461021,
+  "lon": 119.1789660,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "中国石油",
+    "brand:en": "PetroChina",
+    "brand:wikidata": "Q503182",
+    "brand:zh": "中国石油",
+    "name": "中国石油",
+    "name:en": "PetroChina",
+    "name:zh": "中国石油"
+  }
+},
+{
+  "type": "node",
+  "id": 9980795325,
+  "lat": 36.7266630,
+  "lon": 119.0665761,
+  "tags": {
+    "brand": "蔚来中心",
+    "brand:en": "Nio House",
+    "brand:wikidata": "Q29921278",
+    "brand:zh": "蔚来中心",
+    "name": "蔚来中心",
+    "name:en": "Nio House",
+    "name:zh": "蔚来中心",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 10246792130,
+  "lat": 36.7265177,
+  "lon": 119.0671979,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10249301748,
+  "lat": 36.6963156,
+  "lon": 119.1215146,
+  "tags": {
+    "name": "爱尚客房",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855444,
+  "lat": 36.7071892,
+  "lon": 119.1109648,
+  "tags": {
+    "name": "鸢飞大酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855452,
+  "lat": 36.7070804,
+  "lon": 119.1118125,
+  "tags": {
+    "amenity": "bank",
+    "name": "潍坊银行股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855453,
+  "lat": 36.7076643,
+  "lon": 119.1105239,
+  "tags": {
+    "amenity": "bank",
+    "name": "东营银行(潍坊分行)"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855454,
+  "lat": 36.7068918,
+  "lon": 119.1113475,
+  "tags": {
+    "amenity": "bank",
+    "brand": "中国光大银行",
+    "brand:en": "China Everbright Bank",
+    "brand:wikidata": "Q10873167",
+    "brand:zh": "中国光大银行",
+    "name": "中国光大银行(潍坊奎文支行)",
+    "name:en": "China Everbright Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855519,
+  "lat": 36.7081785,
+  "lon": 119.1153235,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "中国邮政",
+    "brand:en": "China Post",
+    "brand:wikidata": "Q1066476",
+    "brand:zh": "中国邮政",
+    "name": "中国邮政(山东潍坊潍州路邮电支局)",
+    "name:en": "China Post"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855535,
+  "lat": 36.7199536,
+  "lon": 119.1625077,
+  "tags": {
+    "amenity": "post_office",
+    "brand": "中国邮政",
+    "brand:en": "China Post",
+    "brand:wikidata": "Q1066476",
+    "brand:zh": "中国邮政",
+    "name": "中国邮政(山东潍坊福寿东街邮电支局)",
+    "name:en": "China Post"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855536,
+  "lat": 36.7222725,
+  "lon": 119.1631446,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(谷德店)",
+    "phone": "+86 536 823 6618"
+  }
+},
+{
+  "type": "node",
+  "id": 10255855537,
+  "lat": 36.7225885,
+  "lon": 119.1637006,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺·家常菜(谷德店)"
+  }
+},
+{
+  "type": "node",
+  "id": 10287793536,
+  "lat": 36.7692802,
+  "lon": 119.1022371,
+  "tags": {
+    "amenity": "cinema",
+    "name": "万达影城(谷德茂店)"
+  }
+},
+{
+  "type": "node",
+  "id": 10291761152,
+  "lat": 36.7207874,
+  "lon": 119.2583856,
+  "tags": {
+    "man_made": "works",
+    "name": "山东怡合达自动化有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10295707834,
+  "lat": 36.7023094,
+  "lon": 119.1967374,
+  "tags": {
+    "name": "中国石油天然气股份有限公司华北化工销售山东分公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 10299893709,
+  "lat": 36.6903204,
+  "lon": 119.2181051,
+  "tags": {
+    "name": "潍坊新义达机械配套有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 10299990763,
+  "lat": 36.7016195,
+  "lon": 119.1959497,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "山东明润眼科医院集团有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302022385,
+  "lat": 36.7419094,
+  "lon": 119.1632374,
+  "tags": {
+    "man_made": "works",
+    "name": "山东贞明半导体技术有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302135216,
+  "lat": 36.6465920,
+  "lon": 119.2221208,
+  "tags": {
+    "man_made": "works",
+    "name": "山东新蓝环保科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302135217,
+  "lat": 36.6452441,
+  "lon": 119.2191150,
+  "tags": {
+    "man_made": "works",
+    "name": "山东吉隆达生物科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302135218,
+  "lat": 36.6452382,
+  "lon": 119.2220357,
+  "tags": {
+    "man_made": "works",
+    "name": "山东鸿泰节能科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302211838,
+  "lat": 36.6641115,
+  "lon": 119.2205957,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊天昊巾被有限责任公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707284,
+  "lat": 36.7210704,
+  "lon": 119.2310330,
+  "tags": {
+    "name": "山东绿水青山检测科技有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707287,
+  "lat": 36.7214777,
+  "lon": 119.2309751,
+  "tags": {
+    "man_made": "works",
+    "name": "山东蓝源环保科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707288,
+  "lat": 36.7208306,
+  "lon": 119.2315926,
+  "tags": {
+    "man_made": "works",
+    "name": "山东依澜纺织科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707482,
+  "lat": 36.7416744,
+  "lon": 119.1675811,
+  "tags": {
+    "name": "山东新佳祥检测技术有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707483,
+  "lat": 36.7416274,
+  "lon": 119.1666485,
+  "tags": {
+    "man_made": "works",
+    "name": "山东恒美电子科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707488,
+  "lat": 36.6641402,
+  "lon": 119.2149933,
+  "tags": {
+    "man_made": "works",
+    "name": "山东中卫诚信汽车有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10302707489,
+  "lat": 36.6650862,
+  "lon": 119.2178237,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊耐普特燃气发电设备有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10313182017,
+  "lat": 36.6842132,
+  "lon": 119.2213892,
+  "tags": {
+    "amenity": "childcare",
+    "name": "跨世纪盛瑞幼儿园"
+  }
+},
+{
+  "type": "node",
+  "id": 10313182088,
+  "lat": 36.6858259,
+  "lon": 119.2208764,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊亚和气体设备有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10565820008,
+  "lat": 36.7345989,
+  "lon": 119.0371488,
+  "tags": {
+    "name": "郝家",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10567023218,
+  "lat": 36.6725671,
+  "lon": 119.2541943,
+  "tags": {
+    "name": "董流",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10567023219,
+  "lat": 36.6760039,
+  "lon": 119.2432149,
+  "tags": {
+    "name": "南张营",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10570462972,
+  "lat": 36.7171657,
+  "lon": 119.1239945,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "蜜雪冰城",
+    "brand:en": "MIXUEBINGCHENG",
+    "brand:wikidata": "Q107406476",
+    "brand:zh": "蜜雪冰城",
+    "cuisine": "ice_cream;bubble_tea",
+    "name": "蜜雪冰城",
+    "name:en": "MIXUEBINGCHENG",
+    "name:zh": "蜜雪冰城",
+    "ref": "903548",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10841426378,
+  "lat": 36.6922036,
+  "lon": 119.2538775,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊明日宇航工业有限责任公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10841426385,
+  "lat": 36.6919253,
+  "lon": 119.2580025,
+  "tags": {
+    "man_made": "works",
+    "name": "山东高创新材料有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10841426394,
+  "lat": 36.6941981,
+  "lon": 119.2579503,
+  "tags": {
+    "man_made": "works",
+    "name": "山东卡麦龙石油机械有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 10841440511,
+  "lat": 36.7275686,
+  "lon": 119.1546238,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(239街区店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11024569834,
+  "lat": 36.7181142,
+  "lon": 119.1722215,
+  "tags": {
+    "name": "住宿接待中心",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "node",
+  "id": 11073240773,
+  "lat": 36.6698453,
+  "lon": 119.1252496,
+  "tags": {
+    "name": "中国联通奎文云计算中心",
+    "telecom": "data_center"
+  }
+},
+{
+  "type": "node",
+  "id": 11073591833,
+  "lat": 36.7345982,
+  "lon": 119.1728413,
+  "tags": {
+    "name": "潍坊市标准计量质量信息咨询服务中心",
+    "office": "quango"
+  }
+},
+{
+  "type": "node",
+  "id": 11100936710,
+  "lat": 36.6681505,
+  "lon": 119.2169351,
+  "tags": {
+    "man_made": "works",
+    "name": "山东裕同科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11156492750,
+  "lat": 36.7611777,
+  "lon": 119.1969473,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(泰祥街店)",
+    "phone": "+86 536 725 9411"
+  }
+},
+{
+  "type": "node",
+  "id": 11156492752,
+  "lat": 36.6891088,
+  "lon": 119.1508010,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(唐宁府店)",
+    "phone": "+86 536 886 3017"
+  }
+},
+{
+  "type": "node",
+  "id": 11158560368,
+  "lat": 36.6931400,
+  "lon": 119.2486262,
+  "tags": {
+    "man_made": "works",
+    "name": "佛吉亚银轮（潍坊）排气控制技术有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11160198527,
+  "lat": 36.7433978,
+  "lon": 119.1643288,
+  "tags": {
+    "man_made": "works",
+    "name": "山东天维膜技术有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11160198528,
+  "lat": 36.7434185,
+  "lon": 119.1649505,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊赛宝工业技术研究院有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11160208112,
+  "lat": 36.7398467,
+  "lon": 119.1724272,
+  "tags": {
+    "man_made": "works",
+    "name": "元旭半导体科技股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11160208174,
+  "lat": 36.7404929,
+  "lon": 119.1738226,
+  "tags": {
+    "name": "潍坊3D打印技术创新中心",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 11193681681,
+  "lat": 36.7056424,
+  "lon": 119.2450734,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊万达液压气动机械有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11193925972,
+  "lat": 36.6527088,
+  "lon": 119.2147904,
+  "tags": {
+    "man_made": "works",
+    "name": "山东胜达新材料科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287004,
+  "lat": 36.7638939,
+  "lon": 119.2064075,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "库迪咖啡",
+    "cuisine": "coffee_shop",
+    "name": "库迪咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287005,
+  "lat": 36.7638719,
+  "lon": 119.2059854,
+  "tags": {
+    "name": "有田有乐(金砖店)",
+    "shop": "greengrocer"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287095,
+  "lat": 36.7291642,
+  "lon": 119.1740913,
+  "tags": {
+    "name": "有乐有田(银枫店)",
+    "shop": "greengrocer"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287096,
+  "lat": 36.7226950,
+  "lon": 119.1657602,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "金通大药店"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287097,
+  "lat": 36.7213939,
+  "lon": 119.1569110,
+  "tags": {
+    "name": "潍坊高新区毛家生鲜超市",
+    "shop": "greengrocer"
+  }
+},
+{
+  "type": "node",
+  "id": 11196287105,
+  "lat": 36.7068291,
+  "lon": 119.1201555,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "阳光拉面烧烤"
+  }
+},
+{
+  "type": "node",
+  "id": 11197983106,
+  "lat": 36.7085226,
+  "lon": 119.1971574,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "库迪咖啡",
+    "cuisine": "coffee_shop",
+    "name": "库迪咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 11197983107,
+  "lat": 36.7050638,
+  "lon": 119.1500178,
+  "tags": {
+    "brand": "银座超市",
+    "brand:en": "Inzone",
+    "brand:wikidata": "Q123025090",
+    "brand:zh": "银座超市",
+    "name": "银座超市(潍坊店)",
+    "name:en": "Inzone",
+    "name:zh": "银座超市",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11197983119,
+  "lat": 36.7204120,
+  "lon": 119.1540879,
+  "tags": {
+    "name": "吉吉果王",
+    "shop": "greengrocer"
+  }
+},
+{
+  "type": "node",
+  "id": 11197983120,
+  "lat": 36.7320075,
+  "lon": 119.1600944,
+  "tags": {
+    "name": "惠润万家生活超市",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11197983121,
+  "lat": 36.7399984,
+  "lon": 119.1546319,
+  "tags": {
+    "brand": "佳乐家family",
+    "name": "佳乐家family(歌尔店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11197989541,
+  "lat": 36.7406214,
+  "lon": 119.1094187,
+  "tags": {
+    "name": "悦尚mini鲜食社区超市(阳光店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11197989547,
+  "lat": 36.7294834,
+  "lon": 119.1087077,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "金通大药店"
+  }
+},
+{
+  "type": "node",
+  "id": 11197989551,
+  "lat": 36.7241156,
+  "lon": 119.1133518,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "医保城"
+  }
+},
+{
+  "type": "node",
+  "id": 11197989574,
+  "lat": 36.7096430,
+  "lon": 119.1063210,
+  "tags": {
+    "brand": "福乐多超市",
+    "name": "福乐多超市",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11197989578,
+  "lat": 36.7012495,
+  "lon": 119.1098702,
+  "tags": {
+    "name": "悦尚mini鲜食社区超市(宝莲店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11226935942,
+  "lat": 36.6921412,
+  "lon": 119.1758275,
+  "tags": {
+    "brand": "银座超市",
+    "name": "银座超市",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11251139680,
+  "lat": 36.7583110,
+  "lon": 119.1682527,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(百汇店)",
+    "phone": "+86 536 888 6826",
+    "start_date": "2023-10-02"
+  }
+},
+{
+  "type": "node",
+  "id": 11259050132,
+  "lat": 36.6517564,
+  "lon": 119.1528968,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "凤还巢",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11259050133,
+  "lat": 36.6519739,
+  "lon": 119.1509798,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "麦当劳",
+    "brand:en": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:zh": "麦当劳",
+    "brand:zh-Hans": "麦当劳",
+    "cuisine": "burger",
+    "name": "麦当劳",
+    "name:en": "McDonald's",
+    "name:zh": "麦当劳",
+    "name:zh-Hans": "麦当劳",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11259050134,
+  "lat": 36.6524571,
+  "lon": 119.1515431,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11259050135,
+  "lat": 36.6524797,
+  "lon": 119.1523853,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "肯德基",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "name:zh": "肯德基",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11259050136,
+  "lat": 36.6525611,
+  "lon": 119.1526070,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "必胜客",
+    "brand:en": "Pizza Hut",
+    "brand:wikidata": "Q191615",
+    "brand:zh": "必胜客",
+    "cuisine": "pizza",
+    "name": "必胜客",
+    "name:en": "Pizza Hut",
+    "name:zh": "必胜客"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062237,
+  "lat": 36.6527684,
+  "lon": 119.1527092,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062238,
+  "lat": 36.6518379,
+  "lon": 119.1503640,
+  "tags": {
+    "amenity": "cinema",
+    "brand": "万达影城",
+    "brand:en": "Wanda Cinemas",
+    "brand:wikidata": "Q18708812",
+    "brand:zh": "万达影城",
+    "level": "4",
+    "name": "万达影城",
+    "name:en": "Wanda Cinemas",
+    "name:zh": "万达影城"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062239,
+  "lat": 36.6525563,
+  "lon": 119.1508256,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "4",
+    "name": "多福饺(坊子泰华店)",
+    "phone": "+86 132 0536 1175"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062240,
+  "lat": 36.7274135,
+  "lon": 119.1206568,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(鸢飞店)",
+    "phone": "+86 131 8169 2228"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062241,
+  "lat": 36.6921563,
+  "lon": 119.1758991,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "-1",
+    "name": "多福饺(吾悦广场店)",
+    "phone": "+86 132 8767 1532"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062242,
+  "lat": 36.7238350,
+  "lon": 119.0950488,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(北宫万家福店)",
+    "phone": "+86 156 0536 2338"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062262,
+  "lat": 36.7260517,
+  "lon": 119.1430268,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺·家常菜(吉祥店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062263,
+  "lat": 36.7161801,
+  "lon": 119.0616269,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(上城店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062320,
+  "lat": 36.7055459,
+  "lon": 119.1289248,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(胜利街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062321,
+  "lat": 36.7416335,
+  "lon": 119.1397478,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(乐川店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062374,
+  "lat": 36.7088475,
+  "lon": 119.1986633,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "2",
+    "name": "多福饺(茂街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259062375,
+  "lat": 36.7173044,
+  "lon": 119.1233087,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "3",
+    "name": "多福饺(万达店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259256419,
+  "lat": 36.7042499,
+  "lon": 119.2350203,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(保税店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277743,
+  "lat": 36.6930670,
+  "lon": 119.1297367,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(健康店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277750,
+  "lat": 36.7011062,
+  "lon": 119.1364408,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(民生街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277751,
+  "lat": 36.7398468,
+  "lon": 119.1547668,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(歌尔店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277752,
+  "lat": 36.6850799,
+  "lon": 119.1142632,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(北王店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277753,
+  "lat": 36.6872699,
+  "lon": 119.1645163,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺·家常菜(大观天下店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277754,
+  "lat": 36.7035500,
+  "lon": 119.1902696,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(中心店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277755,
+  "lat": 36.6792860,
+  "lon": 119.1665252,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(宝通街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277756,
+  "lat": 36.7045464,
+  "lon": 119.1499023,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "3",
+    "name": "多福饺(银座店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277773,
+  "lat": 36.7277606,
+  "lon": 119.1091559,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(四平路店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277774,
+  "lat": 36.7268042,
+  "lon": 119.0671953,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "level": "-1",
+    "name": "多福饺(谷德锦店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277775,
+  "lat": 36.7338247,
+  "lon": 119.0241488,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(彩虹路店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277777,
+  "lat": 36.7610018,
+  "lon": 119.1948016,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(泰祥街店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277778,
+  "lat": 36.7695934,
+  "lon": 119.1017654,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(经开谷德茂店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277779,
+  "lat": 36.7512790,
+  "lon": 119.1694094,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(首府店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11259277780,
+  "lat": 36.7164176,
+  "lon": 119.2158840,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "多福饺",
+    "name": "多福饺(府东店)"
+  }
+},
+{
+  "type": "node",
+  "id": 11264511045,
+  "lat": 36.7051906,
+  "lon": 119.1288278,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "name": "宜味客(西上虞店)",
+    "phone": "+86 536 8886531"
+  }
+},
+{
+  "type": "node",
+  "id": 11307422234,
+  "lat": 36.7381037,
+  "lon": 119.1650829,
+  "tags": {
+    "amenity": "bank",
+    "name": "潍坊银行(新城支行)"
+  }
+},
+{
+  "type": "node",
+  "id": 11351340861,
+  "lat": 36.7038702,
+  "lon": 119.2589642,
+  "tags": {
+    "man_made": "works",
+    "name": "山东甄好农业科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11351340862,
+  "lat": 36.7046230,
+  "lon": 119.2589061,
+  "tags": {
+    "man_made": "works",
+    "name": "爱美亚莎（山东） 食品科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 11351340863,
+  "lat": 36.7038295,
+  "lon": 119.2573718,
+  "tags": {
+    "name": "山东尚水检测有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 11459311834,
+  "lat": 36.7233109,
+  "lon": 119.1553844,
+  "tags": {
+    "brand": "佳乐家family",
+    "name": "佳乐家family(福海店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11459311845,
+  "lat": 36.7263287,
+  "lon": 119.1483473,
+  "tags": {
+    "name": "友谊超市(赵疃店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11459311865,
+  "lat": 36.7051336,
+  "lon": 119.1354306,
+  "tags": {
+    "brand": "佳乐家family",
+    "name": "佳乐家family(众成店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11459326670,
+  "lat": 36.6927245,
+  "lon": 119.1604994,
+  "tags": {
+    "brand": "佳乐家family",
+    "name": "佳乐家family(凯旋店)",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11476207989,
+  "lat": 36.6715185,
+  "lon": 119.2194668,
+  "tags": {
+    "name": "麦子树·耕美术馆",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11478749825,
+  "lat": 36.6470545,
+  "lon": 119.1612640,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(广场店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536 8882206"
+  }
+},
+{
+  "type": "node",
+  "id": 11499512986,
+  "lat": 36.7110565,
+  "lon": 119.1422918,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "蜜雪冰城",
+    "brand:en": "MIXUEBINGCHENG",
+    "brand:wikidata": "Q107406476",
+    "brand:zh": "蜜雪冰城",
+    "cuisine": "ice_cream;bubble_tea",
+    "name": "蜜雪冰城",
+    "name:en": "MIXUEBINGCHENG",
+    "name:zh": "蜜雪冰城",
+    "ref": "901805",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11499647808,
+  "lat": 36.7122618,
+  "lon": 119.2194274,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "潍坊市高新康复医院"
+  }
+},
+{
+  "type": "node",
+  "id": 11508805488,
+  "lat": 36.7181146,
+  "lon": 119.1877565,
+  "tags": {
+    "name": "潍坊市旅游行业协会",
+    "office": "quango"
+  }
+},
+{
+  "type": "node",
+  "id": 11530150548,
+  "lat": 36.7019588,
+  "lon": 119.1891429,
+  "tags": {
+    "name": "山东世标检测技术有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 11556663026,
+  "lat": 36.7037185,
+  "lon": 119.1114321,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "靠山屯铁锅炖"
+  }
+},
+{
+  "type": "node",
+  "id": 11592392259,
+  "lat": 36.7057346,
+  "lon": 119.1272139,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "山东第二医科大学附属医院(胜利街园区)"
+  }
+},
+{
+  "type": "node",
+  "id": 11745896701,
+  "lat": 36.7310404,
+  "lon": 119.2170058,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊高新区张家布艺厂"
+  }
+},
+{
+  "type": "node",
+  "id": 11775074967,
+  "lat": 36.6959347,
+  "lon": 119.1453402,
+  "tags": {
+    "name": "中国出口信用保险公司山东分公司潍坊营业部",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 11816596765,
+  "lat": 36.7735636,
+  "lon": 119.1996087,
+  "tags": {
+    "amenity": "bank",
+    "brand": "中国农业银行",
+    "brand:en": "Agricultural Bank of China",
+    "brand:wikidata": "Q26298",
+    "brand:zh": "中国农业银行",
+    "name": "中国农业银行",
+    "name:en": "Agricultural Bank of China",
+    "name:zh": "中国农业银行"
+  }
+},
+{
+  "type": "node",
+  "id": 11816667198,
+  "lat": 36.7738960,
+  "lon": 119.2029510,
+  "tags": {
+    "brand": "家家悦",
+    "brand:en": "JIAJIAYUE",
+    "brand:wikidata": "Q123025078",
+    "brand:zh": "家家悦",
+    "name": "家家悦",
+    "name:en": "JIAJIAYUE",
+    "name:zh": "家家悦",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11816667207,
+  "lat": 36.7739985,
+  "lon": 119.2051568,
+  "tags": {
+    "brand": "小米",
+    "brand:en": "Xiaomi",
+    "brand:wikidata": "Q1636958",
+    "brand:zh": "小米",
+    "name": "小米之家",
+    "name:en": "Mi",
+    "name:zh": "小米之家",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 11860334969,
+  "lat": 36.7036210,
+  "lon": 119.0918471,
+  "tags": {
+    "addr:housenumber": "930號",
+    "addr:street": "人民街",
+    "name": "濰坊隆鑫招待所",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 11957231490,
+  "lat": 36.7120960,
+  "lon": 119.1638169,
+  "tags": {
+    "name": "盛华园超市",
+    "opening_hours": "Mo-Su 07:00-20:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11957231491,
+  "lat": 36.7121354,
+  "lon": 119.1644925,
+  "tags": {
+    "name": "中百便利",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12055438573,
+  "lat": 36.7033442,
+  "lon": 119.1298685,
+  "tags": {
+    "name": "浩坤干洗",
+    "shop": "dry_cleaning"
+  }
+},
+{
+  "type": "node",
+  "id": 12090606343,
+  "lat": 36.7132171,
+  "lon": 119.1311340,
+  "tags": {
+    "name": "大风书店",
+    "shop": "books"
+  }
+},
+{
+  "type": "node",
+  "id": 12093873352,
+  "lat": 36.7610801,
+  "lon": 119.0505987,
+  "tags": {
+    "man_made": "works",
+    "name": "山东华全动力股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12093873353,
+  "lat": 36.7597682,
+  "lon": 119.0517082,
+  "tags": {
+    "man_made": "works",
+    "name": "山东街景智能制造科技股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12094000965,
+  "lat": 36.7640913,
+  "lon": 119.0614419,
+  "tags": {
+    "man_made": "works",
+    "name": "山东华信电炉有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12095630300,
+  "lat": 36.7220586,
+  "lon": 119.1736688,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "幸运咖",
+    "cuisine": "coffee_shop",
+    "name": "幸运咖"
+  }
+},
+{
+  "type": "node",
+  "id": 12095646006,
+  "lat": 36.7257544,
+  "lon": 119.1537326,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "灶座小锅烀饼"
+  }
+},
+{
+  "type": "node",
+  "id": 12146342396,
+  "lat": 36.7156004,
+  "lon": 119.1506085,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "富华大酒店",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12146342397,
+  "lat": 36.7158798,
+  "lon": 119.1512195,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "富华大酒店",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12146379963,
+  "lat": 36.7244295,
+  "lon": 119.1501244,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "市交通运输综合执法支队",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12146379964,
+  "lat": 36.7243903,
+  "lon": 119.1507674,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "市交通运输综合执法支队",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12401732491,
+  "lat": 36.6985933,
+  "lon": 119.2016867,
+  "tags": {
+    "man_made": "works",
+    "name": "歌尔光学科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12444644541,
+  "lat": 36.7020239,
+  "lon": 119.2438127,
+  "tags": {
+    "man_made": "works",
+    "name": "卓领电子科技（潍坊）有限公司歌尔FMF第十制造车间"
+  }
+},
+{
+  "type": "node",
+  "id": 12459923234,
+  "lat": 36.7298288,
+  "lon": 119.1363444,
+  "tags": {
+    "brand": "盒马鲜生",
+    "brand:en": "Fresh Hema",
+    "brand:wikidata": "Q58617964",
+    "brand:zh": "盒马鲜生",
+    "name": "盒马鲜生",
+    "name:en": "Fresh Hema",
+    "name:zh": "盒马鲜生",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12459923235,
+  "lat": 36.7300400,
+  "lon": 119.1358121,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "海底捞火锅",
+    "brand:en": "Haidilao Hot Pot",
+    "brand:wikidata": "Q5638920",
+    "brand:zh": "海底捞火锅",
+    "brand:zh-Hans": "海底捞火锅",
+    "brand:zh-Hant": "海底撈火鍋",
+    "cuisine": "chinese;hotpot",
+    "name": "海底捞火锅",
+    "name:en": "Haidilao Hot Pot",
+    "name:zh": "海底捞火锅",
+    "name:zh-Hans": "海底捞火锅",
+    "name:zh-Hant": "海底撈火鍋"
+  }
+},
+{
+  "type": "node",
+  "id": 12459923241,
+  "lat": 36.7047985,
+  "lon": 119.2070850,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(兰溪学府店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客"
+  }
+},
+{
+  "type": "node",
+  "id": 12461017600,
+  "lat": 36.7222675,
+  "lon": 119.1422220,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(圣荣店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536 8138662"
+  }
+},
+{
+  "type": "node",
+  "id": 12461116901,
+  "lat": 36.7073296,
+  "lon": 119.1154440,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(金融街店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536  8163934"
+  }
+},
+{
+  "type": "node",
+  "id": 12461116902,
+  "lat": 36.7196915,
+  "lon": 119.0618656,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客(上城国际店)",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客",
+    "phone": "+86 536 8880072"
+  }
+},
+{
+  "type": "node",
+  "id": 12497594919,
+  "lat": 36.6909279,
+  "lon": 119.2531678,
+  "tags": {
+    "man_made": "works",
+    "name": "山东辉锐动力科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12500866932,
+  "lat": 36.6452364,
+  "lon": 119.2234681,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊光华荣昌汽车技术有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12542157689,
+  "lat": 36.7300747,
+  "lon": 119.1361517,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "比格披萨",
+    "brand:en": "Bigpizza",
+    "brand:wikidata": "Q108167598",
+    "brand:zh": "比格披萨",
+    "cuisine": "pizza",
+    "name": "比格披萨",
+    "name:en": "Bigpizza",
+    "name:zh": "比格披萨"
+  }
+},
+{
+  "type": "node",
+  "id": 12551293920,
+  "lat": 36.6427815,
+  "lon": 119.1908060,
+  "tags": {
+    "man_made": "works",
+    "name": "山东帅克机械制造股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12551293991,
+  "lat": 36.6410257,
+  "lon": 119.1919949,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊合鑫精密机械有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12584766923,
+  "lat": 36.6963854,
+  "lon": 119.0916789,
+  "tags": {
+    "name": "潍坊",
+    "name:zh": "潍坊",
+    "public_transport": "stop_position",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12588789593,
+  "lat": 36.6962505,
+  "lon": 119.0919285,
+  "tags": {
+    "name": "潍坊站客运车场",
+    "railway": "yard",
+    "railway:position:exact:胶济": "180.012"
+  }
+},
+{
+  "type": "node",
+  "id": 12588789594,
+  "lat": 36.6958627,
+  "lon": 119.0915471,
+  "tags": {
+    "name": "潍坊站货运车场",
+    "railway": "yard",
+    "railway:position:exact:胶济": "179.443"
+  }
+},
+{
+  "type": "node",
+  "id": 12590443472,
+  "lat": 36.7297360,
+  "lon": 119.1842183,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Shaokao"
+  }
+},
+{
+  "type": "node",
+  "id": 12590443473,
+  "lat": 36.7312217,
+  "lon": 119.1840468,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Sunset Tea"
+  }
+},
+{
+  "type": "node",
+  "id": 12590443474,
+  "lat": 36.7312160,
+  "lon": 119.1855414,
+  "tags": {
+    "name": "Medicine Shopping",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12590443475,
+  "lat": 36.7284158,
+  "lon": 119.1877239,
+  "tags": {
+    "leisure": "park",
+    "name": "A park"
+  }
+},
+{
+  "type": "node",
+  "id": 12591026638,
+  "lat": 36.7336736,
+  "lon": 119.1820609,
+  "tags": {
+    "name": "Planting Region",
+    "natural": "wetland"
+  }
+},
+{
+  "type": "node",
+  "id": 12651935913,
+  "lat": 36.7301121,
+  "lon": 119.2169109,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊杰瑞电气设备有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12656987097,
+  "lat": 36.7098794,
+  "lon": 119.2147401,
+  "tags": {
+    "brand": "亚朵酒店",
+    "brand:en": "Atour Hotel",
+    "brand:wikidata": "Q111081972",
+    "brand:zh": "亚朵酒店",
+    "name": "亚朵酒店",
+    "name:en": "Atour Hotel",
+    "name:zh": "亚朵酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12672829318,
+  "lat": 36.7184028,
+  "lon": 119.1235585,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "蜜雪冰城",
+    "brand:en": "MIXUEBINGCHENG",
+    "brand:wikidata": "Q107406476",
+    "brand:zh": "蜜雪冰城",
+    "cuisine": "ice_cream;bubble_tea",
+    "name": "蜜雪冰城",
+    "name:en": "MIXUEBINGCHENG",
+    "name:zh": "蜜雪冰城",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12719014302,
+  "lat": 36.7247889,
+  "lon": 119.2092385,
+  "tags": {
+    "man_made": "works",
+    "name": "博杜安（潍坊）动力有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12719014323,
+  "lat": 36.7154147,
+  "lon": 119.2068932,
+  "tags": {
+    "alt_name": "潍柴西港新能源动力有限公司",
+    "man_made": "works",
+    "name": "潍柴（潍坊）燃气动力有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 12786422645,
+  "lat": 36.7176191,
+  "lon": 119.1096692,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "潍州和乐王"
+  }
+},
+{
+  "type": "node",
+  "id": 12786422647,
+  "lat": 36.7139435,
+  "lon": 119.1097182,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "方中山胡辣汤",
+    "name": "方中山胡辣汤"
+  }
+},
+{
+  "type": "node",
+  "id": 12794899009,
+  "lat": 36.7598606,
+  "lon": 119.1779333,
+  "tags": {
+    "name": "零跑(潍坊渤海路体验中心)",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 12794899024,
+  "lat": 36.7576546,
+  "lon": 119.1674356,
+  "tags": {
+    "name": "廿里堡",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 12817288213,
+  "lat": 36.7134899,
+  "lon": 119.1315106,
+  "tags": {
+    "amenity": "cafe",
+    "name": "一杯咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 12817317057,
+  "lat": 36.7295957,
+  "lon": 119.1353411,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "肯德基",
+    "brand:en": "KFC",
+    "brand:wikidata": "Q524757",
+    "brand:zh": "肯德基",
+    "cuisine": "chicken",
+    "name": "肯德基",
+    "name:en": "KFC",
+    "name:zh": "肯德基",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12817317058,
+  "lat": 36.7290139,
+  "lon": 119.1353815,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "cuisine": "coffee_shop",
+    "name": "Tim Hortons",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12818323344,
+  "lat": 36.7315587,
+  "lon": 119.0777485,
+  "tags": {
+    "amenity": "library",
+    "name": "潍坊学院安顺校区图书馆"
+  }
+},
+{
+  "type": "node",
+  "id": 12971207982,
+  "lat": 36.6526331,
+  "lon": 119.1515229,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Dairy Queen",
+    "brand:wikidata": "Q1141226",
+    "cuisine": "ice_cream;burger",
+    "name": "Dairy Queen",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12971207983,
+  "lat": 36.6528205,
+  "lon": 119.1510066,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "库迪咖啡",
+    "brand:en": "Cotti Coffee",
+    "brand:wikidata": "Q123370986",
+    "brand:zh": "库迪咖啡",
+    "cuisine": "coffee_shop",
+    "name": "库迪咖啡",
+    "name:en": "Cotti Coffee",
+    "name:zh": "库迪咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12971237754,
+  "lat": 36.7547106,
+  "lon": 119.0702585,
+  "tags": {
+    "name": "前杭埠",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13028524251,
+  "lat": 36.6414300,
+  "lon": 119.1240768,
+  "tags": {
+    "brand": "零跑汽车",
+    "brand:en": "LeapMotor",
+    "brand:wikidata": "Q99510294",
+    "brand:zh": "零跑汽车",
+    "name": "零跑汽车",
+    "name:en": "LeapMotor",
+    "name:zh": "零跑汽车",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 13043060994,
+  "lat": 36.7186960,
+  "lon": 119.1225003,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "特来电",
+    "brand:en": "Teld",
+    "brand:wikidata": "Q118487238",
+    "brand:zh": "特来电",
+    "name": "特来电",
+    "name:en": "Teld",
+    "name:zh": "特来电"
+  }
+},
+{
+  "type": "node",
+  "id": 13049901704,
+  "lat": 36.7050787,
+  "lon": 119.1498133,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "cuisine": "coffee_shop",
+    "name": "Tim Hortons",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13049901705,
+  "lat": 36.7043582,
+  "lon": 119.1499028,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "level": "-1",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13049901720,
+  "lat": 36.7072454,
+  "lon": 119.1421863,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082136,
+  "lat": 36.7048372,
+  "lon": 119.2291806,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082137,
+  "lat": 36.7194034,
+  "lon": 119.1714516,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082138,
+  "lat": 36.7226244,
+  "lon": 119.1657262,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082139,
+  "lat": 36.7280536,
+  "lon": 119.1545550,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082140,
+  "lat": 36.7279662,
+  "lon": 119.1545550,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082155,
+  "lat": 36.7285822,
+  "lon": 119.1521971,
+  "tags": {
+    "amenity": "bar",
+    "name": "谣颜"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082156,
+  "lat": 36.7713965,
+  "lon": 119.1199683,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082157,
+  "lat": 36.7051465,
+  "lon": 119.1310579,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082158,
+  "lat": 36.7053065,
+  "lon": 119.1277734,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082159,
+  "lat": 36.7066634,
+  "lon": 119.1191698,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082160,
+  "lat": 36.7126077,
+  "lon": 119.1050303,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13062082161,
+  "lat": 36.7083222,
+  "lon": 119.1068261,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13063072759,
+  "lat": 36.6473948,
+  "lon": 119.1613768,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13063080178,
+  "lat": 36.7154896,
+  "lon": 119.1104170,
+  "tags": {
+    "brand": "可好",
+    "name": "可好",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13063085610,
+  "lat": 36.6856908,
+  "lon": 119.1755458,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "宜味客",
+    "brand:en": "E-WEKE",
+    "brand:wikidata": "Q123025082",
+    "brand:zh": "宜味客",
+    "cuisine": "chinese;fast_food",
+    "name": "宜味客",
+    "name:en": "E-WEKE",
+    "name:zh": "宜味客"
+  }
+},
+{
+  "type": "node",
+  "id": 13063085611,
+  "lat": 36.6854913,
+  "lon": 119.1752905,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "蜜雪冰城",
+    "brand:en": "Mixue Ice Cream & Tea",
+    "brand:wikidata": "Q107406476",
+    "brand:zh": "蜜雪冰城",
+    "brand:zh-Latn-pinyin": "Mixue Bingcheng",
+    "cuisine": "ice_cream;bubble_tea",
+    "name": "蜜雪冰城",
+    "name:en": "Mixue Ice Cream & Tea",
+    "name:zh": "蜜雪冰城",
+    "name:zh-Latn-pinyin": "Mixue Bingcheng",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13069262938,
+  "lat": 36.7181497,
+  "lon": 119.1216742,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "那些年潮汕牛肉火锅"
+  }
+},
+{
+  "type": "node",
+  "id": 13096389761,
+  "lat": 36.6448639,
+  "lon": 119.1609095,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "鲜鸢记野馄饨"
+  }
+},
+{
+  "type": "node",
+  "id": 13096389762,
+  "lat": 36.6447137,
+  "lon": 119.1602673,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "塔斯汀",
+    "brand:en": "Tastien",
+    "brand:wikidata": "Q117191831",
+    "brand:zh": "塔斯汀",
+    "cuisine": "burger",
+    "delivery": "yes",
+    "name": "塔斯汀",
+    "name:en": "Tastien",
+    "name:zh": "塔斯汀",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13096392556,
+  "lat": 36.6850284,
+  "lon": 119.1692482,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "欢熹菜馆"
+  }
+},
+{
+  "type": "node",
+  "id": 13096479885,
+  "lat": 36.6658001,
+  "lon": 119.0423197,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "特来电",
+    "brand:en": "Teld",
+    "brand:wikidata": "Q118487238",
+    "brand:zh": "特来电",
+    "name": "特来电",
+    "name:en": "Teld",
+    "name:zh": "特来电"
+  }
+},
+{
+  "type": "node",
+  "id": 13096485077,
+  "lat": 36.7022366,
+  "lon": 119.0994771,
+  "tags": {
+    "name": "新宇胶带",
+    "shop": "hardware"
+  }
+},
+{
+  "type": "node",
+  "id": 13096495667,
+  "lat": 36.6995161,
+  "lon": 119.0985899,
+  "tags": {
+    "name": "潍坊人民商城恒泰五金机电总汇",
+    "shop": "hardware"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853160,
+  "lat": 36.7116337,
+  "lon": 119.2251405,
+  "tags": {
+    "name": "浞月社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853161,
+  "lat": 36.7185891,
+  "lon": 119.2139180,
+  "tags": {
+    "name": "府东社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853162,
+  "lat": 36.7154491,
+  "lon": 119.2196733,
+  "tags": {
+    "name": "清池社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853163,
+  "lat": 36.7108074,
+  "lon": 119.2017016,
+  "tags": {
+    "name": "花园社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853164,
+  "lat": 36.7121776,
+  "lon": 119.1957288,
+  "tags": {
+    "name": "商城社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853165,
+  "lat": 36.7029519,
+  "lon": 119.2013834,
+  "tags": {
+    "name": "永春社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853166,
+  "lat": 36.7047250,
+  "lon": 119.2090609,
+  "tags": {
+    "name": "智谷社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853167,
+  "lat": 36.7022411,
+  "lon": 119.2286261,
+  "tags": {
+    "name": "浞岛社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853168,
+  "lat": 36.6964856,
+  "lon": 119.2202786,
+  "tags": {
+    "name": "清和社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853169,
+  "lat": 36.6909881,
+  "lon": 119.1898202,
+  "tags": {
+    "name": "光电社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853170,
+  "lat": 36.6836343,
+  "lon": 119.2113747,
+  "tags": {
+    "name": "盛春社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853171,
+  "lat": 36.6888588,
+  "lon": 119.2267576,
+  "tags": {
+    "name": "浞景社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853172,
+  "lat": 36.6885385,
+  "lon": 119.2404613,
+  "tags": {
+    "name": "张营社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853173,
+  "lat": 36.6787411,
+  "lon": 119.2292505,
+  "tags": {
+    "name": "浞源社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853174,
+  "lat": 36.6786166,
+  "lon": 119.1961108,
+  "tags": {
+    "name": "宝通社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13100853175,
+  "lat": 36.6658848,
+  "lon": 119.1897752,
+  "tags": {
+    "name": "油坊社区",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13105980197,
+  "lat": 36.6986188,
+  "lon": 119.1223621,
+  "tags": {
+    "entrance": "yes",
+    "name": "6号门"
+  }
+},
+{
+  "type": "node",
+  "id": 13105987706,
+  "lat": 36.6975012,
+  "lon": 119.1251416,
+  "tags": {
+    "entrance": "yes",
+    "name": "7号门"
+  }
+},
+{
+  "type": "node",
+  "id": 13105987717,
+  "lat": 36.6993692,
+  "lon": 119.1239926,
+  "tags": {
+    "entrance": "yes",
+    "name": "5号门"
+  }
+},
+{
+  "type": "node",
+  "id": 13105987718,
+  "lat": 36.7006526,
+  "lon": 119.1278702,
+  "tags": {
+    "entrance": "yes",
+    "name": "2号门"
+  }
+},
+{
+  "type": "node",
+  "id": 13140782534,
+  "lat": 36.6454531,
+  "lon": 119.2209786,
+  "tags": {
+    "man_made": "works",
+    "name": "山东新蓝环保科技有限公司南厂区"
+  }
+},
+{
+  "type": "node",
+  "id": 13140782535,
+  "lat": 36.7409268,
+  "lon": 119.1574417,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊歌尔微电子有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13164586439,
+  "lat": 36.7140186,
+  "lon": 119.1013119,
+  "tags": {
+    "amenity": "bar",
+    "name": "共台"
+  }
+},
+{
+  "type": "node",
+  "id": 13165070467,
+  "lat": 36.7008399,
+  "lon": 119.1550894,
+  "tags": {
+    "amenity": "theatre",
+    "name": "New Space"
+  }
+},
+{
+  "type": "node",
+  "id": 13165141077,
+  "lat": 36.7078668,
+  "lon": 119.1092207,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "潍坊-济南机场",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 13165141085,
+  "lat": 36.7105602,
+  "lon": 119.1011319,
+  "tags": {
+    "amenity": "cinema",
+    "name": "和平影城"
+  }
+},
+{
+  "type": "node",
+  "id": 13167385664,
+  "lat": 36.7096675,
+  "lon": 119.2331866,
+  "tags": {
+    "name": "华扩（山东）检测技术有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 13175479793,
+  "lat": 36.7204052,
+  "lon": 119.1494130,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13175479794,
+  "lat": 36.7204698,
+  "lon": 119.1497688,
+  "tags": {
+    "name": "《齐鲁晚报》潍坊记者站",
+    "office": "newspaper"
+  }
+},
+{
+  "type": "node",
+  "id": 13200895561,
+  "lat": 36.6955196,
+  "lon": 119.1344096,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "潍州和乐王"
+  }
+},
+{
+  "type": "node",
+  "id": 13200895562,
+  "lat": 36.7000579,
+  "lon": 119.1349480,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "聚福缘潍县大虾面"
+  }
+},
+{
+  "type": "node",
+  "id": 13200902256,
+  "lat": 36.7121362,
+  "lon": 119.1310348,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "传泓和乐"
+  }
+},
+{
+  "type": "node",
+  "id": 13203000058,
+  "lat": 36.7011133,
+  "lon": 119.1361849,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13203000059,
+  "lat": 36.7044106,
+  "lon": 119.1500984,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "味千拉面",
+    "brand:en": "Ajisen Ramen",
+    "brand:ja": "味千ラーメン",
+    "brand:wikidata": "Q4699761",
+    "brand:zh": "味千拉面",
+    "cuisine": "ramen",
+    "name": "味千拉面",
+    "name:en": "Ajisen Ramen",
+    "name:ja": "味千ラーメン",
+    "name:zh": "味千拉面"
+  }
+},
+{
+  "type": "node",
+  "id": 13203000060,
+  "lat": 36.7043883,
+  "lon": 119.1501263,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "阿香米线",
+    "brand:en": "AXIANG Rice Noodles",
+    "brand:wikidata": "Q108213039",
+    "brand:zh": "阿香米线",
+    "cuisine": "chinese;rice_noodles",
+    "name": "阿香米线",
+    "name:en": "AXIANG Rice Noodles",
+    "name:zh": "阿香米线"
+  }
+},
+{
+  "type": "node",
+  "id": 13208080163,
+  "lat": 36.7305716,
+  "lon": 119.1036096,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "赵匡胤像",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13240961328,
+  "lat": 36.7138265,
+  "lon": 119.1028641,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "八大碗"
+  }
+},
+{
+  "type": "node",
+  "id": 13242740255,
+  "lat": 36.7073069,
+  "lon": 119.0963246,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13249264427,
+  "lat": 36.6612174,
+  "lon": 119.1267981,
+  "tags": {
+    "name": "潍坊市非物质文化遗产馆",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 13257411937,
+  "lat": 36.7485886,
+  "lon": 119.1464135,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "国家电网",
+    "brand:en": "State Grid",
+    "brand:wikidata": "Q209078",
+    "brand:zh": "国家电网",
+    "name": "国家电网",
+    "name:en": "State Grid",
+    "name:zh": "国家电网",
+    "operator": "国家电网有限公司",
+    "operator:en": "State Grid Corporation of China",
+    "operator:wikidata": "Q209078",
+    "operator:zh": "国家电网有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13285269510,
+  "lat": 36.6976764,
+  "lon": 119.2102185,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊京为高科电子科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13287231435,
+  "lat": 36.7110412,
+  "lon": 119.1075121,
+  "tags": {
+    "name": "SONGSTORE",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 13300815382,
+  "lat": 36.6888701,
+  "lon": 119.1279448,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "国家电网",
+    "brand:en": "State Grid",
+    "brand:wikidata": "Q209078",
+    "brand:zh": "国家电网",
+    "name": "国家电网",
+    "name:en": "State Grid",
+    "name:zh": "国家电网",
+    "operator": "国家电网有限公司",
+    "operator:en": "State Grid Corporation of China",
+    "operator:wikidata": "Q209078",
+    "operator:zh": "国家电网有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13300815389,
+  "lat": 36.7030615,
+  "lon": 119.1035106,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13304957737,
+  "lat": 36.7191616,
+  "lon": 119.2007613,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊鸿栩电子科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13304957738,
+  "lat": 36.6926688,
+  "lon": 119.2578707,
+  "tags": {
+    "man_made": "works",
+    "name": "山东新富机械装备有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13308232329,
+  "lat": 36.7246462,
+  "lon": 119.1230496,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "亚星球",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13313025076,
+  "lat": 36.7022746,
+  "lon": 119.2450902,
+  "tags": {
+    "man_made": "works",
+    "name": "山东宾傲新能源车辆股份有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13316392204,
+  "lat": 36.7086828,
+  "lon": 119.2450311,
+  "tags": {
+    "man_made": "works",
+    "name": "山东乾祐新材料科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13370203613,
+  "lat": 36.7702313,
+  "lon": 119.1523212,
+  "tags": {
+    "name": "国网山东省电力公司潍坊市寒亭区供电公司开元供电所",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 13370203614,
+  "lat": 36.7738050,
+  "lon": 119.1535846,
+  "tags": {
+    "name": "潍坊市特种设备检验研究院",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 13388034683,
+  "lat": 36.7050925,
+  "lon": 119.0951169,
+  "tags": {
+    "amenity": "charging_station",
+    "name": "李阳充电站"
+  }
+},
+{
+  "type": "node",
+  "id": 13388034684,
+  "lat": 36.7143710,
+  "lon": 119.1104917,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13464404450,
+  "lat": 36.7050757,
+  "lon": 119.1501535,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "永和豆浆"
+  }
+},
+{
+  "type": "node",
+  "id": 13464404454,
+  "lat": 36.7029076,
+  "lon": 119.1509583,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "骏驰天下",
+    "name": "骏驰天下"
+  }
+},
+{
+  "type": "node",
+  "id": 13468479905,
+  "lat": 36.6594470,
+  "lon": 119.1293642,
+  "tags": {
+    "amenity": "theatre",
+    "name": "RedOne livehouse"
+  }
+},
+{
+  "type": "node",
+  "id": 13468479907,
+  "lat": 36.6640281,
+  "lon": 119.1268886,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "国家电网",
+    "brand:en": "State Grid",
+    "brand:wikidata": "Q209078",
+    "brand:zh": "国家电网",
+    "name": "国家电网",
+    "name:en": "State Grid",
+    "name:zh": "国家电网",
+    "operator": "国家电网有限公司",
+    "operator:en": "State Grid Corporation of China",
+    "operator:wikidata": "Q209078",
+    "operator:zh": "国家电网有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955090,
+  "lat": 36.7411310,
+  "lon": 119.1493407,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路通亭街路口南",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955091,
+  "lat": 36.7407065,
+  "lon": 119.1499688,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路通亭街路口南",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955092,
+  "lat": 36.7605541,
+  "lon": 119.1538250,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路古亭街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955093,
+  "lat": 36.7605218,
+  "lon": 119.1534372,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路古亭街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955094,
+  "lat": 36.7680703,
+  "lon": 119.1548656,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路民主街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955095,
+  "lat": 36.7709624,
+  "lon": 119.1546393,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北海路民主街路口北",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955096,
+  "lat": 36.7768407,
+  "lon": 119.1553585,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "创业孵化基地",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955097,
+  "lat": 36.7782617,
+  "lon": 119.1550439,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "创业孵化基地",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955098,
+  "lat": 36.7825283,
+  "lon": 119.1556882,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "南张氏",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13513955099,
+  "lat": 36.7825095,
+  "lon": 119.1552970,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "南张氏",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225639,
+  "lat": 36.7453664,
+  "lon": 119.0365426,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "青银高速潍坊西收费站",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225640,
+  "lat": 36.7450001,
+  "lon": 119.0364900,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "青银高速潍坊西收费站",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225641,
+  "lat": 36.7420847,
+  "lon": 119.0424227,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东七甲张",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225642,
+  "lat": 36.7416011,
+  "lon": 119.0425658,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东七甲张",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225643,
+  "lat": 36.7376641,
+  "lon": 119.0485471,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东七工业园",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225644,
+  "lat": 36.7370783,
+  "lon": 119.0487259,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "东七工业园",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225645,
+  "lat": 36.7303283,
+  "lon": 119.0569788,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "安顺路长松路路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225646,
+  "lat": 36.7329571,
+  "lon": 119.0543759,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "安顺路长松路路口北",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225647,
+  "lat": 36.7259628,
+  "lon": 119.0656017,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街清平路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225648,
+  "lat": 36.7255077,
+  "lon": 119.0661292,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街清平路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225649,
+  "lat": 36.7252193,
+  "lon": 119.0699313,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街清平路路口东",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225650,
+  "lat": 36.7256134,
+  "lon": 119.0695602,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街清平路路口东",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225651,
+  "lat": 36.7249116,
+  "lon": 119.0734410,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街友爱路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225652,
+  "lat": 36.7253075,
+  "lon": 119.0735349,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街友爱路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225653,
+  "lat": 36.7245385,
+  "lon": 119.0829795,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北关街办",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225654,
+  "lat": 36.7240996,
+  "lon": 119.0832611,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北关街办",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225655,
+  "lat": 36.7243876,
+  "lon": 119.0803075,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街怡园路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514225656,
+  "lat": 36.7247342,
+  "lon": 119.0800773,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "北宫街怡园路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250417,
+  "lat": 36.7197850,
+  "lon": 119.0884636,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街月河路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250418,
+  "lat": 36.7199668,
+  "lon": 119.0891922,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "福寿街月河路路口西",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250419,
+  "lat": 36.7183564,
+  "lon": 119.0907870,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路小学",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250420,
+  "lat": 36.7184585,
+  "lon": 119.0904909,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路小学",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250421,
+  "lat": 36.7146353,
+  "lon": 119.0901292,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路西园街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250422,
+  "lat": 36.7140064,
+  "lon": 119.0904097,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路西园街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250423,
+  "lat": 36.7119036,
+  "lon": 119.0899509,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路东风街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250424,
+  "lat": 36.7115717,
+  "lon": 119.0902421,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路东风街路口南",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250425,
+  "lat": 36.7091633,
+  "lon": 119.0897056,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路胜利街路口北",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13514250426,
+  "lat": 36.7092314,
+  "lon": 119.0900588,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "月河路胜利街路口北",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 13518738163,
+  "lat": 36.7412409,
+  "lon": 119.0450709,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "中国石化",
+    "brand:en": "Sinopec",
+    "brand:wikidata": "Q831445",
+    "brand:zh": "中国石化",
+    "name": "中国石化",
+    "name:en": "Sinopec",
+    "name:zh": "中国石化"
+  }
+},
+{
+  "type": "node",
+  "id": 13518738164,
+  "lat": 36.7414845,
+  "lon": 119.0447573,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "中国石化",
+    "name": "中国石化"
+  }
+},
+{
+  "type": "node",
+  "id": 13659277546,
+  "lat": 36.6981502,
+  "lon": 119.1300674,
+  "tags": {
+    "capital": "8",
+    "name": "广文街道",
+    "name:en": "Guangwen",
+    "name:zh": "广文街道",
+    "name:zh-Hans": "广文街道",
+    "name:zh-Hant": "廣文街道",
+    "name:zh-Latn-pinyin": "Guǎngwén Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q11062275",
+    "wikipedia": "zh:广文街道"
+  }
+},
+{
+  "type": "node",
+  "id": 13659277553,
+  "lat": 36.6981127,
+  "lon": 119.1297451,
+  "tags": {
+    "brand": "中百便利",
+    "brand:en": "Zhongbai Cv.S",
+    "brand:wikidata": "Q107204561",
+    "brand:zh": "中百便利",
+    "name": "中百便利",
+    "name:en": "Zhongbai Cv.S",
+    "name:zh": "中百便利",
+    "operator": "山东潍坊百货集团",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13659299841,
+  "lat": 36.7161227,
+  "lon": 119.0884792,
+  "tags": {
+    "capital": "8",
+    "name": "西关街道",
+    "name:en": "Xiguan",
+    "name:zh": "西关街道",
+    "name:zh-Hans": "西关街道",
+    "name:zh-Hant": "西關街道",
+    "name:zh-Latn-pinyin": "Xīguān Jiēdào",
+    "place": "suburb",
+    "place:CN": "subdistrict",
+    "wikidata": "Q14766544",
+    "wikipedia": "zh:西关街道 (潍坊市)"
+  }
+},
+{
+  "type": "node",
+  "id": 13721049506,
+  "lat": 36.6961311,
+  "lon": 119.0945535,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "昆仑网电",
+    "name": "昆仑网电"
+  }
+},
+{
+  "type": "node",
+  "id": 13830663044,
+  "lat": 36.7148185,
+  "lon": 119.1177540,
+  "tags": {
+    "addr:city": "潍坊市",
+    "addr:district": "奎文区",
+    "addr:postcode": "261041",
+    "addr:province": "山东省",
+    "addr:street": "中学街",
+    "amenity": "courthouse",
+    "name": "奎文区人民法院执行局"
+  }
+},
+{
+  "type": "node",
+  "id": 13830663045,
+  "lat": 36.7145202,
+  "lon": 119.1182926,
+  "tags": {
+    "name": "山东省水文仪器研制中心",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 13913606125,
+  "lat": 36.7096829,
+  "lon": 119.1088762,
+  "tags": {
+    "name": "奎文门社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13947883239,
+  "lat": 36.6576535,
+  "lon": 119.1487147,
+  "tags": {
+    "name": "恒信社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13947883241,
+  "lat": 36.6526212,
+  "lon": 119.1838445,
+  "tags": {
+    "name": "沟西社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13947883242,
+  "lat": 36.6486789,
+  "lon": 119.1771390,
+  "tags": {
+    "name": "新怡园社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13947883243,
+  "lat": 36.6519585,
+  "lon": 119.1740169,
+  "tags": {
+    "name": "龙凤社区",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13987986056,
+  "lat": 36.6802923,
+  "lon": 119.1100450,
+  "tags": {
+    "access": "private",
+    "fid": "1342",
+    "landuse": "military",
+    "man_made": "telescope",
+    "military": "radar",
+    "name": "奎文雷达站",
+    "source": "GOVPrivGEODB",
+    "telescope:spectrum": "radio",
+    "telescope:type": "radio"
+  }
+},
+{
+  "type": "node",
+  "id": 14045765587,
+  "lat": 36.7171139,
+  "lon": 119.1700566,
+  "tags": {
+    "brand": "中国联通",
+    "brand:en": "China Unicom",
+    "brand:wikidata": "Q1068485",
+    "brand:zh": "中国联通",
+    "name": "中国联通",
+    "name:en": "China Unicom",
+    "name:zh": "中国联通",
+    "shop": "telecommunication"
+  }
+},
+{
+  "type": "node",
+  "id": 14045765588,
+  "lat": 36.7174133,
+  "lon": 119.1700598,
+  "tags": {
+    "amenity": "food_court",
+    "name": "零食来了"
+  }
+},
+{
+  "type": "node",
+  "id": 14045765589,
+  "lat": 36.7173447,
+  "lon": 119.1700574,
+  "tags": {
+    "name": "农佳干洗五元洗鞋",
+    "shop": "dry_cleaning"
+  }
+},
+{
+  "type": "node",
+  "id": 14045765598,
+  "lat": 36.7179094,
+  "lon": 119.1735349,
+  "tags": {
+    "amenity": "food_court",
+    "name": "郯城好品第一书记优选"
+  }
+},
+{
+  "type": "node",
+  "id": 14045781303,
+  "lat": 36.7150294,
+  "lon": 119.1709396,
+  "tags": {
+    "leisure": "garden",
+    "name": "丁香园"
+  }
+},
+{
+  "type": "node",
+  "id": 14054282434,
+  "lat": 36.6422060,
+  "lon": 119.2196417,
+  "tags": {
+    "man_made": "works",
+    "name": "齐鲁高速(山东)能源科技有限公司潍坊生产基地"
+  }
+},
+{
+  "type": "node",
+  "id": 14095427391,
+  "lat": 36.7208008,
+  "lon": 119.2013919,
+  "tags": {
+    "man_made": "works",
+    "name": "潍柴巴拉德氢能科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14101430727,
+  "lat": 36.6961568,
+  "lon": 119.2551354,
+  "tags": {
+    "man_made": "works",
+    "name": "山东唐宁专用汽车有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14120802937,
+  "lat": 36.6753242,
+  "lon": 119.2200442,
+  "tags": {
+    "man_made": "works",
+    "name": "山东赛马力发电设备有限公司二厂区"
+  }
+},
+{
+  "type": "node",
+  "id": 14141683840,
+  "lat": 36.7160532,
+  "lon": 119.2090436,
+  "tags": {
+    "man_made": "works",
+    "name": "潍柴动力（潍坊）装备技术服务有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14141940746,
+  "lat": 36.7173863,
+  "lon": 119.2056746,
+  "tags": {
+    "man_made": "works",
+    "name": "潍柴电力设备有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14165485921,
+  "lat": 36.7201714,
+  "lon": 119.2029853,
+  "tags": {
+    "man_made": "works",
+    "name": "山东国创燃料电池技术创新中心有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14168970434,
+  "lat": 36.7662205,
+  "lon": 119.0791754,
+  "tags": {
+    "man_made": "works",
+    "name": "山东苏伯食品有限责任公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14180962599,
+  "lat": 36.6681708,
+  "lon": 119.2364911,
+  "tags": {
+    "man_made": "works",
+    "name": "海信天瑞（山东）磁浮科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14182635207,
+  "lat": 36.7213858,
+  "lon": 119.2371910,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊里哈维食品科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14191771800,
+  "lat": 36.7656470,
+  "lon": 119.0894449,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊众然塑料制品有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14191771801,
+  "lat": 36.7654284,
+  "lon": 119.0894409,
+  "tags": {
+    "name": "潍坊海倍特检测有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 14191771802,
+  "lat": 36.7660617,
+  "lon": 119.0894369,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊优洛斯动力科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14191771803,
+  "lat": 36.7654759,
+  "lon": 119.0905656,
+  "tags": {
+    "name": "山东水文科技服务有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 14212916325,
+  "lat": 36.6541934,
+  "lon": 119.1967397,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊华通开关有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14224708504,
+  "lat": 36.7046470,
+  "lon": 119.2520509,
+  "tags": {
+    "man_made": "works",
+    "name": "蝶飞供应链（山东）有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14258682727,
+  "lat": 36.6968989,
+  "lon": 119.0943850,
+  "tags": {
+    "brand": "友客",
+    "brand:en": "Youke",
+    "brand:wikidata": "Q140329364",
+    "brand:zh": "友客",
+    "name": "友客",
+    "name:en": "Youke",
+    "name:zh": "友客",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 14268490101,
+  "lat": 36.6876119,
+  "lon": 119.1894021,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "瑞幸咖啡",
+    "brand:en": "Luckin Coffee",
+    "brand:wikidata": "Q56811344",
+    "brand:zh": "瑞幸咖啡",
+    "cuisine": "coffee_shop",
+    "name": "瑞幸咖啡",
+    "name:en": "Luckin Coffee",
+    "name:zh": "瑞幸咖啡",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14274400129,
+  "lat": 36.7029478,
+  "lon": 119.1039986,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "超意兴",
+    "brand:en": "CHAOYIXING",
+    "brand:wikidata": "Q110221371",
+    "brand:zh": "超意兴",
+    "cuisine": "chinese",
+    "name": "超意兴",
+    "name:en": "CHAOYIXING",
+    "name:zh": "超意兴",
+    "operator": "济南超意兴餐饮有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14298714160,
+  "lat": 36.7804850,
+  "lon": 119.0672405,
+  "tags": {
+    "man_made": "works",
+    "name": "山东新天赐食品有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14298731201,
+  "lat": 36.7801953,
+  "lon": 119.0665476,
+  "tags": {
+    "man_made": "works",
+    "name": "山东德亿智能科技有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14298731206,
+  "lat": 36.7801985,
+  "lon": 119.0678478,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊元润工贸有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14299479178,
+  "lat": 36.7054102,
+  "lon": 119.1791238,
+  "tags": {
+    "name": "华泰证券股份有限公司潍坊渤海路证券营业部",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 14304212498,
+  "lat": 36.7336876,
+  "lon": 119.0319175,
+  "tags": {
+    "man_made": "works",
+    "name": "潍坊中源医药有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14305233857,
+  "lat": 36.7421890,
+  "lon": 119.1664756,
+  "tags": {
+    "name": "山东霍尔德电子科技有限公司",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 14386046116,
+  "lat": 36.7811511,
+  "lon": 119.0576795,
+  "tags": {
+    "man_made": "works",
+    "name": "山东沃泰克动力有限公司"
+  }
+},
+{
+  "type": "node",
+  "id": 14398973816,
+  "lat": 36.6660137,
+  "lon": 119.2206608,
+  "tags": {
+    "man_made": "works",
+    "name": "潍柴动力股份有限公司全固态电池试制项目"
+  }
+},
+{
+  "type": "node",
+  "id": 14412959422,
+  "lat": 36.6959473,
+  "lon": 119.0913644,
+  "tags": {
+    "name": "潍坊",
+    "name:zh": "潍坊",
+    "public_transport": "stop_position",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14412959423,
+  "lat": 36.6959816,
+  "lon": 119.0913979,
+  "tags": {
+    "name": "潍坊",
+    "name:zh": "潍坊",
+    "public_transport": "stop_position",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14506356109,
+  "lat": 36.7388041,
+  "lon": 119.1399113,
+  "tags": {
+    "brand": "桔子酒店",
+    "name": "桔子酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14506356115,
+  "lat": 36.7388756,
+  "lon": 119.1400911,
+  "tags": {
+    "amenity": "charging_station",
+    "name": "城阳区智行充电新能源技术服务部（个体工商户）充电站"
+  }
+},
+{
+  "type": "node",
+  "id": 14506356116,
+  "lat": 36.7304788,
+  "lon": 119.1353086,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "达美乐比萨",
+    "brand:en": "Domino's",
+    "brand:wikidata": "Q839466",
+    "brand:zh": "达美乐比萨",
+    "cuisine": "pizza",
+    "name": "达美乐比萨",
+    "name:en": "Domino's",
+    "name:zh": "达美乐比萨",
+    "takeaway": "yes"
+  }
+}
+
+  ]
+}

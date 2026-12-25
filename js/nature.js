@@ -1,0 +1,99 @@
+// Trees, street furniture, farm sheds, power lines.
+import * as THREE from 'three';
+import { Mesher, S, lin, hash } from './mesher.js';
+import { U } from './facade.js';
+
+function treeGeo(near, fine) {
+  const P = [], N = [], K = [], I = []; const add = (g, x, y, z, sx, sy, sz, k, j) => { const p = g.attributes.position, b = P.length / 3, idx = g.index; for (let i = 0; i < p.count; i++) { let X = p.getX(i), Y = p.getY(i), Z = p.getZ(i); const l = Math.hypot(X, Y, Z) || 1, q = 1 + (hash(Math.round(X * 50) + j * 7, Math.round(Y * 50) + Math.round(Z * 31)) - .5) * .42 * (k < .5 ? 1 : 0); N.push(X / l, Y / l, Z / l); P.push(x + X * sx * q, y + Y * sy * q, z + Z * sz * q); K.push(k, k < .5 ? .55 + .45 * (Y + 1) / 2 : 1, 0, 0); } if (idx) for (let i = 0; i < idx.count; i++) I.push(b + idx.getX(i)); else for (let i = 0; i < p.count; i++) I.push(b + i); };
+
+  if (fine) {       // trunk, forked limbs and nine leaf clumps for trees you can walk under
+    const cyl = (x0, y0, z0, x1, y1, z1, r0, r1, j) => { const g = new THREE.CylinderGeometry(r1, r0, 1, 6, 1, true), L = Math.hypot(x1 - x0, y1 - y0, z1 - z0), m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3((x1 - x0) / L, (y1 - y0) / L, (z1 - z0) / L)); m.compose(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), q, new THREE.Vector3(1, L, 1)); g.applyMatrix4(m); add(g, 0, 0, 0, 1, 1, 1, 1, j); };
+    cyl(0, 0, 0, 0, .42, 0, .034, .024, 1); cyl(0, .34, 0, .2, .6, .1, .02, .008, 2); cyl(0, .36, 0, -.18, .62, -.12, .02, .008, 3); cyl(0, .4, 0, .02, .8, -.04, .02, .007, 4);
+    [[0, .76, 0, .25, .2], [.2, .62, .1, .2, .16], [-.19, .64, -.11, .21, .17], [.06, .6, -.22, .19, .15], [-.08, .58, .22, .19, .15], [.17, .76, -.12, .17, .14], [-.15, .79, .1, .17, .14], [.02, .9, .02, .16, .11], [0, .56, 0, .24, .14]].forEach(([x, y, z, r, h], i) => {
+      add(new THREE.IcosahedronGeometry(1, 0), x, y, z, r * .86, h * .86, r * .86, 0, i + 5); 
+      const n = 17; for (let c = 0; c < n; c++) {      // leafy sprays scattered over each clump
+        const Y = 1 - 2 * (c + .5) / n, q = c * 2.39996 + i, R = Math.sqrt(1 - Y * Y), d = [Math.cos(q) * R, Y, Math.sin(q) * R], e = [hash(c, i) - .5, hash(i, c + 9) - .5, hash(c + 5, i + 3) - .5], o = new THREE.Vector3(d[0] + e[0] * 1.3, d[1] + e[1] * 1.3, d[2] + e[2] * 1.3).normalize(), u = new THREE.Vector3(-o.z, .001, o.x).normalize(), w = new THREE.Vector3().crossVectors(o, u), z2 = .082 + .035 * hash(c, i + 20), C = [x + d[0] * r, y + d[1] * h, z + d[2] * r], b = P.length / 3, l = Math.hypot(C[0], (C[1] - .62) * 1.2, C[2]) || 1;
+        for (const [s, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(C[0] + (u.x * s + w.x * t) * z2, C[1] + (u.y * s + w.y * t) * z2, C[2] + (u.z * s + w.z * t) * z2); N.push(C[0] / l * .7 + d[0] * .3, (C[1] - .62) * 1.2 / l * .7 + d[1] * .3 + .15, C[2] / l * .7 + d[2] * .3); K.push(0, .6 + .5 * Math.max(0, Math.min(1, (C[1] - .45) / .5)), s + 2 + 10 * (1 + (c + i * 3) % 7), t + 2); } I.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      } });
+  } else if (near) {
+    const ico = new THREE.IcosahedronGeometry(1, 1); add(ico, 0, .66, 0, .36, .34, .36, 0, 1); add(new THREE.IcosahedronGeometry(1, 0), .17, .5, .1, .24, .2, .24, 0, 2); add(new THREE.IcosahedronGeometry(1, 0), -.16, .52, -.12, .24, .2, .24, 0, 3);
+    add(new THREE.CylinderGeometry(.7, 1, 2, 5, 1, true), 0, .2, 0, .035, .22, .035, 1, 4);
+  } else add(new THREE.OctahedronGeometry(1, 0), 0, .56, 0, .4, .46, .4, 0, 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(K, 4)); g.setIndex(I); return g;
+}
+
+export class Forest {
+  constructor(group, recs) {
+    this.fine = treeGeo(true, true); this.near = treeGeo(true); this.far = treeGeo(false); this.fineAt = 420; this.group = group; this.tiles = recs.map(r => ({ x: r[0] * 500 + 250, z: r[1] * 500 + 250, r, m: null }));
+    const m = this.mat = new THREE.MeshStandardMaterial({ roughness: .95, envMapIntensity: .5, side: THREE.DoubleSide, shadowSide: THREE.BackSide });
+    m.onBeforeCompile = s => {
+      s.uniforms.uTime = U.uTime;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; varying vec4 vT; varying vec3 vP; uniform float uTime;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=aT; transformed.xz+=(1.-aT.x)*position.y*.012*vec2(sin(uTime*1.3+instanceMatrix[3].x),cos(uTime*1.1+instanceMatrix[3].z)); vP=(instanceMatrix*vec4(transformed,1.)).xyz;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec4 vT; varying vec3 vP; float h3(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+      float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      { float d=length(vViewPosition), nr=1.-smoothstep(90.,330.,d); float a=n3(vP*3.1), b=n3(vP*11.), e=n3(vP*23.); float leaf=a*.4+b*.38+e*.22; if(vT.x<.5&&d<3.4) discard; float card=step(.5,vT.w);
+        if(card>.5){ float sd=floor(vT.z/10.); vec2 q=vec2(vT.z-sd*10.-2.,vT.w-2.); float rr=length(q); float fw=length(fwidth(q)); float cover=0., sh=1.;
+          if(fw>.22){ if(rr>.72+.25*n3(vP*5.)) discard; }
+          else { for(int i=0;i<9;i++){ float fi=float(i); float g=fi*2.4+sd*1.7, R=sqrt((fi+.4)/9.)*.74; vec2 o=vec2(cos(g),sin(g))*R; float t=g*1.3+sd; vec2 l=mat2(cos(t),-sin(t),sin(t),cos(t))*(q-o); l/=vec2(.33,.17); float e2=dot(l,l)+.35*abs(l.x)*l.x*l.x; if(e2<1.){ cover=1.; sh=.78+.5*fract(fi*.37+sd*.21)-.35*smoothstep(.12,.0,abs(l.y)); } } if(cover<.5) discard; }
+          diffuseColor.rgb*=sh; }
+        else if(vT.x<.5&&nr>.02){ float rim=abs(dot(normalize(vNormal),normalize(vViewPosition))); if(rim<.7*nr&&b*.5+e*.5<.36+.30*(.7-rim)*nr) discard; }
+        vec3 c=diffuseColor.rgb*vT.y*mix(1.,.30+1.4*leaf,max(nr,.35)*(1.-card*.6)); c+=diffuseColor.rgb*vec3(.5,.45,.1)*smoothstep(.62,.85,leaf)*nr*.5; diffuseColor.rgb=mix(c,mix(vec3(.15,.115,.085)*(.7+.6*b),vec3(.62,.61,.57)*(.85+.2*b),step(vP.y,1.15)),vT.x); if(uSnow>0.) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.77,.84),uSnow*.78*smoothstep(.30,.62,a*.55+b*.45)*(1.-vT.x*.7)); }`);
+      s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if(vT.x<.5) normal=normalize(vNormal);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.45)*uNight*.035;').replace('varying vec4 vT;', 'uniform float uNight, uSnow; varying vec4 vT;'); s.uniforms.uNight = U.uNight; s.uniforms.uSnow = U.uSnow;
+    };
+    m.customProgramCacheKey = () => 'tree';
+  }
+  build(t) {
+    const r = t.r, n = (r.length - 2) / 3, m = new THREE.InstancedMesh(this.far, this.mat, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color(), Y = new THREE.Vector3(0, 1, 0);
+    const pal = [['#4f7a34', '#668c3c', '#44702f', '#7b9444'], ['#2f5233', '#28492f', '#38603a'], ['#6f9142', '#5b8238', '#87a04c'], ['#e3a9b8', '#efc4cf', '#d98fa5']];
+    for (let i = 0; i < n; i++) {
+      const X = r[2 + i * 3], Z = r[3 + i * 3], k = r[4 + i * 3], h1 = hash(X + t.x, Z), h2 = hash(Z, X + 7); p.set(t.x - 250 + X, 0, t.z - 250 + Z); const h = [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
+      s.set(w, h, w); q.setFromAxisAngle(Y, h2 * 6.28); M.compose(p, q, s); m.setMatrixAt(i, M); c.set(pal[k][Math.floor(h2 * pal[k].length)]).multiplyScalar(.75 + .4 * h1); m.setColorAt(i, c);
+    }
+    m.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, 6, t.z), 366); m.receiveShadow = true; this.group.add(m); t.m = m; t.r = null; t.n = n;
+  }
+  update(cam, range, on) {
+    let made = 0;
+    for (const t of this.tiles) {
+      const d = Math.hypot(cam.x - t.x, cam.z - t.z, cam.y * .8), v = on && d < range; if (v && !t.m) { if (made++ > 40) continue; this.build(t); } if (!t.m) continue; t.m.visible = v; if (!v) continue;
+      const near = Math.hypot(Math.max(0, Math.abs(cam.x - t.x) - 250), Math.max(0, Math.abs(cam.z - t.z) - 250), cam.y * .8) < this.fineAt ? 2 : d < 850 ? 1 : 0; if (t.near !== near) { t.near = near; t.m.geometry = [this.far, this.near, this.fine][near]; t.m.castShadow = d < 1500; } t.m.count = d > 3200 ? Math.ceil(t.n * .5) : t.n;
+    }
+    return made > 0;
+  }
+}
+
+function instanced(group, geo, mat, list, cx, cz) {
+  const m = new THREE.InstancedMesh(geo, mat, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), s = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+  list.forEach(([x, z, a = 0, k = 1], i) => { q.setFromAxisAngle(Y, -a); s.setScalar(k); M.compose(p.set(x, 0, z), q, s); m.setMatrixAt(i, M); }); m.computeBoundingSphere(); m.userData = { cx, cz }; group.add(m); return m;
+}
+function binned(list, size) { const T = new Map(); for (const l of list) { const k = Math.floor(l[0] / size) + ',' + Math.floor(l[1] / size); (T.get(k) || T.set(k, []).get(k)).push(l); } return [...T].map(([k, v]) => { const [a, b] = k.split(',').map(Number); return [v, (a + .5) * size, (b + .5) * size]; }); }
+
+export function furniture(group, net, facade) {
+  const near = [], R = t => net.filter(r => r[0] === t);
+  // street lamps: pole, arm and lamp head reaching over the carriageway
+  let m = new Mesher(200); const pole = lin('#b9bec2'); m.tube([0, 0, 0], [0, 8.6, 0], .11, pole, S.paint, 5, .07); m.tube([0, 8.6, 0], [1.9, 9.1, 0], .06, pole, S.paint, 4); m.box(2.2, 8.98, 0, 1, .14, .32, 0, S.glow, lin('#ffd9a0'));
+  const lampG = m.geometry(), lamps = R('lamp').map(r => [r[1] / 10, r[2] / 10, r[3]]);
+  for (const [v, x, z] of binned(lamps, 1000)) near.push(instanced(group, lampG, facade, v, x, z));
+  m = new Mesher(200); m.tube([0, 0, 0], [0, 6, 0], .12, lin('#5a5f63'), S.paint, 5); m.tube([0, 6, 0], [0, 6.2, -5], .08, lin('#5a5f63'), S.paint, 5); for (const [Y, Z] of [[5.05, -4.6], [2.5, .2]]) { m.box(0, Y, Z, .3, 1.2, .46, 0, S.matte, lin('#1a1c1e')); for (const e of [1, -1]) m.quad([e * .16, Y + .04, Z + e * .19], [e * .16, Y + .04, Z - e * .19], [e * .16, Y + 1.16, Z - e * .19], [e * .16, Y + 1.16, Z + e * .19], lin('#111111'), S.signal, 0, [0, 0, 1, 0, 1, 1, 0, 1]); } m.box(0, 0, 0, .34, .8, .34, 0, S.paint, lin('#5a5f63'));
+  for (const [v, x, z] of binned(R('signal').map(r => [r[1] / 10, r[2] / 10, r[3]]), 1000)) near.push(instanced(group, m.geometry(), facade, v, x, z));
+  // greenhouses
+  m = new Mesher(400); { const f = lin('#dfe6e4'), n = 7; for (let i = 0; i < n; i++) { const a = Math.PI * i / n, b = Math.PI * (i + 1) / n; m.quad([-36, Math.sin(a) * 3.4, Math.cos(a) * 5], [36, Math.sin(a) * 3.4, Math.cos(a) * 5], [36, Math.sin(b) * 3.4, Math.cos(b) * 5], [-36, Math.sin(b) * 3.4, Math.cos(b) * 5], f, S.paint); } }
+  for (const [v, x, z] of binned(R('greenhouse').map(r => [r[1] / 10, r[2] / 10, 0]), 3000)) instanced(group, m.geometry(), facade, v, x, z);
+  // tower cranes on building sites
+  for (const r of R('crane')) { const x = r[1] / 10, z = r[2] / 10, h = r[3] / 10, a = r[4], y = lin('#d8a51f'); m = new Mesher(300); m.box(x, 0, z, 1.8, h, 1.8, a, S.lattice, y); const c = Math.cos(a), s = Math.sin(a); m.tube([x - c * 14, h, z - s * 14], [x + c * 46, h, z + s * 46], .55, y, S.paint, 4); m.tube([x, h, z], [x, h + 8, z], .5, y, S.paint, 4); m.tube([x, h + 8, z], [x + c * 40, h + .5, z + s * 40], .1, y); m.tube([x, h + 8, z], [x - c * 13, h + .5, z - s * 13], .1, y); m.box(x - c * 12, h - 2.4, z - s * 12, 3, 2.2, 2, a, S.matte, lin('#8b8f92')); const o = new THREE.Mesh(m.geometry(), facade); o.castShadow = true; group.add(o); }
+  // pylons and lines
+  m = new Mesher(1200); { const g = lin('#aeb4b8'), H = 34; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { m.tube([a * 3.4, 0, b * 3.4], [a * .7, 22, b * .7], .14, g, S.paint, 3); m.tube([a * .7, 22, b * .7], [a * .3, H, b * .3], .1, g, S.paint, 3); } for (let i = 0; i < 5; i++) { const y = i * 4.6, w = 3.4 - i * .56, v = w - .56; m.tube([-w, y, -w], [v, y + 4.6, -v], .07, g, S.paint, 3); m.tube([w, y, w], [-v, y + 4.6, v], .07, g, S.paint, 3); m.tube([-w, y, w], [-v, y + 4.6, -v], .07, g, S.paint, 3); m.tube([w, y, -w], [v, y + 4.6, v], .07, g, S.paint, 3); } for (const y of [23, 27.5, 32]) m.tube([-6.5, y, 0], [6.5, y, 0], .16, g, S.paint, 4); }
+  const py = R('pylon').map(r => [r[1] / 10, r[2] / 10]); const dir = new Map();
+  for (const r of R('power')) for (let i = 1; i + 1 < r.length; i += 2) { const j = i + 3 < r.length ? i : i - 2; if (j > 0) dir.set(r[i] + ',' + r[i + 1], Math.atan2(r[j + 3] - r[j + 1], r[j + 2] - r[j])); }
+  if (py.length) instanced(group, m.geometry(), facade, R('pylon').map(r => [r[1] / 10, r[2] / 10, (dir.get(r[1] + ',' + r[2]) || 0) + Math.PI / 2]), 0, 0);
+  const wires = []; for (const r of R('power')) for (let i = 1; i + 3 < r.length; i += 2) { const [a, b, c, d] = [r[i] / 10, r[i + 1] / 10, r[i + 2] / 10, r[i + 3] / 10], L = Math.hypot(c - a, d - b) || 1, nx = -(d - b) / L * 6, nz = (c - a) / L * 6; for (const y of [22.6, 31.6]) for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const f = k / 6, g = (k + 1) / 6, sag = t => y - 4 * t * (1 - t) * Math.min(7, L * .03); wires.push(a + (c - a) * f + nx * s, sag(f), b + (d - b) * f + nz * s, a + (c - a) * g + nx * s, sag(g), b + (d - b) * g + nz * s); } }
+  if (wires.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3)); group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#4a4f55', transparent: true, opacity: .5 }))); }
+  // catenary masts on the main lines
+  m = new Mesher(200); m.tube([0, 0, 3.4], [0, 7.6, 3.4], .13, lin('#9aa0a4'), S.paint, 4); m.tube([0, 6.6, 3.4], [0, 6.2, -.2], .06, lin('#9aa0a4'), S.paint, 3); m.tube([0, 7.5, 3.4], [0, 6.3, .4], .05, lin('#9aa0a4'), S.paint, 3);
+  const mast = []; for (const r of R('rail')) if (r[1]) { let left = 25; for (let i = 3; i + 3 < r.length; i += 2) { const a = r[i] / 10, b = r[i + 1] / 10, c = r[i + 2] / 10, d = r[i + 3] / 10, L = Math.hypot(c - a, d - b); let t = left; while (t < L) { mast.push([a + (c - a) * t / L, b + (d - b) * t / L, Math.atan2(d - b, c - a)]); t += 50; } left = t - L; } }
+  for (const [v, x, z] of binned(mast, 1500)) near.push(instanced(group, m.geometry(), facade, v, x, z));
+  // cooling towers of the power station in the east
+  for (const r of R('cooling')) { m = new Mesher(1200); const x = r[1] / 10, z = r[2] / 10, R0 = r[3] / 10, p = []; for (let i = 0; i <= 12; i++) { const t = i / 12; p.push([R0 * (.6 + .4 * Math.pow(1 - t / .78, 2) * (t < .78 ? 1 : .55)), 4 + t * R0 * 2.1, S.matte, lin(i % 12 > 9 ? '#c7c3bb' : '#bdb9b0')]); } m.lathe(x, z, p, 28); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; m.tube([x + Math.cos(a) * R0 * 1.03, 0, z + Math.sin(a) * R0 * 1.03], [x + Math.cos(a) * R0, 4.2, z + Math.sin(a) * R0], .4, lin('#a9a59c'), S.matte, 4); } const o = new THREE.Mesh(m.geometry(), facade); o.castShadow = true; group.add(o); }
+  return { near, lamps };
+}
