@@ -1,14 +1,16 @@
 // Starts Weifang3D.exe on Windows with the internet blocked and checks the model inside its window.
 import { spawn, execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const exe = process.argv[2], wait = ms => new Promise(r => setTimeout(r, ms)), bad = [];
-const say = t => console.log(`::notice title=Windows test::${t}`), check = (ok, t) => { say((ok ? 'ok: ' : 'FAILED: ') + t); if (!ok) bad.push(t); };
+const exe = resolve(process.argv[2]), wait = ms => new Promise(r => setTimeout(r, ms)), bad = [], lines = [];
+const say = t => { console.log(t); lines.push(t.replace(/%/g, '%25').replace(/\s+/g, ' ')); }, check = (ok, t) => { say((ok ? 'ok: ' : 'FAILED: ') + t); if (!ok) bad.push(t); };
 const ps = c => execFileSync('powershell', ['-NoProfile', '-Command', c], { encoding: 'utf8' }).trim();
 const until = async (f, s) => { for (const end = Date.now() + s * 1000; Date.now() < end; await wait(500)) { const v = await f().catch(() => null); if (v) return v; } return null; };
 const gone = p => new Promise(r => { if (p.exitCode !== null) r(true); p.once('exit', () => r(true)); setTimeout(() => r(false), 15000); });
 
 const args = '--remote-debugging-port=9222 --remote-allow-origins=* --enable-unsafe-swiftshader --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"';
+process.on('uncaughtException', e => { console.log(`::error title=Windows test::${lines.join('%0A')}%0Astopped: ${String(e.stack).replace(/\s+/g, ' ').slice(0, 700)}`); process.exit(1); });
 const app = spawn(exe, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: args } });
 const page = await until(async () => (await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(p => p.type === 'page' && p.url.startsWith('http://127.0.0.1')), 60);
 check(!!page, 'the window opened with the page in it');
@@ -45,5 +47,6 @@ execFileSync('taskkill', ['/PID', String(app.pid)]); check(await gone(app), 'clo
 
 const alt = spawn(exe, ['-browser']);
 const box = await until(async () => ps(`(Get-Process -Id ${alt.pid}).MainWindowTitle`), 20); check(box === 'Weifang in 3D', 'without WebView2 it opens the default browser and says so'); alt.kill();
-if (bad.length) { console.log(`::error title=Windows test::${bad.length} checks failed: ${bad.join('; ').slice(0, 900)}`); process.exit(1); }
-process.exit(0);
+if (bad.length) { try { say('log: ' + readFileSync(process.env.LOCALAPPDATA + '\\Weifang3D\\log.txt', 'utf8').slice(0, 600)); } catch { say('no log file'); } }
+console.log(`::${bad.length ? 'error' : 'notice'} title=Windows test::${lines.join('%0A')}`);       // one message: GitHub shows only ten per step
+process.exit(bad.length ? 1 : 0);

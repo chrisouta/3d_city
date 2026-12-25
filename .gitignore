@@ -9,3 +9,4 @@ desktop/*.exe
 desktop/*.syso
 desktop/page.png
 desktop/window.png
+desktop/pack.log

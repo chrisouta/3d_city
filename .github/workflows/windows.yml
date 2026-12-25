@@ -14,19 +14,20 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        shell: pwsh
+        shell: bash
         working-directory: desktop
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Pack the model
-        run: go run ./bundle
+        run: go run ./bundle 2>&1 | tee pack.log || { echo "::error title=Pack::$(tail -3 pack.log | tr '\n' ' ')"; exit 1; }
       - name: Build
         run: |
           go run github.com/tc-hib/go-winres@v0.3.3 make --in winres.json --arch amd64
           go vet .
           go build -trimpath -ldflags "-H windowsgui -s -w" -o Weifang3D.exe .
-          "::notice title=Build::Weifang3D.exe is {0:N1} MB" -f ((Get-Item Weifang3D.exe).Length / 1MB)
+          echo "::notice title=Build::Weifang3D.exe is $(stat -c %s Weifang3D.exe) bytes"
       - name: Make sure WebView2 is here
+        shell: pwsh
         run: |
           $key = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
           if (-not (Get-ItemProperty $key -ErrorAction SilentlyContinue).pv) {
@@ -36,7 +37,7 @@ jobs:
           "::notice title=WebView2::{0}" -f (Get-ItemProperty $key -ErrorAction SilentlyContinue).pv
       - name: Test
         timeout-minutes: 8
-        run: node test.mjs .\Weifang3D.exe
+        run: node test.mjs ./Weifang3D.exe
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
