@@ -47,7 +47,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     else if(st==5){ fl=max(4.,vH-1.); bay=6.; w4=vec4(.08,.92,.72,.84); lit=.3; }
     else if(st==6){ fl=3.7; bay=4.2; w4=vec4(.06,.94,.3,.82); lit=.2; }
     else if(st==7){ fl=3.4; bay=3.3; w4=vec4(.26,.74,.32,.74); lit=.35; }
-    else if(st==8){ fl=max(3.8,vH); bay=3.2; w4=vec4(.14,.86,.1,.74); lit=.3; gc=vec3(.115,.034,.022); gr=.05; }
+    else if(st==8){ fl=max(3.8,vH); bay=3.2; w4=vec4(.14,.86,.1,.74); lit=.3; gc=sd>.79?vec3(.115,.034,.022):vec3(.070,.036,.026); gr=.05; }
     else if(st==9){ fl=3.3; bay=4.4; w4=vec4(.3,.7,.36,.76); lit=.25; }
     else if(st==10){ fl=2.95; bay=3.6; w4=vec4(.09,.91,.1,.9); lit=.0; gr=.0; gc=vec3(.03); }
     else { fl=3.1; bay=4.; w4=vec4(.24,.76,.3,.78); lit=.4; }
@@ -70,7 +70,8 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     if(st==3){ float sp=bx(f.y,.05,.26,w.y); gc=mix(gc,gc*1.9+.015,mix(sp,.2,lod)); }
     if(st==5){ base*=1.-.13*ln(p.x,.9,.35); base=mix(base,vec3(.32,.31,.29),step(p.y,1.1)); }
     if(st==6){ base=mix(base,vec3(.68,.66,.62),bx(f.y,.0,.16,w.y)*(1.-lod)*.6); }
-    if(st==8){ float br=ln(p.y,.13,.02)*.35+.0; base*=1.-br; float cl=bx(f.x,-.05,.09,w.x)+bx(f.x,.91,1.05,w.x); base=mix(base,vec3(.24,.03,.018),clamp(cl,0.,1.)*step(.6,sd)*(1.-lod)); m*=step(p.y,vH-.4); }
+    if(st==8){ float br=ln(p.y,.13,.02)*.35+.0; base*=1.-br; float cl=bx(f.x,-.05,.09,w.x)+bx(f.x,.91,1.05,w.x); base=mix(base,sd>.79?vec3(.24,.03,.018):vec3(.062,.034,.024),clamp(cl,0.,1.)*step(.3,sd)*(1.-lod)); m*=step(p.y,vH-.4); if(sd<=.79) m*=step(r,.66);      // painted red halls are few: most are grey brick with brown doors
+     }
     if(st==10){ m*=step(r,.93); base=mix(base,vec3(.03,.22,.1),step(.55,sd)*step(vH*.55,p.y)*.8); }
     float tg=1.-top; m=mix(m,cov,lod)*tg;
     // street-level shops with coloured sign boards
@@ -83,7 +84,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     if(st!=3&&lod<.95){ // sash bars, curtains and the shadow under the lintel, close up only
       vec2 g=(f-vec2(w4.x,w4.z))/vec2(w4.y-w4.x,w4.w-w4.z); float near=(1.-lod)*(1.-shop);
       float bar=max(ln(g.x-.5+(r2>.5?.0:.18),1.,.055),1.-bx(g.x,.035,.965,w.x*1.6)); bar=max(bar,1.-bx(g.y,.04,.965,w.y*1.6)); if(st==0||st==1||st==7) bar=max(bar,bx(g.y,.66,.71,w.y*1.6));
-      vec3 fr=st==8?vec3(.16,.03,.02):(st==2?vec3(.25,.27,.28):vec3(.55)); float cu=step(.62,r)*step(abs(g.x-.5),1.)*(step(g.x,.24+.2*r2)+step(.80-.15*r2,g.x)); gcol=mix(gcol,mix(vec3(.42,.36,.28),vec3(.5,.46,.42),r2)*.5,cu*.8*float(st<2||st==7)); gcol*=1.-.55*smoothstep(.80,1.,g.y); gcol=mix(gcol,fr,bar*near); gr*=1.-bar*near; }
+      vec3 fr=st==8?(sd>.79?vec3(.16,.03,.02):vec3(.05,.026,.018)):(st==2?vec3(.25,.27,.28):vec3(.55)); float cu=step(.62,r)*step(abs(g.x-.5),1.)*(step(g.x,.24+.2*r2)+step(.80-.15*r2,g.x)); gcol=mix(gcol,mix(vec3(.42,.36,.28),vec3(.5,.46,.42),r2)*.5,cu*.8*float(st<2||st==7)); gcol*=1.-.55*smoothstep(.80,1.,g.y); gcol=mix(gcol,fr,bar*near); gr*=1.-bar*near; }
     // look inside: rooms and shops seen through the glass, dim by day and lit after dark
     vec3 inl=vec3(0.); float rk=nk*(1.-lod)*step(.5,m)*float(st!=5&&st!=8&&st!=10&&st!=3);
     if(rk>.01){ vec4 rm; if(shop>.5){ float dw=shp.z; rm=room(vec2(shp.y*dw,p.y),vec2(dw,3.05),6.5,rd,h1(vec2(shp.x,sd*19.)),r2,1.);
@@ -124,6 +125,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     vec2 q=vec2(p.x-.30,p.y-.28); float d=length(q); base*=.92; if(d<.215){ float rg=ln(d,.045,.016); base=mix(vec3(.05),vec3(.42),rg+step(d,.05)); } else base*=1.-.25*ln(p.y,.06,.02)*step(.62,p.x); }
   else if(st==46){ // roller shutters and louvres
     base*=1.-.30*ln(p.y,.12,.035); base=mix(base,vec3(.9),bx(p.y,vH*.42,vH*.42+.1,.02)*.4); gRo=.55; }
+  else if(st==49){ float n1=ns(p*1.3+sd*9.),n2=ns(p*vec2(4.6,3.1)),n3=ns(p*13.); float k=1.-smoothstep(.25,.9,fwidth(p.x)*6.); base*=.62+.42*n1+(.34*(n2-.5)+.24*(n3-.5))*k; base*=1.-.55*smoothstep(.36,.22,n2)*k; }
   else if(st==48){ // clipped hedge
     float a=ns(vW.xz*7.+vW.y*9.), b=ns(vec2(vW.x+vW.z,vW.y*1.3)*21.); base*=.45+.75*a*.6+.6*b*.6; base*=mix(.55,1.1,smoothstep(0.,.7,vW.y)); }
   else if(st==47){ // signal heads: east-west and north-south take turns, matched by the traffic in life.js

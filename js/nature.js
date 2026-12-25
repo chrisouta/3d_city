@@ -66,7 +66,7 @@ export class Forest {
     const pal = [['#56683a', '#647342', '#4a5d34', '#717a4a'], ['#38503a', '#324936', '#425843'], ['#6a7a46', '#5b7040', '#7a8450'], ['#e3a9b8', '#efc4cf', '#d98fa5']];
     for (let i = 0; i < n; i++) {
       const X = r[2 + i * 3], Z = r[3 + i * 3], c0 = r[4 + i * 3], k = c0 % 10, H = (c0 - k) / 10, h1 = hash(X + t.x, Z), h2 = hash(Z, X + 7); p.set(t.x - 250 + X, 0, t.z - 250 + Z);      // H: height measured from above, 0 where a tree is placed by rule
-      const h = H ? H + h1 - .5 : [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = H ? Math.min([9.5, 6, 7.5, 6][k], [1.1, .62, .72, 1.25][k] * h * (.85 + .3 * h2)) : [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
+      const h = H ? H * 1.1 + h1 - .2 : [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = H ? Math.min([11.5, 6.5, 8, 6.5][k], [1.48, .74, .86, 1.45][k] * h * (.85 + .3 * h2)) : [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
       const open = CLEAR.some(b => p.x > b[0] && p.x < b[2] && p.z > b[1] && p.z < b[3]) && t.city; s.set(w, h, w); if (open) s.set(0, 0, 0); q.setFromAxisAngle(Y, h2 * 6.28); M.compose(p, q, s); m.setMatrixAt(i, M); c.set(pal[k][Math.floor(h2 * pal[k].length)]).multiplyScalar(.75 + .4 * h1); if (k === 1 || k === 2) c.r += 4 * k; m.setColorAt(i, c);
     }
     m.customDepthMaterial = this.depth; m.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, 6, t.z), 366); m.receiveShadow = true; this.group.add(m); t.m = m; t.r = null; t.n = n;

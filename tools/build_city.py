@@ -409,7 +409,7 @@ def build(raw, bbox, origin, out, seed, city):
         if z in ('industrial', 'commercial', 'retail', 'school', 'hospital'): return False
         if z == 'residential': return any('村' in zres[i][1] or '庄' in zres[i][1] or red or math.hypot(c.x, c.y) > 5500 for i in zt.query(c) if zres[i][0].contains(c))
         return True
-    PRECINCTS = [box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2300, -1110, 2800, -370), box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
+    PRECINCTS = [box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385), box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
                  box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700), box(-2490, -900, -2120, -570), box(2600, 185, 2925, 470), Point(-1455, 222).buffer(90)] if city else []
     keep_ = PRECINCTS + [p for k in ('themepark', 'pitch', 'track', 'plaza', 'salt') for r_ in area[k] for p in polys(r_[0])] + [p for p in polys(clear)]
     photo = atlas.Photo(os.path.dirname(raw.rstrip('/'))) if city and os.path.exists(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'photo.jpg')) else None
@@ -419,13 +419,23 @@ def build(raw, bbox, origin, out, seed, city):
 
     # ---------------------------------------------------------------- blocks and infill
     parkU, woodU, pitchU, plazaU, parkingU, railU, closedU = [U(k) for k in ('park', 'wood', 'pitch', 'plaza', 'parking', 'railway', 'closed')]
+    ovals, bright, vil_ok = [], Polygon(), None
+    if city and photo:               # running tracks found in the photographs; bright factory yards; a colour test for guessed village houses
+        for x, z, a, l, r in json.load(open(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'tracks.json'))):
+            u = np.array([math.cos(a), math.sin(a)]) * l; ln = LineString([(x - u[0], z - u[1]), (x + u[0], z + u[1])]); p = ln.buffer(r + 9.8, quad_segs=10)
+            if any(p.intersects(t_[0]) for t_ in area['track']) or not C.ext.contains(p): continue
+            area['track'].append((p, '', {}, 0)); area['pitch'] = [t_ for t_ in area['pitch'] if t_[0].intersection(p).area < .3 * t_[0].area]; area['pitch'].append((ln.buffer(r - .3, quad_segs=10), '', {'sport': 'soccer', 'oval': (x, z, a, l, r)}, 0)); ovals.append((x, z, a, l, r))
+        print('running tracks from the photographs', len(ovals)); import cv2; pic = cv2.blur(photo.a, (5, 5)).astype(int); m_ = photo.m
+        jj, ii = np.where((pic[..., 0] > 205) & (pic[..., 0] - pic[..., 2] < 44) & (built.a > 165)); bright = make(unary_union([box(m_['x0'] + i * 10 - .1, m_['z0'] + j * 10 - .1, m_['x0'] + i * 10 + 10.1, m_['z0'] + j * 10 + 10.1) for i, j in zip(ii, jj)]).buffer(-15).buffer(15))
+        def vil_ok(x, z): c = pic[min(max(int((z - m_['z0']) / 10), 0), m_['h'] - 1), min(max(int((x - m_['x0']) / 10), 0), m_['w'] - 1)]; return 100 < c[0] < 226 and c[0] - c[2] > 24 and c[0] > 1.02 * c[1]
+        print('bright yards', round(bright.area / 1e6, 2), 'km2'); pitchU = U('pitch')
     themeU, trackU, apronU, saltU = U('themepark'), U('track'), U('apron'), U('salt')
     bU = make(unary_union([b.buffer(9) for b in bpolys])) if bpolys else Polygon()
     block_out = make(unary_union([roads_all, water.buffer(9), parkU, woodU, pitchU.buffer(4), trackU.buffer(3), plazaU, railU, closedU, themeU, bU, saltU]))
     if city:   # the old quarter is tagged as a theme park; it gets houses, not rides
         themeU = make(themeU.difference(box(-2490, -900, -2120, -570))); block_out = make(unary_union([roads_all, water.buffer(9), parkU, woodU, pitchU.buffer(4), trackU.buffer(3), plazaU, railU, closedU, themeU, bU, saltU]))
     if city:   # keep hand-modelled precincts clear
-        block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2300, -1110, 2800, -370),
+        block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385),
                                       box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
                                       box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700)]))
     bo = atlas.tiled(block_out, C.ext.buffer(500), 300); bot = STRtree(bo)
@@ -449,6 +459,7 @@ def build(raw, bbox, origin, out, seed, city):
                     if rng.random() > keep: continue
                     px = x0 + ox + i * (w + side) + w / 2 - c.x; pz = z0 + oz + j * (d + gap) + d / 2 - c.y
                     cx = c.x + px * math.cos(ang) - pz * math.sin(ang); cz = c.y + px * math.sin(ang) + pz * math.cos(ang)
+                    if style == 'village' and vil_ok and not vil_ok(cx, cz): INF['village refused'] += 1; continue
                     r = rect(cx, cz, w, d, ang)
                     if not pr.contains(r):
                         # try a half-length slab before giving up
@@ -586,7 +597,7 @@ def build(raw, bbox, origin, out, seed, city):
 
     if built:                        # newer blocks: the photographs of 2026 show buildings, neither the map nor the tracing has them
         shade = atlas.Grid(os.path.dirname(raw.rstrip('/')), 'shade'); knownb = STRtree([b.buffer(24, quad_segs=1) for b in bpolys + taken]); m_ = built.m; cells = []
-        not_here = [q0 for g in (roads_all, water.buffer(10), parkU, woodU, plazaU, pitchU.buffer(5), trackU.buffer(5), railU, closedU, themeU, parkingU, U('industrial')) for q0 in atlas.tiled(g, C.ext, 300)] + PRECINCTS; nt = STRtree(not_here)
+        not_here = [q0 for g in (roads_all, water.buffer(10), parkU, woodU, plazaU, pitchU.buffer(5), trackU.buffer(5), railU, make(closedU.difference(bright)), themeU, parkingU, U('industrial')) for q0 in atlas.tiled(g, C.ext, 300)] + PRECINCTS; nt = STRtree(not_here)
         jj, ii = np.where(built.a > 165); X_ = m_['x0'] + (ii + .5) * m_['m']; Z_ = m_['z0'] + (jj + .5) * m_['m']; pt = shapely.points(X_, Z_); bad = np.zeros(len(pt), bool)
         for t_ in (knownb, nt): bad[t_.query(pt, predicate='intersects')[0]] = True
         fresh = make(unary_union([box(x - 5.1, z - 5.1, x + 5.1, z + 5.1) for x, z in zip(X_[~bad], Z_[~bad])]).buffer(12, quad_segs=1).buffer(-12, quad_segs=1)); n0, cnt = len(infill), collections.Counter()
@@ -597,12 +608,13 @@ def build(raw, bbox, origin, out, seed, city):
                 c = pp.representative_point(); r = h01(round(c.x), round(c.y)); a = shape(pp); lum = np.mean([shade.at(c.x + u, c.y + v) for u in (-30, 0, 30) for v in (-30, 0, 30)])
                 if lum > .7: k = rows(pp.buffer(-4), a, 34 if r < .6 else 28, 15.5, 2.95 * (17 + int(r * 14)) + 1, 34, 14, 'tower', jitter=2.95 * 2, keep=.95); cnt['tower'] += k
                 elif lum > .32: k = rows(pp.buffer(-3), a, 48, 12, 17.4, 17, 9, 'walkup', keep=.96); cnt['walkup'] += k
+                elif pp.intersection(bright).area > .5 * pp.area: k = rows(pp.buffer(-3), a, 42, 19, 10.4, 15, 9, 'shed', jitter=1.6, keep=.95); cnt['workshop'] += k
                 elif zone_at(c) in (None, '') and pp.area > 6000 and math.hypot(c.x, c.y) > 4500: k = rows(pp.buffer(-2), a, 13, 6.2, 3.4, 8.8, 1.6, 'village', keep=.9); cnt['village'] += k
         print('newer blocks seen in 2026', cnt, 'area', round(fresh.area / 1e6, 2), 'km2')
 
     # ---------------------------------------------------------------- vegetation
     solid = [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
-    open_pav = box(2600, 185, 2925, 470).union(Point(-1455, 222).buffer(72)).union(box(-1790, -100, -1712, -40)) if city else Polygon()
+    open_pav = box(2690, 215, 2840, 432).union(Point(-1455, 222).buffer(72)).union(box(-1790, -100, -1712, -40)) if city else Polygon()
     stree2 = STRtree(solid); hard = make(unary_union([open_pav, box(-2316, -818, -2230, -738) if city else Polygon(), asphalt, raised_u.buffer(2), railbed.buffer(2), water.buffer(1), pav, pitchU, trackU, plazaU]))
     hparts = []
     for tx in range(int(C.x0 // TILE), int(C.x1 // TILE) + 1):
@@ -688,11 +700,33 @@ def build(raw, bbox, origin, out, seed, city):
     green_p = make(unary_union([p for p, t in marked if t.get('sport', '') in ('soccer', 'football', 'multi', '', 'athletics')] or [Polygon()]))
     court_p = make(unary_union([p for p, t in marked if t.get('sport', '') not in ('soccer', 'football', 'multi', '', 'athletics')] or [Polygon()]))
     runway = make(unary_union([LineString(C.line(e['geometry'])).buffer(23 if e['tags']['aeroway'] == 'runway' else 9, cap_style=2) for e in X if e['type'] == 'way' and e['tags'].get('aeroway') in ('runway', 'taxiway')] or [Polygon()]))
+    seen_pav = Polygon()
+    if city and photo:               # squares, courts and paths inside parks and open land: bright and not green in the photographs of 2026
+        import cv2; m_ = photo.m; F = 3; gr = atlas.Grid(os.path.dirname(raw.rstrip('/')), 'green').a.astype(np.float32); up = lambda A: cv2.resize(A, None, fx=F, fy=F, interpolation=cv2.INTER_CUBIC); mk = ((up(gr) < 74) & (up(photo.a[..., 0].astype(np.float32)) > 118)).astype(np.uint8)
+        mk = cv2.morphologyEx(mk, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))); out_, area_ = [], 0; n_ = 50 * F
+        sv = [g for g in (allvil, allres, allcom, U('industrial'), U('construction'), railU, closedU, water) if not g.is_empty]; big = [q0 for g in sv for q0 in atlas.tiled(g, C.ext, 500)]; bt = STRtree(big); gn = [q0 for g in (inner_green, parkU, woodU) if not g.is_empty for q0 in atlas.tiled(g, C.ext, 500)]; gt = STRtree(gn); pk = [q0 for g in (parkU, woodU) for q0 in atlas.tiled(g, C.ext, 500)]; pt_ = STRtree(pk)
+        for J in range(0, mk.shape[0], n_):          # tile by tile, one pixel over the edge so that neighbours meet
+            for I in range(0, mk.shape[1], n_):
+                a_, b_ = max(0, I - 2), max(0, J - 2); sub = mk[b_:J + n_ + 2, a_:I + n_ + 2]
+                if not sub.any(): continue
+                tb = box(m_['x0'] + I * 10 / F, m_['z0'] + J * 10 / F, m_['x0'] + (I + n_) * 10 / F, m_['z0'] + (J + n_) * 10 / F); s_ = make(unary_union([gn[i] for i in gt.query(tb)]).intersection(tb).difference(unary_union([big[i] for i in bt.query(tb)])).union(unary_union([pk[i] for i in pt_.query(tb)]).intersection(tb)))
+                if s_.is_empty: continue
+                area_ += s_.area; cs, hi = cv2.findContours(sub, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); xy = lambda c_: [(m_['x0'] + (p_[0] + a_ + .5) * 10 / F, m_['z0'] + (p_[1] + b_ + .5) * 10 / F) for p_ in cv2.approxPolyDP(c_, .75, True)[:, 0]]; ps = []
+                for i, c_ in enumerate(cs):
+                    if hi[0][i][3] >= 0 or cv2.contourArea(c_) < 30: continue
+                    h_, k, o_ = [], hi[0][i][2], xy(c_)
+                    while k >= 0:
+                        if cv2.contourArea(cs[k]) > 25 and len(xy(cs[k])) > 2: h_.append(xy(cs[k]))
+                        k = hi[0][k][0]
+                    if len(o_) > 2: ps.append(make(Polygon(o_, h_)))
+                if ps: out_ += [p for p in polys(make(unary_union(ps).intersection(s_).difference(water))) if p.area > 120]
+        seen_pav = make(unary_union(out_ + [box(-2314, -816, -2236, -740)])); print('paved ground seen in open land', round(seen_pav.area / 1e6, 2), 'of', round(area_ / 1e6, 2), 'km2')
+        parkingU = make(parkingU.difference(box(2640, -8, 2870, 175)).union(box(2602, 246, 2668, 414)).union(box(2862, 246, 2926, 414)))
     layers = [('farm', base), ('grass', inner_green), ('village', pset(allvil)), ('courtyard', pset(allres)), ('industrial', pset(U('industrial'))), ('urban', pset(allcom)), ('courtyard', pset(themeU)), ('earth', pset(U('construction'))),
-              ('grass', pset(closedU)), ('ballast', pset(railU)), ('grass', pset(make(unary_union([parkU, woodU])))), ('salt', pset(saltU)),
+              ('grass', pset(closedU)), ('ballast', pset(railU)), ('grass', pset(make(unary_union([parkU, woodU])))), ('walk', seen_pav), ('salt', pset(saltU)),
               ('runway', make(unary_union([apronU, runway]))), ('parking', pset(parkingU)), ('walk', walks), ('plaza', plazaU), ('walk', pav), ('track', trackU), ('pitch', green_p), ('court', court_p),
               ('median', median.difference(water)), ('asphalt', asphalt), ('ballast', railbed)]
-    if city: layers.insert(15, ('plaza', box(2600, 185, 2925, 470).union(box(-1790, -100, -1712, -40)).union(Point(-1455, 222).buffer(72)).union(box(-1500, 300, -1330, 385))))
+    if city: layers.insert(16, ('plaza', box(2690, 215, 2840, 432).union(box(-1790, -100, -1712, -40)).union(Point(-1455, 222).buffer(72)).union(box(-1500, 300, -1330, 385))))
     ground = []
     for tx in range(math.floor(C.x0 / TILE), math.floor(C.x1 / TILE) + 1):
         for tz in range(math.floor(C.z0 / TILE), math.floor(C.z1 / TILE) + 1):
@@ -829,6 +863,7 @@ def build(raw, bbox, origin, out, seed, city):
     pit = []
     for p, t in marked:
         o = obb(p)
+        if t.get('oval'): x, z, a, l, r = t['oval']; pit.append([q(x), q(z), q(2 * l + .56 * r), q(1.86 * r), round(a, 3), 0]); continue
         if o and p.area > 200: pit.append([q(o[0]), q(o[1]), q(o[2]), q(o[3]), round(o[4], 3), 1 if t.get('sport') in ('basketball', 'tennis', 'volleyball', 'badminton') else 0])
 
     # ---------------------------------------------------------------- write: one record per line
@@ -849,7 +884,7 @@ def build(raw, bbox, origin, out, seed, city):
     net += [['mark', *m] for m in marks] + [['zebra', q(x), q(z), round(a, 3), q(w)] for x, z, a, w in zebra] + [['lamp', q(x), q(z), round(a, 2)] for x, z, a in lamps]
     net += [['signal', q(x), q(z), round(a, 2)] for x, z, a in signals] + [['path', *p] for p in paths] + [['deck', *d] for d in decks] + [['rbridge', *r] for r in rb] + [['rail', *r] for r in railo] + [['railpath', *r] for r in rp] + [['river', *r] for r in river]
     net += [['bank', *b] for b in banks] + [['water', *w] for w in wtiles] + [['power', *p] for p in power] + [['pylon', q(x), q(z)] for x, z in towers] + [['cooling', *c] for c in cooling]
-    net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
+    net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['oval', q(x), q(z), round(a, 3), q(l), q(r)] for x, z, a, l, r in ovals] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
     dump(pre + '-network.json', net)
     if city:
         meta = {'buildingsMapped': len(blds) + len(SKIP), 'buildingsTraced': len(ashapes), 'buildingsInferred': len(infill), 'heightsDocumented': sum(1 for b in blds if b[2] == 'd'), 'trees': len(trees),

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { U, facadeMaterial } from './facade.js';
-import { buildGround, loadLand } from './ground.js';
+import { buildGround, loadLand, SHORE as SHORELAND } from './ground.js';
 import { buildFabric, skirts } from './buildings.js';
 import { Forest, furniture } from './nature.js';
 import { Traffic, Trains, Kites, Boats, People, Walkers, gaitMaterial, parked, squareLamps, glowPoints } from './life.js';
@@ -55,7 +55,7 @@ async function getJSON(url, tick) {
 const FILES = ['ground', 'network', 'buildings', 'atlas', 'infill', 'trees'], EXTRA = { city: ['street'], binhai: ['coast'] }, bar = (f, m) => { $('#loadfill').style.transform = `scaleX(${clamp(f, 0, 1)})`; $('#loadbar').setAttribute('aria-valuenow', Math.round(f * 100)); if (m) $('#loadmsg').textContent = m; };
 
 async function loadWorld(name) {
-  if (name === 'city' && !worlds.city) loadLand('data/city-land.jpg');
+  if (name === 'city' && !worlds.city) loadLand('data/city-land.jpg'); if (name === 'binhai' && !worlds.binhai) loadLand('data/binhai-land.jpg', SHORELAND);
   if (worlds[name]) return worlds[name]; const meta = await META, files = FILES.concat(EXTRA[name]), total = files.reduce((s, f) => s + (meta.bytes?.[`${name}-${f}`] || 1e6), 0); let got = 0;
   const tick = n => { got += n; bar(.72 * got / total, tr(`Loading map data, ${(got / 1e6).toFixed(1)} of ${(total / 1e6).toFixed(1)} MB`, `正在加载地图数据：${(got / 1e6).toFixed(1)} / ${(total / 1e6).toFixed(1)} MB`)); };
   const D = Object.fromEntries(await Promise.all(files.map(async f => [f, await getJSON(`data/${name}-${f}.json`, tick)])));

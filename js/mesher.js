@@ -5,7 +5,7 @@ import * as THREE from 'three';
 // surface styles understood by the shader in facade.js
 export const S = {
   walkup: 0, tower: 1, office: 2, glass: 3, retail: 4, shed: 5, school: 6, village: 7, historic: 8, plain: 9, site: 10, villa: 11,
-  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48
+  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49
 };
 
 const cache = new Map(), tmp = new THREE.Color();
@@ -151,7 +151,7 @@ export class Mesher {
       if (tg > 0) {
         this.grid(n, m, (u, v) => { const t = v * tg, z = -(u * 2 - 1) * D * (1 - t) * sg, x = X(t) * sg; return put(x, Y(t) + lift(x, z), z); }, c, S.tile, { us: 2 * D, vs: D * tg, seed: .3 });
       }
-      if (tg < 1) { const x = X(tg) * sg, z = D * (1 - tg); const a = put(x, Y(tg), z), b = put(x, Y(tg), -z), e = put(x, Y(1), 0); sg > 0 ? this.tri3(a, b, e, under) : this.tri3(b, a, e, under); }
+      if (tg < 1) { const x = X(tg) * sg, z = D * (1 - tg); const a = put(x, Y(tg), z), b = put(x, Y(tg), -z), e = put(x, Y(1), 0); const gc = tg <= 0 ? lin('#8a8984') : under, gs = tg <= 0 ? S.brick : S.wood; sg > 0 ? this.tri3(a, b, e, gc, gs) : this.tri3(b, a, e, gc, gs); }
     }
     // eave underside and ridges
     const e = [put(-W, y - .12, -D), put(W, y - .12, -D), put(W, y - .12, D), put(-W, y - .12, D)]; this.quad(e[0], e[1], e[2], e[3], under, S.wood);
