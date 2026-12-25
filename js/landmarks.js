@@ -166,7 +166,7 @@ export function buildLandmarks(group, facade) {
   // ---------------------------------------------------------------- Culture and Art Centre: twin observation towers and halls
   add('towers', m => {
     for (const [X, Z, rot, side] of [[2653, 646, -2.37, 1], [2894, 643, -.77, -1]]) {
-      const w = lin('#dfe3e1'), g = lin('#37605a'), P = [[17.5, 0, S.curtain, g], [14.6, 9, S.curtain, g], [12.6, 16, S.paint, w], [10.2, 30, S.paint, w], [9.2, 48, S.paint, w], [8.5, 68, S.paint, w], [8.2, 84, S.paint, w], [8.2, 93, S.matte, w], [10.2, 97, S.curtain, g], [12.2, 104, S.curtain, g], [14.3, 113, S.curtain, g], [15.6, 121, S.curtain, g], [16.3, 122, S.paint, w], [16.3, 124.5, S.paint, w], [14.6, 125, S.flat, c.grey], [0, 126, S.flat, c.grey]];
+      const w = lin('#dfe3e1'), g = lin('#2b4d47'), P = [[19.4, 0, S.curtain, g], [17, 9, S.curtain, g], [15.4, 16, S.paint, w], [13.2, 30, S.paint, w], [11.8, 48, S.paint, w], [10.6, 68, S.paint, w], [9.9, 84, S.paint, w], [9.7, 92, S.matte, w], [10.4, 95, S.curtain, g], [12.6, 104, S.curtain, g], [14.8, 113, S.curtain, g], [16.7, 121, S.curtain, g], [17.5, 121.8, S.paint, w], [17.5, 124.5, S.paint, w], [15.6, 125, S.flat, c.grey], [0, 126, S.flat, c.grey]];
       const R = y => { for (let i = 0; i + 1 < P.length; i++) if (y <= P[i + 1][1]) return P[i][0] + (P[i + 1][0] - P[i][0]) * (y - P[i][1]) / (P[i + 1][1] - P[i][1]); return 13; };
       const G = P.map(([r, y, st, col]) => y < 95 ? [r - 1.5, y, S.curtain, g] : [r, y, st, col]); m.lathe(X, Z, G, 36);
       const grn = lin('#8cc9ac'), sil = lin('#bfc7c8'), at = (r, y, a) => [X + Math.cos(a) * r, y, Z + Math.sin(a) * r], ctr = (s, y) => rot + s * 2.0944 + side * y * .0042, hw = y => .80 - .16 * y / 92, two = (A, B, col) => { m.band(A, B, col, S.paint); m.band(B, A, col, S.paint); };
@@ -175,9 +175,11 @@ export function buildLandmarks(group, facade) {
         for (const e of [-1, 1]) { const A = [], B = [], C = [], D = [], F = []; for (let i = 0; i <= 23; i++) { const y = i * 4, a = ctr(s, y), h = hw(y); A.push(at(R(y) + .5, y, a + e * h)); B.push(at(R(y) - 1.6, y, a + e * h)); C.push(at(R(y) + .5, y, a + e * (h - .13))); D.push(at(R(y) + .5, y, a + e * (h - .30))); F.push(at(R(y) + .5, y, a + e * (h - .33))); } two(A, B, grn); two(A, C, w); two(C, D, grn); if (e > 0) two(D, F, lin('#d99a5a')); }
       }
       for (let i = 0; i < 7; i++) { const y = 13 + i * 6.5, a = ctr(0, y) + hw(y), b = ctr(1, y) - hw(y); m.path([at(R(y) + .3, y, a), at(R(y) + .3, y + 1.2, (a + b) / 2), at(R(y) + .3, y + 2.6, b)], .42, grn, S.paint, 6); }      // green rungs across one opening
-      for (let s = 0; s < 3; s++) { const top = [136.4, 134, 130][s], F = (t, e) => { const y = t * top, a = ctr(s, Math.min(y, 92)) + hw(Math.min(y, 92)) * (1 + .55 * t) + side * .08 * t, r = R(Math.min(y, 121)) + .75 + (y > 121 ? (y - 121) * .16 : 0) + e; return at(r, y, a); }, wd = q => 2.1 * Math.pow(1 - q, .75) + .25; for (let i = 0; i < 44; i++) { const t = i / 44, u = (i + 1) / 44; m.quad(F(t, 0), F(u, 0), F(u, wd(u)), F(t, wd(t)), sil, S.paint); m.tube(F(t, wd(t)), F(u, wd(u)), .62 - .45 * t, sil, S.paint, 6, .62 - .45 * u); m.tube(F(t, 0), F(u, 0), .5 - .3 * t, sil, S.paint, 5, .5 - .3 * u); } }
-      { const a = ctr(0, 80), p = at(9.6, 75, a); m.box(p[0], p[1], p[2], 5, 6.2, 10.5, a, S.paint, w); m.box(p[0] + Math.cos(a) * .3, p[1] + 1.5, p[2] + Math.sin(a) * .3, 5, 3.9, 9.8, a, S.curtain, g); for (const y0 of [10, 82]) { const q = at(R(y0) + .5, y0, ctr(0, y0)), e = at(R(y0 < 50 ? 74 : 92) + .5, y0 < 50 ? 74 : 92, ctr(0, y0 < 50 ? 74 : 92)); m.tube(q, e, 1.05, lin('#24363a'), S.gloss, 6); } }
-      for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; m.tube([X + Math.cos(a) * 10.3, 97, Z + Math.sin(a) * 10.3], [X + Math.cos(a) * 15.8, 122, Z + Math.sin(a) * 15.8], .16, w, S.paint, 4); } m.cyl(X, 124.4, Z, 16.35, 16.35, .5, 36, S.glow, lin('#cfe9ff'), { cap: false });
+      for (let s = 0; s < 3; s++) { const top = [140, 136, 130][s], n = 48, F = (t, k, e) => { const y = t * top, q = Math.min(y, 92), a = ctr(s, q) + hw(q) + side * 0 + .62 * Math.pow(t, 1.3), r = R(Math.min(y, 121)) + .5 + (y > 121 ? (y - 121) * .2 : 0); return at(r + e * (2.6 - 1.5 * t), y, a + k * (2.5 - 1.9 * t * t) / r); };
+        for (const [k0, e0, k1, e1] of [[-1, 1, 1, 1], [1, 1, 1, 0], [1, 0, -1, 0], [-1, 0, -1, 1]]) for (let i = 0; i < n; i++) { const t = i / n, u = (i + 1) / n; m.quad(F(t, k0, e0), F(t, k1, e1), F(u, k1, e1), F(u, k0, e0), i % 2 ? sil : lin('#b2bbbc'), S.paint); }
+        const T = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([k, e]) => F(1, k, e)); m.quad(T[0], T[1], T[2], T[3], sil, S.paint); }
+      { const a = ctr(0, 80), p = at(11.4, 75, a); m.box(p[0], p[1], p[2], 5, 6.2, 10.5, a, S.paint, w); m.box(p[0] + Math.cos(a) * .3, p[1] + 1.5, p[2] + Math.sin(a) * .3, 5, 3.9, 9.8, a, S.curtain, g); for (const y0 of [10, 82]) { const q = at(R(y0) + .5, y0, ctr(0, y0)), e = at(R(y0 < 50 ? 74 : 92) + .5, y0 < 50 ? 74 : 92, ctr(0, y0 < 50 ? 74 : 92)); m.tube(q, e, 1.05, lin('#24363a'), S.gloss, 6); } }
+      for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; m.tube([X + Math.cos(a) * 10.5, 95, Z + Math.sin(a) * 10.5], [X + Math.cos(a) * 16.9, 121.6, Z + Math.sin(a) * 16.9], .1, lin('#8fa39e'), S.paint, 4); } m.cyl(X, 124.4, Z, 17.55, 17.55, .5, 36, S.glow, lin('#cfe9ff'), { cap: false });
     }
   }, { cap: 60000 });
 
@@ -245,6 +247,63 @@ export function buildLandmarks(group, facade) {
     for (let i = 0; i < 9; i++) { const t = .1 + i * .1, p = B(t, 10, 0); m.cyl(p[0], 0, p[2], .42, .42, yc(t) - .3, 10, S.paint, wh, { cap: false }); } for (let k = 0; k < 4; k++) { const a = row(12, t => B(t, 15 - k * .5, .12 + k * .16), .08, .94), b = row(12, t => B(t, .8, .12 + k * .16), .08, .94); F(a, b, lin('#b4b2ac'), S.stone, .16); }
     return { A, B, ys };
   };
+  const front = (m, pts, k) => {
+    const cv = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z))); cv.arcLengthDivisions = 400; const T = cv.getLength();
+    const P = (q, y, d) => { const u = Math.max(0, Math.min(1, q / T)), p = cv.getPointAt(u), t = cv.getTangentAt(u), e = q - u * T; return [p.x + t.x * e + t.z * k * d, y, p.z + t.z * e - t.x * k * d]; };
+    const L = (A, x) => { let i = 0; while (i < A.length - 2 && x > A[i + 1][0]) i++; const [a, b] = A[i], [c1, e] = A[i + 1], f = Math.max(0, Math.min(1, (x - a) / (c1 - a))); return b + (e - b) * f; };
+    const row = (n, f, a, b) => Array.from({ length: n + 1 }, (_, i) => P(...f(a + (b - a) * i / n)));
+    const face = (n, lo, hi, a, b, col, st, seed = .4) => { const A = row(n, lo, a, b), B = row(n, hi, a, b); m.band(A, B, col, st, 0, seed); m.band(B, A, col, st, 0, seed); };
+    const slab = (n, y, d0, d1, th, a, b, col, st = S.paint, un = col) => { face(n, q => [q, y(q), d0(q)], q => [q, y(q), d1(q)], a, b, col, st); face(n, q => [q, y(q) - th, d0(q)], q => [q, y(q) - th, d1(q)], a, b, un, st); face(n, q => [q, y(q) - th, d1(q)], q => [q, y(q), d1(q)], a, b, col, st); };
+    return { P, L, row, face, slab, T };
+  };
+  // Youth Palace, south front, measured in the photograph taken beside the canal: an orange ribbed end under a falling arch, a yellow beam, stone with an eyebrow window
+  const YOUTH = m => {
+    const { P, L, row, face, slab } = front(m, [[2720.5, 615.7], [2736.2, 660], [2767.7, 674.5], [2806.4, 672.3], [2833.4, 654.9], [2846.3, 608.5]], -1);
+    const or = lin('#b87c48'), od = lin('#966036'), rd = lin('#ad4526'), yl = lin('#a68b42'), st = lin('#8a8479'), gl = lin('#1f2a2e'), ed = lin('#c4c2a6'), gy = lin('#8f8d88'), gn = lin('#1f6b52');
+    const top = q => L([[34, 13.6], [50, 15], [62, 15.9], [70, 16.1], [76, 15.9], [80.4, 15.3], [84.7, 14.4], [88.1, 12.8], [91, 10.8], [93, 8.5], [94.5, 6.1], [95.6, 3.3], [96.6, 0]], q), beam = q => L([[34, 10.6], [56, 9.6], [72, 8.1], [77, 7.1], [83, 5.9], [88, 5.4], [96, 5.4], [101, 5.7], [107, 6], [150, 6.4], [178, 6.6]], q), out = q => 4.6 * Math.min(1, (q - 28) / 18) * Math.max(.45, Math.min(1, (99 - q) / 18));
+    // stone front with roof edge
+    face(40, q => [q, 0, .45], q => [q, 13.4, .45], 84, 178, st, S.stone); slab(40, () => 14.7, () => -2, () => 1.6, 1.1, 82, 180, ed, S.stone);
+    // dark glass behind the ribs, ribs, top rail that runs down to the ground as a leg
+    face(30, q => [q, 0, .5], q => [q, Math.max(.1, top(q) - .4), .6], 36, 96, gl, S.curtain, .95);
+    for (let q = 37; q < 95; q += 2.15) { const a = top(q) - .2, b = beam(q), o = out(q), lo = q > 83.5 ? 0 : b, w = .42; if (a <= lo + .3) continue; const dl = lo ? o * .35 + .7 : 1.1, sh = q > 83.5 ? 1.2 : .5; for (const [e, f, d0, d1, col] of [[-w, w, 0, 0, or], [-w, -w, 0, -1.1, od], [w, w, 0, -1.1, od]]) { const A = [P(q + e + sh, lo, dl + d0), P(q + e, a, o + d0)], B = [P(q + f + sh, lo, dl + d1), P(q + f, a, o + d1)]; m.band(A, B, col, S.paint); m.band(B, A, col, S.paint); } }
+    slab(60, q => top(q) + .3, q => out(q) - 1.7, q => out(q) + .35, 1, 34, 93, or, S.paint, rd); { const A = [], B = [], C = []; for (let i = 0; i <= 14; i++) { const q = 92 + 4.6 * i / 14, y = top(q) + .3, w = 1.1 + 1.5 * i / 14, o = 1.6; A.push(P(q - .8, y, o)); B.push(P(q + w, y, o)); C.push(P(q - .8, y, .4)); } for (const [a, b, col] of [[A, B, or], [A, C, rd]]) { m.band(a, b, col, S.paint); m.band(b, a, col, S.paint); } }
+    face(40, q => [q, top(q) + .3, out(q) - 1.2], q => [q, 13.9, -7], 34, 84, ed, S.metal);
+    // yellow beam, grey columns and a winding green stem below it
+    slab(70, q => beam(q) + .55, () => .3, q => (q < 97 ? out(q) * .35 + 1.3 : 2.6), 1.25, 34, 178, yl, S.stone, lin('#8f7628')); for (let q = 40; q < 83; q += 3.3) m.tube(P(q + .8, 0, -.2 + 1), P(q, beam(q) - .6, 1.5), .42, gy, S.stone, 6);
+    m.path(row(16, t => [79 + 11 * t, 6.6 * (1 - t) + .35 * Math.sin(t * 16), 1.9], 0, 1), .3, gn, S.paint, 6);
+    // eyebrow window with an orange sill line, glass strip under it, dark entrance under the beam
+    const eT = q => L([[96.4, 9.4], [98, 10.8], [100.3, 11.9], [104, 12.3], [112, 12.4], [122, 12.1], [130, 11.2], [136, 9.4]], q), eB = q => L([[96.4, 9.3], [97.6, 7.9], [102.6, 8.4], [116, 8.6], [131, 8.1], [136, 9.3]], q);
+    face(40, q => [q, eB(q), .6], q => [q, eT(q), .6], 96.4, 136, gl, S.curtain, .95); m.path(row(40, q => [q, eT(q) + .1, .8], 96.4, 136), .22, lin('#24503f'), S.paint, 5); m.path(row(30, q => [q, eB(q) - .1, .8], 97.6, 131), .2, or, S.paint, 5); face(30, q => [q, 6.9, .6], q => [q, 7.6, .6], 97.7, 131, gl, S.curtain, .95);
+    face(30, q => [q, 0, .6], q => [q, beam(q) - .6, .6], 98.5, 134, lin('#15191b'), S.curtain, .95); for (let q = 99; q < 134; q += 5) m.box(...P(q, 0, 2).map((v, i) => i === 1 ? 0 : v), .7, beam(q) - .7, .7, 0, S.stone, st);
+    // coloured dishes on the roof
+    [[99.5, 1.5, '#7fb7c4'], [103, 2.3, '#24324a'], [105.6, 1.2, '#a59f6a'], [109, 2.4, '#c9a53a'], [118, 1.8, '#a4602a']].forEach(([q, R, col], i) => { const c0 = P(q, 15.6 + R * .5, -4), t = .5 + i * .3, C = lin(col); for (const f of [1, -1]) m.grid(12, 3, (u, v) => { const a = f * u * 6.2832, k = v * R; return [c0[0] + Math.cos(a) * k, c0[1] + Math.sin(a) * k * Math.sin(t) + k * k / R * .25, c0[2] + Math.sin(a) * k * Math.cos(t)]; }, C, S.paint); m.tube([c0[0], 14, c0[2]], c0, .12, gy, S.paint, 4); });
+  };
+  // the theatre's east face, measured in the same photograph: glass in three bands, two stone ledges, a white blade from the roof to the terrace, slits in the stone behind it
+  const THEAST = m => {
+    const { P, L, row, face, slab } = front(m, [[2744.5, 811.3], [2745.9, 782.7], [2740.9, 742.2], [2734.3, 725.6], [2718.4, 723.1], [2680.3, 706.1]], -1);
+    const wh = lin('#e4e4df'), gl = lin('#2c4a50'), led = lin('#b7a496'), li = lin('#bda6c0'), dk = lin('#23292c'), K = [[4.6, 81.3], [8.4, 82], [12.8, 83.1], [18.3, 86.2], [22, 92.5], [24.5, 99], [27.4, 106]], fs = y => L(K, y);
+    for (const [y0, y1] of [[4.6, 10.6], [11.9, 16.2], [17.4, 24]]) { const n = 5; for (let i = 0; i < n; i++) { const a = y0 + (y1 - y0) * i / n, b = y0 + (y1 - y0) * (i + 1) / n; const A = [], B = []; for (let k = 0; k <= 24; k++) { const f = k / 24; A.push(P(6 + (fs(a) - 6) * f, a, .5)); B.push(P(6 + (fs(b) - 6) * f, b, .5)); } m.band(A, B, gl, S.curtain, 0, .95); m.band(B, A, gl, S.curtain, 0, .95); } }
+    slab(40, q => L([[4, 18.4], [70, 17.5], [81, 16.6], [118, 19.4]], q), () => .2, q => 1.7 + Math.max(0, q - 84) * .06, 1.2, 4, 116, led, S.stone); slab(36, q => L([[4, 13.2], [70, 12.1], [82, 10.9], [105, 11]], q), () => .2, q => 1.7 + Math.max(0, q - 84) * .06, 1.2, 4, 104, led, S.stone);
+    face(12, q => [q, L([[40, 6.4], [70, 7.8], [80, 10]], q), .75], q => [q, L([[40, 9.4], [70, 10.6], [80, 10.4]], q), .75], 40, 80, li, S.paint);
+    { const A = [], B = [], C = []; for (let i = 0; i <= 26; i++) { const y = 4.6 + 22.8 * i / 26, q = fs(y), w = 1.7 - .5 * i / 26; A.push(P(q - .3, y, 1.9)); B.push(P(q + w, y, 1.9)); C.push(P(q - .3, y, .3)); } for (const [a, b] of [[A, B], [A, C]]) { m.band(a, b, wh, S.stone); m.band(b, a, wh, S.stone); } }
+    for (let i = 0; i < 5; i++) { const q0 = 86 + i * 4.6, h = [7.4, 11.2, 13.6, 14.8, 13.2][i], A = [], B = [], C = []; for (let k = 0; k <= 6; k++) { const f = k / 6, q = q0 + 2.6 * f * f; A.push(P(q, 4.8 + (h - 4.8) * f, .7)); B.push(P(q + 1.5 * (1 - f * .8), 4.8 + (h - 4.8) * f, .7)); C.push(P(q + 3.4 - f, 4.8 + (h - 4.8) * f, 1.2)); } m.band(A, B, dk, S.gloss); m.band(B, A, dk, S.gloss); m.band(B, C, wh, S.stone); m.band(C, B, wh, S.stone); }
+    // terrace on columns, going on towards the west tower
+    slab(50, () => 5, () => .2, q => q < 12 ? 1 + q * .4 : 5.8, 1.3, 4, 142, wh, S.stone); face(50, q => [q, 5, 5.6], q => [q, 6.05, 5.6], 14, 142, lin('#8fa9a4'), S.rail); face(40, q => [q, .1, .6], q => [q, 3.7, .6], 6, 100, gl, S.curtain, .95); for (let q = 14; q < 142; q += 8) { const p = P(q, 0, 5); m.cyl(p[0], 0, p[2], .45, .45, 3.8, 10, S.paint, wh, { cap: false }); }
+  };
+  // city service centre, front from a photograph: granite piers, tall glass bays, a deep portal and the name on a frame on the roof; its front faces west, the tall tower stands to the left
+  add('service', m => {
+    const st = lin('#999287'), sd = lin('#857e74'), gl = lin('#2f6278'), fr = lin('#3f4c52'), X = 3151, Zc = -398, H = 20; m.extrude([[3151, -439], [3208, -439], [3208, -357], [3151, -357]], 0, H, S.stone, st, { roof: S.flat, roofCol: c.grey });
+    m.box(3179.2, H, -398, 60, .9, 84.6, 0, S.stone, sd, { roof: S.flat, capCol: c.grey });
+    const bay = (u, side) => { const [x, z, w, d] = side === 0 ? [X - .1, Zc + u, .3, 2.7] : side === 1 ? [3208, Zc + u, .3, 2.7] : [3179.5 + u, side === 2 ? -439 : -357, 2.7, .3]; m.box(x, 1, z, w, 12.4, d, 0, S.curtain, gl); for (const e of [-.72, .72]) m.box(x + (w > 1 ? e : 0), 15, z + (w > 1 ? 0 : e), w > 1 ? 1.2 : w, 1.7, w > 1 ? .3 : 1.2, 0, S.curtain, gl, { seed: .95 }); for (const e of [-2.28, 2.28]) m.box(x + (w > 1 ? e : 0), 0, z + (w > 1 ? 0 : e), w > 1 ? 1.5 : 1.3, 14, w > 1 ? 1.3 : 1.5, 0, S.stone, st); };
+    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { bay(s * (11.4 + i * 4.56), 0); bay(s * (2.3 + i * 4.56), 1); if (i < 6) { bay(s * (2.3 + i * 4.56), 2); bay(s * (2.3 + i * 4.56), 3); } }
+    // portal: raised stone frame, glass wall, canopy on two rods, doors
+    for (const s of [-1, 1]) m.box(X - .9, 0, Zc + s * 8.5, 2.2, 15.2, 1.3, 0, S.stone, st); m.box(X - .9, 15.2, Zc, 2.2, 6.4, 18.3, 0, S.stone, st, { roof: S.flat }); m.box(X - .1, 0, Zc, .4, 15.2, 15.8, 0, S.curtain, gl);
+    m.box(X - 3.6, 5.4, Zc, 6, .45, 10.4, 0, S.metal, lin('#7d8c8b')); for (const s of [-1, 1]) m.tube([X - 5.6, 5.9, Zc + s * 3.6], [X - .4, 8.8, Zc + s * 3.6], .09, fr, S.paint, 5); m.box(X - .5, 0, Zc, .5, 4, 7.6, 0, S.gloss, lin('#14181a'));
+    for (let i = 0; i <= 9; i++) m.box(X - 1.4, 21.6, Zc - 12.6 + i * 2.8, .12, 6.2, .12, 0, S.paint, fr); for (const y of [21.8, 27.6]) m.box(X - 1.4, y, Zc, .12, .12, 25.3, 0, S.paint, fr); for (let i = 0; i < 14; i++) m.box(X - 1.36, 22.2 + i * .4, Zc, .05, .05, 25.2, 0, S.paint, lin('#b9bdbf'));
+    sign('潍坊市政务服务中心', X - 1.6, 25.5, Zc, 2.7, -Math.PI / 2, '#46527c'); sign('WEIFANG CITY ADMINISTRATIVE SERVICE CENTER', X - 1.6, 23, Zc, .56, -Math.PI / 2, '#46527c');
+    // entrance to the forecourt: booth with its cooler, barriers, round bollards
+    m.box(3119, .1, -404, 2.4, 2.7, 3, 0, S.curtain, lin('#5f7f84')); m.box(3119, 2.8, -404, 3, .7, 3.6, 0, S.paint, lin('#8fa3a2')); m.box(3119, 3.5, -404, .5, .8, 1, 0, S.paint, lin('#dfe0dc')); for (const [z, e] of [[-407, -1], [-388, 1]]) { m.box(3119, .1, z, .5, 1.1, .5, 0, S.paint, lin('#d2a32e')); m.tube([3119, 1, z], [3119, 1, z + e * 5.6], .06, lin('#ddd8ce'), S.paint, 5); } for (const z of [-398.5, -393]) { m.cyl(3119, .1, z, .2, .26, .6, 10, S.stone, lin('#7a5a4e')); m.cyl(3119, .7, z, .3, .3, .22, 10, S.stone, lin('#7a5a4e')); }
+  });
   add('culture', m => {
     const th = [[2625.9, 820], [2626.9, 831.9], [2632.7, 843.5], [2657.1, 857.3], [2668.7, 873.5], [2682.5, 875.7], [2700.6, 864.1], [2726.7, 839.9], [2744.5, 811.3], [2745.9, 782.7], [2740.9, 742.2], [2734.3, 725.6], [2718.4, 723.1], [2680.3, 706.1], [2669.8, 745.5], [2658.9, 780.6], [2642.2, 812.8]];
     { const wh = lin('#e8e9e6'), dg = lin('#2f3d46'), gr = lin('#b3b4b0'), li = lin('#c9b9cf'), or = lin('#dd8b55'), hf = (x, z) => 17 + 9 * Math.pow(Math.max(0, (870 - z) / 165), 1.5) + 3 * Math.sin((x - 2620) / 40);
@@ -274,7 +333,7 @@ export function buildLandmarks(group, facade) {
         b2(L(t => [xe(t), 0, z(t)]), L(t => [xe(t), 7, z(t)]), dk, S.stone, .2); b2(L(t => [xe(t) - .1, 7, z(t)]), L(t => [xe(t) - .1, y(t) - 2.4, z(t)]), lin('#6f8a92'), S.curtain, .2); b2(L(t => [xe(t), y(t) - 2.4, z(t)]), L(t => [xe(t), y(t), z(t)]), lt, S.stone, .2);
         b2(L(t => [xe(t) + .5, y(t), z(t)]), L(t => [X - 17, y(t), z(t)]), lin('#8f918d'), S.stone, .3); b2(L(t => [X - 17, 15, z(t)]), L(t => [X - 17, y(t), z(t)]), lt, S.stone, .2); b2(L(t => [xe(t) + .7, y(t) - .5, z(t)]), L(t => [xe(t) + 1.3, y(t) + 1.1, z(t)]), gn, S.paint, .4); } }
     // Youth Palace and Workers' Palace: long winged front facing People's Square
-    const yp = [[2720.5, 615.7], [2736.2, 660], [2767.7, 674.5], [2806.4, 672.3], [2833.4, 654.9], [2846.3, 608.5], [2808.7, 592.8], [2754.7, 593.9]]; hall(m, yp, () => 13, { col: lin('#5b8698'), over: 3.5, roof: lin('#d9ddd4') });
+    const yp = [[2720.5, 615.7], [2736.2, 660], [2767.7, 674.5], [2806.4, 672.3], [2833.4, 654.9], [2846.3, 608.5], [2808.7, 592.8], [2754.7, 593.9]]; hall(m, yp, () => 13, { col: lin('#4c6a72'), over: 1.4, roof: lin('#c8c6b4'), edge: lin('#c4c2a6'), ribs: 3 }); YOUTH(m); THEAST(m);
     {
       // each wing: dark glass behind leaning white fins, a rounded end by the centre, a tip that sweeps up; a green ribbon climbs along it and turns yellow
       const dg = lin('#33454f'), gn = lin('#7cbf52'), wx = t => 13.5 + t * 104, wz = t => 516 - 10 * t * t, top = t => 23.6 * Math.sqrt(1 - Math.pow(Math.max(0, 1 - t / .19), 2)) + .7 * Math.sin(Math.min(1, t * 1.15) * Math.PI) - .6 * t + 3 * Math.pow(t, 9), rb = t => 11.4 * Math.sqrt(1 - Math.pow(Math.max(0, 1 - t / .1), 2)) + .8 * t + 13 * Math.pow(t, 3.4);
@@ -290,7 +349,7 @@ export function buildLandmarks(group, facade) {
       for (let i = -4; i <= 4; i++) { const f = i / 4; m.tube(C(f * lo, 0, 509.4), C(f * hi * 1.03, Y + .6, 502.2), Math.abs(i) === 4 ? .75 : .32, Math.abs(i) % 2 ? c.yellow : c.white, S.paint, 5); } m.box(2780, 12.4, 504, 10, 5.6, .4, 0, S.gloss, lin('#15181c'));
       const gn2 = lin('#7cbf52'), y = t => Y + 2.6 + 6.2 * Math.pow(Math.abs(t), 2.1), n = 24, F1 = [], F2 = [], F3 = []; for (let i = 0; i <= n; i++) { const t = i / n * 2 - 1; F1.push(C(t * 26, y(t), 498 + 3 * t * t)); F2.push(C(t * 26, y(t), 552 - 16 * t * t)); F3.push(C(t * 24.4, y(t) - .3 - 3 * (1 - Math.pow(t, 4)), 499.6 + 3 * t * t)); } m.band(F2, F1, lin('#eceeea'), S.paint, 1.1); m.band(F1, F3, lin('#dfe2de'), S.stone, 0); m.band(F3, F1, lin('#dfe2de'), S.stone, 0); m.path(F1, .35, lin('#9c3a34'), S.paint, 5); for (const s of [-1, 1]) for (const [a, b, col] of [[15, 16, c.yellow], [16, 17, '#fff'], [17, 18, gn2], [20, 21, c.yellow]]) { const i = s > 0 ? a : n - b, j = s > 0 ? b : n - a, f = q => [q[0], q[1], q[2] - .08]; if (col !== '#fff') m.band([f(F1[i]), f(F1[j])], [f(F3[i]), f(F3[j])], col, S.paint, 0); }
     }
-    sign('潍坊大剧院', 2749, 21, 748, 3, Math.PI / 2 + .1, '#dfe7ea');
+    
   }, { cap: 60000 });
 
   // ---------------------------------------------------------------- City Hall and People's Square

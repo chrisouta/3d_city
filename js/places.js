@@ -36,7 +36,7 @@ export const PLACES = [
     text: 'Twin red arches carry Shengli Street over the Bailang River, between Kite Square and the west bank.',
     facts: [['Length', '145 m', 'rep'], ['Arch rise', 'about 18 m', 'est']], src: [OSM] },
   { id: 'finance', g: 'river', zh: '潍坊国际金融大厦', en: 'International Financial Building', pos: [-1385, 150, 18], view: { d: 330, az: 215, el: 16, ty: 66 }, t: 17.4, r: 2,
-    text: 'A pale stone frame around a blue glass centre, ending in a pitched crown and a mast.', facts: [['Height', '144 m', 'map'], ['Tower plan', '34 × 22 m', 'map']], src: [OSM] },
+    text: 'Steel-clad corners and small stone-framed windows on both sides of a smooth blue glass centre, ending in a pitched crown and a mast. The Bank of China has the dark podium.', facts: [['Height', '144 m', 'map'], ['Tower width', '50 m, from photographs', 'est']], src: [OSM] },
   { id: 'yuanfei', g: 'river', zh: '鸢飞大酒店', en: 'Yuanfei Hotel', pos: [-1252, 78, 35], view: { d: 200, az: 190, el: 18, ty: 32 }, t: 16, r: 2,
     text: 'Finished in the winter of 1988 and described in local reports as Weifang’s first high-rise. Its name means “kites fly”.', facts: [['Completed', '1988', 'src'], ['Height', '70.4 m, 21 floors', 'src']], src: [HIGH] },
   { id: 'taihua', g: 'river', zh: '泰华城', en: 'Taihua City', pos: [-1772, 142, -330], view: { d: 390, az: 262, el: 13, ty: 60 }, t: 19.1, r: 1,
