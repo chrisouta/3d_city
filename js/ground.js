@@ -33,10 +33,10 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
       vec3 blades(vec3 b, vec2 p, float d){ float k=1.-smoothstep(12.,75.,d); return k>0.?b*mix(1.,.55+.55*ns(p*vec2(9.,13.))+.35*ns(p*vec2(31.,27.)),k):b; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       { int k=int(vK+.5); vec2 p=vW.xz; vec3 b=diffuseColor.rgb; float d=length(cameraPosition-vW), near=1.-smoothstep(120.,520.,d);
-        if(k==0){ gGrass=.5; vec2 c=vec2(p.x/165.,p.y/74.); c.x+=.37*floor(c.y); vec2 id=floor(c); float h=h1(id), g=h1(id+9.); vec3 a=mix(vec3(.20,.27,.075),vec3(.36,.33,.12),h); a=mix(a,vec3(.27,.20,.115),step(.8,g)); a=mix(a,vec3(.13,.24,.06),step(g,.24));
+        if(k==0){ gGrass=.5; vec2 c=vec2(p.x/165.,p.y/74.); c.x+=.37*floor(c.y); vec2 id=floor(c); float h=h1(id), g=h1(id+9.); vec3 a=mix(vec3(.165,.20,.095),vec3(.32,.295,.185),h); a=mix(a,vec3(.27,.225,.155),step(.8,g)); a=mix(a,vec3(.105,.155,.062),step(g,.24));       // tones from the rim of the satellite picture
           b=a*(.82+.3*fb(p*.02)); b*=1.-.14*ln(p.y+h*3.,2.4,1.)*near; vec2 f=abs(fract(c)-.5); float e=smoothstep(.485,.5,max(f.x,f.y)); b=mix(b,vec3(.16,.17,.08),e*.7);
           if(uCoast>.5){ float n1=fb(p*.006), n2=fb(p*.03+9.); vec3 s=mix(vec3(.38,.33,.24),vec3(.30,.27,.17),n2); s=mix(s,vec3(.23,.25,.11),smoothstep(.45,.62,n1+.25*(n2-.5))); s=mix(s,vec3(.36,.16,.13),smoothstep(.63,.72,fb(p*.011+30.))*.35); b=s*(.85+.3*ns(p*.4)*near+.1*(1.-near)); } }
-        else if(k==2||k==17){ gGrass=k==2?1.:.8; float n=fb(p*.045); b*=.72+.55*n; b*=.9+.2*ns(p*1.4)*near+.1*(1.-near); b=blades(b,p,d); }
+        else if(k==2||k==17){ gGrass=k==2?1.:.8; float n=fb(p*.045); b*=vec3(.80,.60,.46)*(.72+.55*n); b*=.9+.2*ns(p*1.4)*near+.1*(1.-near); b=blades(b,p,d); }
         else if(k==12){      // yards: rectangular beds with kerbs, round seats cut into some, paving between; straight in some places, winding in others
           vec2 o=p+(vec2(fb(p*.016),fb(p*.016+9.))-.5)*52.*smoothstep(.44,.6,fb(p*.0023+3.)); vec2 C=vec2(46.,34.), c=o/C; c.x+=.43*floor(c.y); vec2 id=floor(c), q=(fract(c)-.5)*C, H=C*.5; float ga=green(vec2(id.x+.5-.43*id.y,id.y+.5)*C), g=h1(id+17.), h=h1(id+3.);
           if(g<.62-.42*ga){ H.x*=.5; h=fract(h+.37*step(0.,q.x)); q.x=abs(q.x)-H.x; } if(g>.34+.40*ga){ H.y*=.5; h=fract(h+.59*step(0.,q.y)); q.y=abs(q.y)-H.y; }
@@ -45,11 +45,16 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
           // worn concrete in 5 m bays, patched asphalt or small slabs, changing from yard to yard
           float ty=ns(p*.0105+70.)+.10*(ns(p*.06)-.5), st=fb(p*.33+11.), edge=.004+.0004*d; vec3 con=b*(.74+.34*fb(p*.08))*(1.-.24*max(ln(p.x+.6*ns(p*.05),5.,.045),ln(p.y,5.,.045))*near)*(1.-.20*smoothstep(.55,.72,st)*near)*(.95+.1*ns(p*5.)*near);
           vec3 asp=vec3(.150,.148,.146)*(.78+.42*fb(p*.10+5.))*(.93+.14*ns(p*7.)*near); asp=mix(asp,asp*.72,smoothstep(.60,.62,ns(p*.16+31.))*.8*near); vec3 pav=slab(b*(.94+.12*fb(p*.06))*(1.-.13*max(ln(p.x,2.4,.08),ln(p.y,2.4,.08))*near),p,d);
-          pav=mix(pav,con,smoothstep(.30-edge,.30+edge,ty)); pav=mix(pav,asp,smoothstep(.60-edge,.60+edge,ty));  b=mix(pav,vec3(.42,.40,.36),curb*near*.6); b=mix(b,blades(vec3(.125,.215,.07)*(.84+.3*h)*(.72+.45*ns(p*.3)+.25*ns(p*2.3)*near),p,d),lawn); }
+          pav=mix(pav,con,smoothstep(.30-edge,.30+edge,ty)); pav=mix(pav,asp,smoothstep(.60-edge,.60+edge,ty));  b=mix(pav,vec3(.42,.40,.36),curb*near*.6); b=mix(b,blades(vec3(.100,.135,.038)*(.84+.3*h)*(.72+.45*ns(p*.3)+.25*ns(p*2.3)*near),p,d),lawn); }
         else if(k==1||k==11){ b*=.88+.2*fb(p*.05); b*=1.-.12*max(ln(p.x,5.,.09),ln(p.y,5.,.09)); }
         else if(k==16){ b*=.7+.55*fb(p*.09); b=mix(b,vec3(.15,.2,.08),smoothstep(.62,.72,fb(p*.06+40.))*.7); }
         else if(k==3){ b*=.92+.12*ns(p*.4); b*=1.-.16*max(ln(p.x,1.8,.07),ln(p.y,1.8,.07))*near; b=slab(b,p,d); }
-        else if(k==4||k==14){ b*=.84+.26*fb(p*.11); b*=.95+.1*ns(p*7.)*near; }
+        else if(k==4||k==14){ b*=vec3(1.52,1.47,1.42)*(.80+.40*fb(p*.11)); b*=.9+.2*ns(p*7.)*near;      // tones measured in street photos; repairs, cracks, manholes and grit show close by
+          float nr=1.-smoothstep(30.,160.,d); if(nr>0.){ vec2 c=vec2(p.x/27.,p.y/19.), id=floor(c), f=(c-id)*vec2(27.,19.); float h=h1(id+3.), h2=h1(id+17.); vec2 z=h2>.5?vec2(3.+6.*h2,1.3+h):vec2(1.2+h,2.5+7.*h2), o=vec2(4.+12.*h1(id+5.),4.+8.*h1(id+8.)), e=abs(f-o)-z*.5;
+            float in1=step(.45,h)*(1.-smoothstep(-.03,.03,max(e.x,e.y))), rim=step(.45,h)*(1.-smoothstep(.02,.07,abs(max(e.x,e.y)))); b*=mix(1.,h2>.3?.76:1.12,in1*nr); b*=1.-.42*rim*nr;
+            vec2 jg=(vec2(ns(p*1.7+3.),ns(p*1.7+29.))-.5)*.5+(vec2(ns(p*7.),ns(p*7.+13.))-.5)*.14, cq=abs(fract((p+jg)/vec2(23.,14.))-.5)*vec2(23.,14.); vec2 cs=step(.52,vec2(h1(floor(p/vec2(23.,9.)+vec2(.0,.3))+41.),h1(floor(p/vec2(7.,14.)+vec2(.3,.0))+53.))); float fw=max(.012,fwidth(p.x)+fwidth(p.y)); vec2 cl=(1.-smoothstep(fw*.4,fw*1.1,cq))*cs; b*=1.-.38*max(cl.x,cl.y)*nr*(1.-smoothstep(14.,48.,d));
+            vec2 mc=p/vec2(31.,23.), mi=floor(mc), mo=(mc-mi-.2-.6*vec2(h1(mi+1.),h1(mi+2.)))*vec2(31.,23.); float mr=length(mo); if(mr<.6){ float hole=1.-smoothstep(.36,.38,mr); float pat=.75+.35*step(.5,fract(mo.x*9.))*step(.5,fract(mo.y*9.)); b=mix(b*(1.-.35*smoothstep(.55,.4,mr)),vec3(.075,.07,.066)*pat,hole*step(.35,h1(mi+6.))); }
+            b*=1.+.16*(h1(floor(p*85.))-.5)*(1.-smoothstep(4.,16.,d)); } }
         else if(k==5){ float kite=1.-smoothstep(150.,151.,length(p-vec2(-1455.,222.))); b*=.93+.14*fb(p*.03); vec2 r=abs(fract(p/18.+.5)-.5)*18.; float band=max(1.-smoothstep(.55,.65,r.x),1.-smoothstep(.55,.65,r.y))*(1.-smoothstep(250.,900.,d)); if(kite>.5){ b*=vec3(1.03,.96,.86); b=gran(b,p,vec2(.4,.2),.5,.42); } else { vec2 c=floor(p/18.); b=gran(b,mod(c.x+c.y,2.)<.5?p:p.yx,vec2(1.2,.6),0.,.9); } b=mix(b,vec3(.17,.175,.185)*(.8+.4*ns(p*.8)),band*.62); }
         else if(k==6){ b*=.7+.55*fb(p*.035); b=mix(b,vec3(.1,.2,.09),smoothstep(.6,.66,fb(p*.018+20.))*.75); }
         else if(k==7){ b*=.9+.16*step(.5,fract(p.x/11.)); }
@@ -67,7 +72,7 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
           float lie=k==4||k==14?.10+.75*smoothstep(.5,.68,fb(p*vec2(.21,.23)+5.)):hard>.5?.55+.45*smoothstep(.35,.6,fb(p*.2)):.93; b=mix(b,vec3(.76,.80,.86)*(.9+.14*fb(p*.4)),lie*uSnow); }
         diffuseColor.rgb=b; }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(mix(mix(roughnessFactor,.42,gPol),.45,gWet),.05,gPud);')
-      .replace('#include <emissivemap_fragment>', '{ int k=int(vK+.5); float pv=(k==3||k==5||k==1||k==11||k==12)?.10:(k==4||k==14)?.05:.03; totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.46)*uNight*pv*(1.-uCoast*.7); }');
+      .replace('#include <emissivemap_fragment>', '{ int k=int(vK+.5); float pv=(k==3||k==5||k==1||k==11||k==12)?.10:(k==4||k==14)?.034:.03; totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.72,.46)*uNight*pv*(1.-uCoast*.7); }');
   };
   if (mask) { const f = m.onBeforeCompile; m.blending = THREE.NoBlending; m.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor=vec4(diffuseColor.rgb,gGrass);').replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', ''); }; }
   m.customProgramCacheKey = () => mask ? 'groundmask' : 'ground'; return m;

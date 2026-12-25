@@ -42,7 +42,7 @@ const BUSH = /* glsl */`
   vec2 w=spot(); float g0=mask(w).a, ok=step(.95,g0)*step(.95,mask(w+vec2(1.1,0.)).a)*step(.95,mask(w-vec2(1.1,0.)).a)*step(.95,mask(w+vec2(0.,1.1)).a)*step(.95,mask(w-vec2(0.,1.1)).a);
   float r=aO.z, t=aO.w, sz=(.55+.55*r)*ok*edge(w); vec3 n0=normalize(position); float bump=sin(n0.x*7.+r*30.)*sin(n0.y*6.+r*11.)*sin(n0.z*7.+r*50.);
   vec3 q=n0*(1.+(t<.35?.05:.13)*bump)+aL.xyz*(t<.35?.6:1.); q.y=max(.02,q.y*.78+.62); vL=q; vec3 pp=q*vec3(sz,sz*(t<.35?.95:.8),sz); pp.xz+=w; vec3 nn=normalize(n0+vec3(0.,.35,0.)+aL.xyz*1.6);
-  vC=t<.35?vec3(.055,.125,.045):t<.55?vec3(.115,.15,.05):t<.72?vec3(.092,.050,.036):t<.86?vec3(.065,.13,.05):vec3(.08,.145,.055); vC*=.8+.55*fract(aL.w*7.3+r);
+  vC=t<.35?vec3(.055,.125,.045):t<.55?vec3(.115,.15,.05):t<.72?vec3(.092,.050,.036):t<.86?vec3(.065,.13,.05):vec3(.08,.145,.055); vC*=vec3(.86,.70,.66)*(.8+.55*fract(aL.w*7.3+r));
   float fl=step(.72,t)*step(.62,aL.w); vC=mix(vC,(t<.86?vec3(.56,.17,.29):vec3(.60,.47,.10))*(.75+.4*r),fl);`;
 
 function tuft() {      // a few tapered blades leaning outwards

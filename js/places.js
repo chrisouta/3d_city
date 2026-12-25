@@ -7,9 +7,9 @@ const W = 'https://en.wikipedia.org/wiki/', HIGH = ['Weifang high-rise list (soh
 export const GROUPS = [['kite', 'Kites', '风筝'], ['old', 'Old walled town', '老城'], ['river', 'Riverside towers', '白浪河畔'], ['east', 'New centre', '新城中心'], ['park', 'Fuhua district', '富华片区'], ['works', 'Works and airport', '工厂与机场'], ['out', 'Edges of the city', '城区周边'], ['sea', 'Binhai coast', '滨海']];
 
 export const PLACES = [
-  { id: 'museum', g: 'kite', zh: '潍坊世界风筝博物馆', en: 'World Kite Museum', pos: [-1407, 26, 420], view: { d: 165, az: 338, el: 24, ty: 8 }, t: 9.2, r: 1,
-    text: 'A dragon-headed centipede kite lies along the roof ridge, over tiles glazed the blue-green of a peacock. The front faces north, towards Kite Square.',
-    facts: [['Opened', '1 April 1989', 'src'], ['Site area', '8,100 m²', 'src'], ['Footprint', 'about 122 × 56 m', 'map']], src: [['Wikipedia', W + 'Weifang_World_Kite_Museum']] },
+  { id: 'museum', g: 'kite', zh: '潍坊世界风筝博物馆', en: 'World Kite Museum', pos: [-1407, 26, 420], view: { d: 64, az: 283, el: 13, ty: 8 }, t: 15.6, r: 1,
+    text: 'A dragon-headed centipede kite lies along the roof ridge, over tiles glazed the blue-green of a peacock. The front faces west, with two painted reliefs of kites beside the tiled porch.',
+    facts: [['Opened', '1 April 1989', 'src'], ['Site area', '8,100 m²', 'src'], ['Footprint', 'about 117 × 56 m', 'map']], src: [['Wikipedia', W + 'Weifang_World_Kite_Museum']] },
   { id: 'square', g: 'kite', zh: '鸢都湖风筝广场', en: 'Kite Square', pos: [-1455, 38, 222], view: { d: 190, az: 208, el: 17, ty: 24 }, t: 16.6, r: 1,
     text: 'Four white lattice fins stand back to back and open like a butterfly kite. On festival days the sky above fills with swallows, eagles, goldfish and long dragon trains.',
     facts: [['First international kite festival', '1 April 1984', 'src'], ['Festival dates', '20–25 April', 'src'], ['Sculpture height', '18 m in the press, 30 m on travel sites; built here at 30 m', 'rep']], src: [['Weifang International Kite Festival', W + 'Weifang_International_Kite_Festival']] },
