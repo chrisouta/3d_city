@@ -1,12 +1,3 @@
 __pycache__/
 *.pyc
 .DS_Store
-
-# built by desktop/
-desktop/site.zip
-desktop/LICENSES.txt
-desktop/*.exe
-desktop/*.syso
-desktop/page.png
-desktop/window.png
-desktop/pack.log

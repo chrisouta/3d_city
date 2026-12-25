@@ -6,8 +6,6 @@ An interactive 3D model of Weifang, Shandong, for the web browser.
 
 Online: https://chrisouta.github.io/3d_city/
 
-Windows app, no install or internet needed: [download Weifang3D.exe](https://github.com/chrisouta/3d_city/releases/latest)
-
 Or run it on your own computer, from this folder:
 
     python3 -m http.server 8000
@@ -61,5 +59,4 @@ Map data © OpenStreetMap contributors, Open Database License.
 | `js/facade.js`, `js/ground.js`, `js/sky.js`, `js/nature.js` | materials: walls, ground and water, sky and sun, trees |
 | `js/buildings.js`, `js/life.js`, `js/city.js`, `js/mesher.js` | city fabric; cars, trains, kites, people; lookups; mesh builder |
 | `data/` | generated map files the page loads |
-| `desktop/`, `.github/workflows/windows.yml` | the Windows app; pushing a tag such as `v1.0.1` builds, tests and releases it |
 | `raw/`, `tools/` | source extracts and the scripts that process them |
