@@ -63,6 +63,7 @@ Details are in `raw/atlas/LICENCE.txt`.
     pip install numpy scipy shapely mapbox_earcut opencv-python-headless
     python3 tools/build_city.py raw data       # a few minutes; run the four in this order
     python3 tools/build_street.py raw data
+    python3 tools/build_parking.py data      # rows of parked cars; needs numpy and Pillow
     python3 tools/build_coast.py raw data
     python3 tools/build_names.py raw data      # needs: pip install pypinyin
 

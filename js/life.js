@@ -21,6 +21,7 @@ function hull(m, P, w, col, s = S.paint, taper = 0) { const sd = s === S.gloss ?
 // 0 saloon, 1 bendy bus, 2 van, 3 SUV, 4 scooter with rider, 5 plain saloon for the far distance
 function carGeo(kind) {
   const m = new Mesher(600), g = VC.glass, w = VC.tyre, W = VC.white, body = (L, H0, H, D, c, s) => m.box(0, H0, 0, L, H, D, 0, s ?? S.paint, c), lamp = (x, y, z, h, d, c) => m.box(x, y, z, .06, h, d, 0, S.glow, lin(c));
+  if (kind === 6) { m.box(0, .3, 0, 4.4, .64, 1.78, 0, S.paint, W); m.box(-.25, .94, 0, 2.3, .5, 1.5, 0, S.gloss, g, { seed: .1, roofCol: W, roof: S.paint }); return m.geometry(); }
   if (kind === 5) { body(4.4, .32, .62, 1.78, W); const y = .94, t = 1.45; for (const sg of [1, -1]) { m.quad([sg > 0 ? -1.75 : 1.35, y, sg * .82], [sg > 0 ? 1.35 : -1.75, y, sg * .82], [sg > 0 ? .55 : -1.2, t, sg * .66], [sg > 0 ? -1.2 : .55, t, sg * .66], g, S.gloss, .1); } m.quad([1.35, y, .82], [1.35, y, -.82], [.55, t, -.66], [.55, t, .66], g, S.gloss, .1); m.quad([-1.75, y, -.82], [-1.75, y, .82], [-1.2, t, .66], [-1.2, t, -.66], g, S.gloss, .1); m.quad([-1.2, t, .66], [.55, t, .66], [.55, t, -.66], [-1.2, t, -.66], W, S.paint); for (const x of [1.35, -1.35]) for (const z of [-1, 1]) m.box(x, 0, z * .84, .66, .62, .2, 0, S.matte, w); return m.geometry(); }
   if (kind === 0 || kind === 3) {
     const k = kind === 3, L = k ? 2.35 : 2.3, y = k ? 1.05 : .93, t = k ? 1.68 : 1.44; hull(m, k ? [[-L, .34], [-L - .04, .8], [-L + .06, y], [1.05, y + .02], [2.1, .92], [L, .7], [L, .34]] : [[-L, .3], [-L - .03, .66], [-L + .12, .9], [-1.65, y], [1.0, y], [2.0, .76], [L, .56], [L - .03, .3]], .9, W, S.paint, .05);
@@ -85,12 +86,14 @@ export class Traffic {
   }
 }
 
+// rows of cars in yards and forecourts (tools/build_parking.py): first car, direction, number of places, how full in percent
+export const parkedRows = rows => { const o = []; for (const [x, z, a, n, f] of rows || []) { const t = a / 1000, c = Math.cos(t), s = Math.sin(t); for (let i = 0; i < n; i++) if (hash(x + i * 17, z - i * 5) * 100 < f) o.push(['pcar', x + c * 26.5 * i, z + s * 26.5 * i, t + Math.PI * (hash(z + i, x) < .72 ? .5 : 1.5)]); } return o; };
 // cars standing in mapped car parks
 const CS = 300;                 // tile size for parked cars
 export function parked(group, net, facade) {
-  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), pal = ['#e9eaea', '#f4f4f2', '#1f2124', '#8d9296', '#b9bec2', '#9b1c1f', '#23456f', '#d9d9d6', '#5b4a3c'], hi = carGeo(0), lo = carGeo(5), out = [], c = new THREE.Color();
+  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), pal = ['#e9eaea', '#f4f4f2', '#ecedec', '#e4e5e3', '#f1f1ee', '#e9eaea', '#1f2124', '#17191b', '#2a2d31', '#1f2124', '#8d9296', '#6d7276', '#b9bec2', '#a7acb0', '#d9d9d6', '#7e1a1d', '#23456f', '#5b4a3c'], hi = carGeo(0), lo = carGeo(5), far = carGeo(6), out = [], c = new THREE.Color();
   for (const r of R) { const k = Math.floor(r[1] / CS / 10) + ',' + Math.floor(r[2] / CS / 10); (T.get(k) || T.set(k, []).get(k)).push(r); }
-  for (const [k, l] of T) { const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length); m.userData = { hi, lo }; l.forEach((r, i) => { E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * .5); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(pal[Math.floor(hash(r[1], r[2]) * pal.length)])); }); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; Object.assign(m.userData, { cx: (a + .5) * CS, cz: (b + .5) * CS }); group.add(m); out.push(m); }
+  for (const [k, l] of T) { const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length); m.userData = { hi, lo, far }; l.forEach((r, i) => { E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * .5); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(pal[Math.floor(hash(r[1], r[2]) * pal.length)])); }); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; Object.assign(m.userData, { cx: (a + .5) * CS, cz: (b + .5) * CS }); group.add(m); out.push(m); }
   return out;
 }
 
