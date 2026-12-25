@@ -38,7 +38,7 @@ NAMED = {
  '六合广场': (22, 'e'), '泰华城停车楼': (20, 'e'), '潍坊百货大楼': (26, 'e'), '中百大厦': (30, 'e'), '中胜大厦': (68, 'e'),
  '东方大酒店': (18, 'e'), '潍坊金融大厦': (62, 'e'), '银座商城(潍坊店)': (26, 'e'), '佳乐家(新华店)': (24, 'e'), '佳乐家新华店三期': (26, 'e'),
  '潍坊市公安局北楼': (72, 'd'), '潍坊市公安局南楼': (44, 'd'), '潍坊市政务服务中心': (22, 'e'), '阳光大厦': (88, 'e'), '投资大厦': (78, 'e'),
- '天马国际商务大厦': (84, 'e'), '辰隆·理想国际商务大厦': (72, 'e'), '华润国际商务大厦': (80, 'e'), '创业中心大厦': (74, 'e'),
+ '天马国际商务大厦': (84, 'e'), '辰隆·理想国际商务大厦': (72, 'e'), '华润国际商务大厦': (24, 'e'), '创业中心大厦': (92, 'e'),
  '金诺大厦': (58, 'e'), '新建业大厦': (66, 'e'), '亨德大厦': (60, 'e'), '泰康大厦': (56, 'e'), '宝鼎国际': (78, 'e'), '中城国际大厦': (74, 'e'),
  '世界之窗商务大厦': (70, 'e'), '晟景商务大厦': (62, 'e'), '创富商务大厦': (66, 'e'), '潍坊电力大厦': (58, 'e'), '潍坊邮电大厦': (72, 'e'),
  '泰恒大厦': (52, 'e'), '亚星大厦': (64, 'e'), '吉祥大厦': (54, 'e'), '东盛大厦': (56, 'e'), '齐润大厦': (58, 'e'), '天翔大厦': (54, 'e'),
@@ -51,7 +51,7 @@ for c in 'CDEF': NAMED['泰华城水印公寓%s座' % c] = (84, 'e')
 HISTORIC = ('关帝庙', '文昌阁', '戏台', '城隍庙', '万印楼', '郑板桥', '齐民要术馆', '旧址', '故居', '五道庙', '古玩城入口', '红木城入口', '玉清宫',
             '集文斋', '美术馆', '小洋楼', '全国书画名家展示馆', '杨家埠风筝博物馆', '潍坊文化产权交易中心')
 # OSM ids modelled by hand in js/landmarks.js, or not really buildings
-SKIP = {801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
+SKIP = {342316535, 554924841, 1237990856, 801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
         427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
         1121252852, 1237990859, 1237990860, 1237990861, 1115422419, 442375057, 801946107, 801672621, 925019743, 469020359, 869127112, 869127113, 983653457, 1125396327,
@@ -224,6 +224,11 @@ def build(raw, bbox, origin, out, seed, city):
         for q0 in court: area['plaza'].append((q0, '', {}, 0))
         clear = make(unary_union([q0.buffer(5) for q0 in court] + [fc(-2700, -481, 20, 36, 0), fc(-2045, -66, 26, 60, 0), fc(180, 5325, 60, 22, 0), fc(7224.5, -1624, 226, 232, 0), fc(-2619.5, -791, 30, 118, .04), fc(-739.6, 5250, 88, 196, -.27), fc(-828, 5232, 40, 40, -.27), fc(-687, 5210, 34, 24, -.27), Point(-2308, 3290).buffer(39),
                  fc(-2034.7, 724, 54, 66, .353), fc(-2063, 710, 12, 100, .353), fc(-2021, 682, 26, 18, .353), fc(-2001.7, 725.4, 20, 34, .353), fc(-2026.3, 767.5, 22, 20, .353), fc(-2064, 780, 22, 28, .353), box(11900, 4200, 12047, 4960), fc(-2447, -738.9, 112, 10, .038), box(-2822, 1050, -2784, 1074)] + [Point(x, z).buffer(13) for x, z in ((174, 660), (4211, 4219), (-1909, -2560), (-174, -1903), (7103, -48), (2490, 6186), (7216, -7521), (7101, -7519))]))
+    if city:      # amusement park, laid out after photographs from its big wheel: the lake round the castle, brick squares and walks
+        lake = Polygon([(2604, -797), (2611, -811), (2628, -818), (2644, -811), (2650, -800), (2646, -786), (2660, -769), (2672, -748), (2667, -731), (2653, -720), (2634, -713), (2612, -716), (2601, -728), (2599, -745), (2603, -764), (2598, -781)]).buffer(-4).buffer(7, quad_segs=6).buffer(-3); isle = Point(2625, -764).buffer(16, quad_segs=6).union(LineString([(2618, -764), (2602, -766)]).buffer(7)).buffer(2).buffer(-2)
+        area['water'].append((lake.difference(isle), '', {}, 0)); ride = [LineString([(2472, -822), (2606, -833)]).buffer(17), box(2558, -792, 2592, -756), Point(2673, -822).buffer(23), Point(2688, -877).buffer(12), Point(2760, -712).buffer(18), Point(2674, -714).buffer(10), Point(2702, -735).buffer(8), Point(2688, -766).buffer(10), Point(2641, -692).buffer(9), Point(2720, -716).buffer(9)]
+        clear = make(unary_union([clear, *ride])); walk = [Polygon([(2540, -812), (2590, -812), (2600, -800), (2597, -789), (2560, -795), (2530, -789)]), LineString([(2742, -793), (2716, -766), (2692, -742), (2682, -716), (2662, -698), (2640, -690), (2600, -690)]).buffer(6), LineString([(2594, -798), (2609, -796)]).buffer(4), LineString([(2657, -801), (2690, -790), (2716, -766)]).buffer(4), Point(2674, -714).buffer(13)]
+        area['plaza'].append((make(unary_union(walk).difference(lake.buffer(1.5))), '', {}, 0))
     print({k: len(v) for k, v in area.items()})
 
     def U(k): return make(unary_union([r[0] for r in area[k]])) if area[k] else Polygon()
@@ -419,10 +424,28 @@ def build(raw, bbox, origin, out, seed, city):
     keep_ = PRECINCTS + [p for k in ('themepark', 'pitch', 'track', 'plaza', 'salt') for r_ in area[k] for p in polys(r_[0])] + [p for p in polys(clear)]
     photo = atlas.Photo(os.path.dirname(raw.rstrip('/'))) if city and os.path.exists(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'photo.jpg')) else None
     aboxes, aouts, ashapes = atlas.place(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'city.json' if city else 'binhai.json'), C.ext, bpolys, asphalt, railbed, water, keep_, zone_at, village_at, photo)
-    if city:      # heights measured in photographs from the river: (x, z) -> metres, style
+    walls, k_ = {}, lambda p: (round(p[0]), round(p[1]))
+    if city:      # measured in photographs from the river and from the big wheel: (x, z) -> metres, style (None: drawn by hand in js/landmarks.js)
+        TALL = {(-2284, 224): ("tower", 100), (-2335, 174): ("office", 84), (-1560, -15): ("walkup", 24), (-1558, 56): ("walkup", 26), (-1647, 7): ("walkup", 21),
+                (2438, -1334): ("tower", 82, 0xed9), (2459, -1280): ("tower", 82, 0xfea), (2377, -1453): ("tower", 95, 0xb98), (2570, -1340): ("tower", 70, 0xcbb), (2797, -1357): ("tower", 75, 0xdca), (3641, -1176): ("office", 95, 0x888), (3633, -1127): ("tower", 86, 0x876), (3607, -1240): ("office", 86, 0x877),
+                (2724, -1308): ("tower", 75, 0xdca), (3024, -875): ("tower", 56, 0xddc), (2972, -945): ("retail", 12), (3159, -1112): (None, 0),
+                (1614, -271): ("office", 98), (1482, -420): ("office", 86), (2491, -343): (None, 0), (2497, -244): ("tower", 80, 0x976), (2251, 26): ("office", 63, 0xed9), (2146, 40): ("tower", 64), (2247, -1028): ("walkup", 18.8),
+                (2200, -960): (None, 0), (2394, -1024): (None, 0), (3141, -1493): (None, 0), (1937, -1317): (None, 0)}; seen = set()          # a third value is the colour of the walls
+        def tall(x, z, g=None):
+            for (x_, z_), v in TALL.items():
+                if math.hypot(x - x_, z - z_) < 5 or g is not None and g.buffer(3).contains(Point(x_, z_)): seen.add((x_, z_)); return v
         for k, b in enumerate(aouts):
-            for (x_, z_), (st_, h_) in {(-2284, 224): ("tower", 100), (-2335, 174): ("office", 84), (-1560, -15): ("walkup", 24), (-1558, 56): ("walkup", 26), (-1647, 7): ("walkup", 21)}.items():
-                if b[2].buffer(3).contains(Point(x_, z_)) or math.hypot(sum(p[0] for p in b[2].exterior.coords[:-1]) / (len(b[2].exterior.coords) - 1) - x_, sum(p[1] for p in b[2].exterior.coords[:-1]) / (len(b[2].exterior.coords) - 1) - z_) < 4: print('measured', k, b[0], b[1], '->', h_); aouts[k] = (st_, h_) + tuple(b[2:])
+            r_ = b[2].exterior.coords[:-1]; v = tall(sum(p[0] for p in r_) / len(r_), sum(p[1] for p in r_) / len(r_), b[2])
+            if v: aouts[k] = v[:2] + tuple(b[2:]); walls[k_(b[2].exterior.coords[0])] = v[2:]
+        for b in aboxes:
+            v = tall(b[1], b[2])
+            if v: b[0], b[6] = v[:2]; walls[k_(b[1:3])] = v[2:]
+        aouts = [b for b in aouts if b[0]]; aboxes = [b for b in aboxes if b[0]]; print('not found', set(TALL) - seen)
+        for b in aboxes:
+            if math.hypot(b[1] - 2797, b[2] + 1357) < 5: b[1], b[3] = 2806, 186; walls[k_(b[1:3])] = (0xdca,)
+        tan_ = next((b[3] for b in aouts if b[2].contains(Point(1614, -271))), 0xba9); brown = 0x865
+        for w_, *b in ((0xba9, 'office', 1609, -392, 100, 24, 1.55, 110, tan_), (0x975, 'tower', 1920, -1321, 46, 17, -.03, 112, brown), (0x975, 'tower', 1888, -1320, 17, 15, -.03, 68, brown), (0x865, 'tower', 1988, -1321, 46, 17, -.03, 94, brown),
+                       (0xccc, 'tower', 3025, -938, 70, 17, 0, 57, 0xaa9), (0xa87, 'tower', 2514, -343, 48, 17, -.01, 68, 0x987), (0xa87, 'tower', 2464, -343, 48, 17, -.01, 68, 0x987), (0xccb, 'office', 2489, -343, 9, 11, -.01, 52, 0x998), (0xeee, 'tower', 3168, -1150, 72, 16, .01, 88, 0xccb), (0xeee, 'tower', 3166, -1082, 84, 16, .01, 55, 0xccb), (0xddd, 'office', 3126, -1115, 14, 52, .01, 12, 0xaaa)): aboxes.append(b); walls[k_(b[1:3])] = (w_,)
     built = atlas.Grid(os.path.dirname(raw.rstrip('/'))) if city and aboxes else None; nosm = len(bpolys); bpolys = bpolys + ashapes
     btree = STRtree(bpolys) if bpolys else None
 
@@ -888,7 +911,7 @@ def build(raw, bbox, origin, out, seed, city):
     dump(pre + '-ground.json', ground)
     dump(pre + '-buildings.json', [[STY.index(s), q(h), 1 if src == 'd' else 0, nm, [[q(v) for c in r for v in c] for r in ring]] + ([photo.roof(Polygon(ring[0]))] if photo else []) for s, h, src, nm, ring, i in blds])
     dump(pre + '-infill.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h)] for s, x, z, w, d, a, h in infill])
-    dump(pre + '-atlas.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h), c] for s, x, z, w, d, a, h, c in aboxes] + [[STY.index(s), q(h), 2, '', [[q(v) for k in orient(list(r.coords)[:-1], r is g.exterior) for v in k] for r in [g.exterior] + [i for i in g.interiors if Polygon(i).area > 25]], c] for s, h, g, c in aouts])
+    dump(pre + '-atlas.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h), c, *walls.get(k_((x, z)), ())] for s, x, z, w, d, a, h, c in aboxes] + [[STY.index(s), q(h), 2, '', [[q(v) for k in orient(list(r.coords)[:-1], r is g.exterior) for v in k] for r in [g.exterior] + [i for i in g.interiors if Polygon(i).area > 25]], c, *walls.get(k_(g.exterior.coords[0]), ())] for s, h, g, c in aouts])
     tt = collections.defaultdict(list)
     for x, z, k in trees: tt[(math.floor(x / 500), math.floor(z / 500))].append((x, z, k))
     dump(pre + '-trees.json', [[a, b] + [v for x, z, k in L for v in (round(x - a * 500), round(z - b * 500), k)] for (a, b), L in sorted(tt.items())])

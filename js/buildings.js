@@ -27,6 +27,7 @@ const sat = (v, k = 1) => { const c = [v >> 8, v >> 4 & 15, v & 15].map(x => (x 
 const TREDS = C(['#b0634a', '#a8604a', '#b8735a', '#9c5644', '#bd8068']), TGREYS = C(['#7b7772', '#87827b', '#6f6d6b', '#928b82']);
 const tiled = (v, r) => { const red = Math.max(0, Math.min(1, ((v >> 8) - (v & 15) - .5) / 3)), a = sat(v, 1.2), b = pick(red > .4 + .3 * r ? TREDS : TGREYS, r * 7.3 % 1); return a.map((x, i) => x * .4 + b[i] * .6); };
 const metal = v => { const a = sat(v, 1.3), k = Math.max(0, Math.min(1, ((v & 15) - (v >> 8) - .6) / 3)), g = ((v >> 8) + (v >> 4 & 15) + (v & 15)) / 28; return a.map((x, i) => x * (1 - .75 * k) + BLUE[i] * g * .75 * k); }, BLUE = lin('#4a7fc0');      // painted steel, blue more often than not
+const wall = v => lin('#' + [...v.toString(16).padStart(3, '0')].map(q => q + q).join(''));      // wall colour read from a photograph
 const pick = (a, r) => a[Math.floor(r * a.length) % a.length];
 
 // pitched roof on an oriented rectangle; the ridge follows the longer side
@@ -66,7 +67,7 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
   const beacons = [];
   blds.forEach((b, i) => {
     const [st, h10, , name, rings] = b, h = h10 / 10, R = rings.map(r => { const o = []; for (let j = 0; j < r.length; j += 2) o.push([r[j] / 10, r[j + 1] / 10]); return o; }), ring = wind(R[0]), holes = R.slice(1), [x, z] = ring[0], m = at(x, z, b[2] === 2 ? 'a' : 'm'), D = at(x, z, 'd'), sc = b[5];
-    const seed = hash(x, z), r2 = hash(z, x), col = pick(WALL[st], seed), rc = rectOf(ring);
+    const seed = hash(x, z), r2 = hash(z, x), col = b[6] != null ? wall(b[6]) : pick(WALL[st], seed), rc = rectOf(ring);
     if (st === S.historic) {
       const y = Math.max(3.6, h * .62); m.extrude(ring, 0, y, S.historic, col, { seed: seed * .93, holes, roofCol: lin('#4b5052') });
       if (rc) { const two = h > 9; m.roofCN(rc.cx, rc.cz, rc.w, rc.d, two ? y * .55 : y, Math.min(4.2, Math.min(rc.w, rc.d) * .3), { ang: rc.a, tg: r2 < .5 ? 0 : .55, over: 1.1, n: 6, m: 4 }); if (two) { m.box(rc.cx, y, rc.cz, rc.w * .7, 2.4, rc.d * .66, rc.a, S.historic, lin('#7a2d1c'), { seed: .8 }); m.roofCN(rc.cx, rc.cz, rc.w * .7, rc.d * .66, y + 2.4, 2.6, { ang: rc.a, n: 6, m: 4 }); } }
@@ -86,7 +87,7 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
     if (h > 80) beacons.push(ring[0][0], h + 5, ring[0][1]);
   });
   infill.forEach((b, i) => {
-    const [st, X, Z, W, D_, a, H, sc] = b, x = X / 10, z = Z / 10, w = W / 10, d = D_ / 10, h = H / 10, m = at(x, z, sc != null ? 'a' : 'i'), flat = sc != null ? sat(sc) : pick(FLAT, hash(z + 3, x)), seed = hash(x, z), r2 = hash(z + 3, x), est = hash(Math.round(x / 260), Math.round(z / 260)), col = pick(WALL[st], (est * .8 + seed * .2)), ring = rectRing(x, z, w, d, a);
+    const [st, X, Z, W, D_, a, H, sc, wc] = b, x = X / 10, z = Z / 10, w = W / 10, d = D_ / 10, h = H / 10, m = at(x, z, sc != null ? 'a' : 'i'), flat = sc != null ? sat(sc) : pick(FLAT, hash(z + 3, x)), seed = hash(x, z), r2 = hash(z + 3, x), est = hash(Math.round(x / 260), Math.round(z / 260)), col = wc != null ? wall(wc) : pick(WALL[st], (est * .8 + seed * .2)), ring = rectRing(x, z, w, d, a);
     if (st === S.walkup) {
       if (est < .5) { m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, x, z, w, d, a, h, d * .24, .6, sc != null ? tiled(sc, est * 2) : pick(TILE, hash(est, 2)), col, S.tile, .6); }
       else { m.extrude(ring, 0, h, st, col, { seed, parapet: .9, roofCol: flat }); solar(at(x, z, 'd'), x, z, w - 3, d - 2, a, h, seed); }

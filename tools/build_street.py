@@ -221,9 +221,10 @@ def main(raw, data):
     cars = []; busy = set()
     for st_, x, z, w, d, a, P in slabs:
         if st_ not in (0, 1, 2, 3, 6) or math.hypot(x, z) > 5600: continue
-        c, s = math.cos(a), math.sin(a); side = 1 if h01(x, z) < .5 else -1; off = d / 2 + (4.4 if st_ else 3.6); u = -w / 2 + 2
+        c, s = math.cos(a), math.sin(a); side = 1 if h01(x, z) < .5 else -1; off = d / 2 + (4.4 if st_ else 3.6); u = -w / 2 + 2; run = False
         while u < w / 2 - 2:
-            if rng.random() < (.26 if math.hypot(x, z) < 3500 else .12):
+            run = rng.random() < (.86 if run else .13 if math.hypot(x, z) < 3500 else .07)          # cars stand in groups
+            if run and rng.random() < .85:
                 X_, Z_ = x + u * c - side * off * s, z + u * s + side * off * c; pt = Point(X_, Z_); k = (round(X_ / 2.4), round(Z_ / 2.4))
                 if k not in busy and not solid.hit(pt.buffer(2.2, quad_segs=2)): busy.add(k); cars.append(['pcar', q(X_), q(Z_), round(a + math.pi / 2 + (0 if rng.random() < .7 else math.pi), 2)])
             u += 2.7

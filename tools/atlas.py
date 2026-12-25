@@ -62,6 +62,8 @@ def square(p, a, thr=4.0):
     g = p.simplify(2.2); return g if g.is_valid and g.geom_type == 'Polygon' else p.simplify(.5)
 
 shp = lambda s: rect(*s) if isinstance(s, tuple) else s
+# the heights in the record flatten out above 40 m; towers measured in photographs from the big wheel (2020) give the true ones
+LIFT = ([0, 40, 45, 51, 63, 75, 94, 118], [0, 40, 52, 67, 82, 98, 118, 135])
 FLOORS = [2, 3, 4, 5, 6, 7, 11, 13, 15, 17, 18, 21, 24, 26, 28, 30, 32, 33, 36, 40]
 
 
@@ -145,7 +147,7 @@ def place(fn, ext, bpolys, asphalt, railbed, water, keepout, zone_at, village_at
             k = max(polys(g.difference(shapely.union_all([solid[k] for k in st.query(g)]))), key=lambda q: q.area, default=None)
             if k is None or k.area < .5 * g.area: log['on a road or water'] += 1; continue
             S[i] = k.simplify(.8); g = shp(S[i])
-        h, own, r_, g_, b_ = N[i]; rgb = pack((r_, g_, b_)); c = g.centroid; z = zone_at(c); ar = g.area; r = h01(round(c.x), round(c.y)); isr = isinstance(S[i], tuple)
+        h, own, r_, g_, b_ = N[i]; h = float(np.interp(h, *LIFT)); rgb = pack((r_, g_, b_)); c = g.centroid; z = zone_at(c); ar = g.area; r = h01(round(c.x), round(c.y)); isr = isinstance(S[i], tuple)
         if isr: x, y, w, d, a = S[i]; sh, ln = min(w, d), max(w, d)
         else: q = np.asarray(g.minimum_rotated_rectangle.exterior.coords); l = sorted((math.dist(q[0], q[1]), math.dist(q[1], q[2]))); sh, ln = l
         blue, white, red = b_ - r_ > 14, min(r_, g_, b_) > 168, r_ - b_ > 26 and r_ > 105
