@@ -56,10 +56,12 @@ def main(raw, data):
     asphalt = make(unary_union([w['ls'].buffer(w['w'] / 2, cap_style=1, quad_segs=3) for w in veh])); print('asphalt')
     paths = make(unary_union([w['ls'].buffer(w['w'] / 2 + .8, cap_style=1, quad_segs=2) for w in ways if w['h'] in PATHS]))
     blds = []
-    for b in json.load(open(os.path.join(data, 'city-buildings.json'))):
+    B_, I_ = json.load(open(os.path.join(data, 'city-buildings.json'))), json.load(open(os.path.join(data, 'city-infill.json')))
+    for b in json.load(open(os.path.join(data, 'city-atlas.json'))): (B_ if isinstance(b[4], list) else I_).append(b)          # traced outlines and boxes
+    for b in B_:
         r = b[4][0]; blds.append(make(Polygon([(r[i] / 10, r[i + 1] / 10) for i in range(0, len(r), 2)])))
     slabs = []
-    for st, x, z, w, d, a, h in json.load(open(os.path.join(data, 'city-infill.json'))):
+    for st, x, z, w, d, a, h in (b[:7] for b in I_):
         c, s = math.cos(a), math.sin(a); W, D = w / 20, d / 20; P = Polygon([(x / 10 + u * W * c - v * D * s, z / 10 + u * W * s + v * D * c) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); blds.append(P); slabs.append((st, x / 10, z / 10, w / 10, d / 10, a, P))
     water = make(unary_union([p for p in (C.poly(e) for e in A if e['tags'].get('natural') == 'water') if p is not None]))
     rail = make(unary_union([LineString(C.line(e['geometry'])).buffer(5) for e in R if e['tags'].get('railway') in ('rail', 'disused') and len(e['geometry']) > 1]))
@@ -230,7 +232,7 @@ def main(raw, data):
     print('parked', len(cars))
     # ---------------------------------------------------------------- yards beside sheds: containers, lorries, pipes, coils, pallets, heaps, silos
     yards = []; YK = ['box', 'lorry', 'pipes', 'coils', 'pallets', 'heap', 'silo']; big = []
-    for b in json.load(open(os.path.join(data, 'city-buildings.json'))):
+    for b in B_:
         if b[0] != 5: continue
         r = b[4][0]; o = obb(Polygon([(r[i] / 10, r[i + 1] / 10) for i in range(0, len(r), 2)]))
         if o and o[2] * o[3] > 500: big.append((o[0], o[1], o[2], o[3], o[4]))
@@ -310,7 +312,7 @@ def main(raw, data):
         if fits_: yards.append(['yard', 11, q(fits_[0]), q(fits_[1]), round(a, 3), 0 if '石化' in nm else 1 if '石油' in nm or 'Shell' in nm else 2 if '公交' in nm or 'CNG' in nm or '气' in nm else [0, 1, 3][int(h01(x, z) * 3)]]); nf += 1
     print('filling stations', nf)
     # ---------------------------------------------------------------- shops, restaurants, banks and hotels the map knows by name: a board on the nearest wall
-    hgt = [b[1] / 10 for b in json.load(open(os.path.join(data, 'city-buildings.json')))] + [r[6] / 10 for r in json.load(open(os.path.join(data, 'city-infill.json')))]
+    hgt = [b[1] / 10 for b in B_] + [r[6] / 10 for r in I_]
     bt = STRtree(blds); biz, taken = [], collections.defaultdict(list); lost = 0; short = lambda s: re.sub(r'[(（].*?[)）]', '', s).split(';')[0].split('；')[0].strip()
     chain = collections.Counter(short(e.get('tags', {}).get('name:zh') or e.get('tags', {}).get('name') or '') for e in POI)
     CAT = {'restaurant': 0, 'fast_food': 1, 'cafe': 2, 'bank': 3, 'pharmacy': 4, 'hotel': 5, 'cinema': 6, 'post_office': 7, 'clinic': 4, 'bar': 2, 'marketplace': 8, 'food_court': 0, 'hostel': 5, 'fuel': 9, 'library': 8, 'theatre': 6}

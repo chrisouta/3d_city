@@ -41,8 +41,8 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     float fl=3., bay=3.4, lit=.36, gr=.4; vec4 w4=vec4(.17,.83,.30,.82); vec3 gc=vec3(.045,.065,.085);
     if(st==0){ fl=2.9; bay=3.55; w4=vec4(.16,.84,.27,.8); }
     else if(st==1){ fl=2.95; bay=3.5; w4=vec4(.12,.88,.22,.86); }
-    else if(st==2){ fl=3.6; bay=3.1; w4=vec4(.14,.86,.2,.84); lit=.26; gr=.6; gc=vec3(.03,.06,.085); }
-    else if(st==3){ fl=3.8; bay=1.55; w4=vec4(.05,.95,.05,.95); lit=.24; gr=.9; gc=mix(vec3(.03,.085,.15),vec3(.05,.12,.13),step(.6,sd)); }
+    else if(st==2){ fl=3.6; bay=3.1; w4=sd>.42?vec4(.24,.76,.27,.8):vec4(.14,.86,.2,.84); lit=.26; gr=.55; gc=vec3(.04,.06,.075); }
+    else if(st==3){ fl=3.8; bay=1.55; w4=vec4(.05,.95,.05,.95); lit=.24; gr=.9; gc=mix(vec3(.035,.065,.10),vec3(.05,.095,.10),step(.6,sd)); }
     else if(st==4){ fl=5.2; bay=8.; w4=vec4(.2,.8,.28,.72); lit=.5; gr=.5; }
     else if(st==5){ fl=max(4.,vH-1.); bay=6.; w4=vec4(.08,.92,.72,.84); lit=.3; }
     else if(st==6){ fl=3.7; bay=4.2; w4=vec4(.06,.94,.3,.82); lit=.2; }
@@ -63,7 +63,9 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     base*=.95+.07*ns(p*.35+sd*50.);
     if(st==0){ float bal=step(.5,h1(vec2(id.x,sd*77.))); base=mix(base,base*1.13+.02,bal*.6*(1.-lod)); base*=1.-.16*ln(p.y,fl,.2);
       float ac=bx(f.x,.86,.97,w.x)*bx(f.y,.3,.5,w.y)*step(.45,r2)*(1.-lod)*smoothstep(150.,240.,cd); base=mix(base,vec3(.62),ac); }
-    if(st==1){ float bandx=step(.72,h1(vec2(floor(id.x/2.),sd*31.))); base=mix(base,base*vec3(.62,.5,.42),bandx*.55); float sl=bx(f.y,.0,.12,w.y); base=mix(base,vec3(.66,.64,.6),mix(sl,.12,lod)*.75); }
+    if(st==1){ // point blocks: brown or grey brick piers running the full height between pale window strips, a darker stone foot
+      float ps=fract(sd*7.31), pw=ps<.45?1.:ps<.75?.45:0.; float pier=mix(step(.5,h1(vec2(floor(id.x/2.),sd*31.))),step(.5,fract((id.x+.5)/4.+ps)),step(.2,ps)); pier=mix(pier,.5,smoothstep(.35,.9,w.x*.5));
+      vec3 bk=mix(vec3(.21,.125,.095),vec3(.17,.15,.14),step(.6,fract(sd*3.7))); base=mix(base,mix(base,bk,.85),pier*pw); base=mix(base,base*vec3(.72,.64,.56),step(p.y,8.8)*.8); float sl=bx(f.y,.0,.12,w.y); base=mix(base,vec3(.66,.64,.6),mix(sl,.12,lod)*.75); }
     if(st==2){ base=mix(base,base*1.1,step(.5,fract(id.x*.5))); }
     if(st==3){ float sp=bx(f.y,.05,.26,w.y); gc=mix(gc,gc*1.9+.015,mix(sp,.2,lod)); }
     if(st==5){ base*=1.-.13*ln(p.x,.9,.35); base=mix(base,vec3(.32,.31,.29),step(p.y,1.1)); }

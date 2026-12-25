@@ -15,8 +15,8 @@ export class BuildingIndex {       // finds the building under a ray by marching
   at(x, z, inferred = true) {
     const c = this.g.get(Math.floor(x / 100) * 4096 + Math.floor(z / 100)); if (!c) return null; let best = null;
     for (const id of c) {
-      if (id >= 0) { const b = this.B[id]; if ((!best || b[1] / 10 > best.h) && inRing(b[4][0], x, z)) best = { h: b[1] / 10, kind: KIND[b[0]], name: b[3] || '', mapped: true, doc: !!b[2] }; }
-      else if (inferred) { const b = this.I[-1 - id], dx = x - b[1] / 10, dz = z - b[2] / 10, c0 = Math.cos(b[5]), s = Math.sin(b[5]); if (Math.abs(dx * c0 + dz * s) < b[3] / 20 && Math.abs(-dx * s + dz * c0) < b[4] / 20 && (!best || b[6] / 10 > best.h)) best = { h: b[6] / 10, kind: KIND[b[0]], name: '', mapped: false }; }
+      if (id >= 0) { const b = this.B[id]; if ((!best || b[1] / 10 > best.h) && inRing(b[4][0], x, z)) best = { h: b[1] / 10, kind: KIND[b[0]], name: b[3] || '', mapped: b[2] !== 2, traced: b[2] === 2, doc: b[2] === 1 }; }
+      else if (inferred || this.I[-1 - id][7] != null) { const b = this.I[-1 - id], dx = x - b[1] / 10, dz = z - b[2] / 10, c0 = Math.cos(b[5]), s = Math.sin(b[5]); if (Math.abs(dx * c0 + dz * s) < b[3] / 20 && Math.abs(-dx * s + dz * c0) < b[4] / 20 && (!best || b[6] / 10 > best.h)) best = { h: b[6] / 10, kind: KIND[b[0]], name: '', mapped: false, traced: b[7] != null }; }
     }
     return best;
   }

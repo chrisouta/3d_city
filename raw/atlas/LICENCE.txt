@@ -1,0 +1,14 @@
+Files in this folder and data/*-atlas.json
+------------------------------------------
+city.json, binhai.json, and data/city-atlas.json, data/binhai-atlas.json
+    Building outlines and heights adapted from GlobalBuildingAtlas: Zhu, X. X., et al. (2025), "GlobalBuildingAtlas: an open
+    global and complete dataset of building polygons, heights and 3D models", Earth System Science Data 17, 6647-6668.
+    Technical University of Munich. Licence: CC BY-NC 4.0, non-commercial use only.
+    https://github.com/zhu-xlab/GlobalBuildingAtlas   https://creativecommons.org/licenses/by-nc/4.0/
+    Changes: cut to Weifang, outlines squared and split, heights corrected with shadow lengths, types and roof colours added.
+trees_*.bin
+    Tree crowns found in the High Resolution Canopy Height Maps by Meta and the World Resources Institute, CC BY 4.0.
+    Also the main source of data/*-trees.json.
+photo.jpg, built.png, green.png, shade.png, and data/city-land.jpg
+    Contain modified Copernicus Sentinel data 2026 (Sentinel-2).
+All other map data in this project: OpenStreetMap contributors, ODbL.

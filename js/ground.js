@@ -8,16 +8,20 @@ import { U } from './facade.js';
 import { Mesher, S, lin } from './mesher.js';
 
 export const WATER_Y = -2.6;
-const PAL = ['#8f9a5a', '#a7a298', '#6f8f4a', '#b1a798', '#4c4e52', '#c2a78d', '#a08a66', '#5d8f45', '#a4483a', '#77716a', '#6d6e70', '#a3a29c', '#a9a08f', '#3f6f86', '#8b8c8a', '#c9d3d4', '#b3a084', '#64883f'].map(c => new THREE.Color(c));
+const PAL = ['#8f9a5a', '#a7a298', '#617b40', '#b1a798', '#5d5c59', '#c2a78d', '#a08a66', '#56803f', '#a4483a', '#77716a', '#6d6e70', '#a3a29c', '#a9a08f', '#3f6f86', '#8b8c8a', '#c9d3d4', '#b3a084', '#64883f'].map(c => new THREE.Color(c));
+
+// real colours of the open land, from a Sentinel-2 picture with the buildings and roads taken out (tools/land.py)
+export const LAND = { uLand: { value: null }, uLandOn: { value: 0 }, uLandBox: { value: new THREE.Vector4(-9400, -9200, 12100, 7500) } }, NOLAND = { uLand: { value: null }, uLandOn: { value: 0 }, uLandBox: { value: new THREE.Vector4(0, 0, 1, 1) } };
+export function loadLand(url) { new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; LAND.uLand.value = t; LAND.uLandOn.value = 1; }); }
 
 export function groundMaterial(coast, mask = false) {      // mask: write ground colour and grass cover for grass.js
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .96, metalness: 0, envMapIntensity: .55 });
   m.depthFunc = THREE.AlwaysDepth;
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U, { uCoast: { value: coast ? 1 : 0 } });
+    Object.assign(s.uniforms, U, coast ? NOLAND : LAND, { uCoast: { value: coast ? 1 : 0 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK; varying float vK; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvK=aK; vW=(modelMatrix*vec4(transformed,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying float vK; varying vec3 vW; uniform float uNight, uCoast, uWet, uSnow; float gWet=0., gPud=0., gGrass=0.;
+      varying float vK; varying vec3 vW; uniform float uNight, uCoast, uWet, uSnow, uLandOn; uniform sampler2D uLand; uniform vec4 uLandBox; float gWet=0., gPud=0., gGrass=0.;
       float h1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.y*17.); }
       float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
       float fb(vec2 p){ return ns(p)*.55+ns(p*2.13+7.)*.3+ns(p*4.7+3.)*.15; }
@@ -46,6 +50,12 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
         else if(k==9){ b*=.72+.45*ns(p*2.6)*near+.22*(1.-near); }
         else if(k==10){ b=mix(b,vec3(.55),ln(p.x,2.6,.12)*step(.22,fract(p.y/16.))*.8); }
         else if(k==15){ vec2 c=floor(p/vec2(90.,60.)); b=mix(vec3(.45,.55,.57),vec3(.62,.6,.55),h1(c)); b*=1.-.4*max(ln(p.x,90.,3.),ln(p.y,60.,3.)); }
+        if(uLandOn>.5&&(k==0||k==1||k==2||k==6||k==11||k==12||k==16||k==17)){ vec2 q=(p-uLandBox.xy)/(uLandBox.zw-uLandBox.xy); vec2 e=min(q,1.-q); float in_=smoothstep(0.,.02,min(e.x,e.y));
+          vec2 j=(vec2(ns(p*.11),ns(p*.11+31.))-.5)*9.+(vec2(ns(p*.7),ns(p*.7+17.))-.5)*4.*near; j*=1.-smoothstep(500.,1500.,d); vec2 lu_=1./(uLandBox.zw-uLandBox.xy), uv=vec2(q.x+j.x*lu_.x,1.-q.y-j.y*lu_.y);      // break up the 10 m pixels near the camera
+          vec2 px=(p+j-uLandBox.xy)/10.-.5, ip=floor(px), fp=px-ip; fp=mix(smoothstep(.25,.75,fp),fp,smoothstep(300.,900.,d)); uv=(ip+fp+.5)*10.*lu_; uv.y=1.-uv.y; vec3 L=texture2D(uLand,uv).rgb; L=max(vec3(.004),mix(vec3(dot(L,vec3(.3,.59,.11))),L,1.25))*.84+.004; float lu=dot(L,vec3(.3,.59,.11)); L*=min(1.,mix(.40,.27,float(k==12||k==16||k==11||k==1))/lu); float far=smoothstep(350.,2200.,d), gn=smoothstep(1.0,1.35,L.g/max(L.r,.01));
+          float w=k==0?.96:(k==2||k==17)?mix(.25,.62,far):k==6?.8:k==16?mix(.35,.6,far):k==12?mix(.12,.6,far):mix(.2,.6,far);
+          float det=k==0?(.72+.5*fb(p*.055)+.12*(ns(p*1.3)-.5)*near)*(1.-.17*ln(p.y+h1(floor(p/170.))*3.,mix(1.1,2.4,gn),.8)*near):clamp(dot(b,vec3(.3,.59,.11))/max(.02,dot(diffuseColor.rgb,vec3(.3,.59,.11))),.45,1.6);
+          vec3 s=L*det; if(k==0){ s=blades(s,p,d*(1.+3.*(1.-gn))); gGrass=mix(gGrass,.55*gn,in_); } b=mix(b,s,w*in_); }
         if(uWet>0.||uSnow>0.){ float hard=(k==4||k==14||k==3||k==5||k==1||k==11||k==12||k==10)?1.:0.; gWet=uWet*mix(.5,1.,hard); gPud=smoothstep(.55,.64,fb(p*.12+3.))*hard*uWet*(1.-smoothstep(200.,900.,d)); b*=mix(1.,.6,gWet);
           float lie=k==4||k==14?.10+.75*smoothstep(.5,.68,fb(p*vec2(.21,.23)+5.)):hard>.5?.55+.45*smoothstep(.35,.6,fb(p*.2)):.93; b=mix(b,vec3(.76,.80,.86)*(.9+.14*fb(p*.4)),lie*uSnow); }
         diffuseColor.rgb=b; }`)
@@ -57,7 +67,7 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
 }
 
 export function waterMaterial(coast) {
-  const m = new THREE.MeshStandardMaterial({ color: '#41625c', roughness: .1, metalness: .0, envMapIntensity: 1.5 });
+  const m = new THREE.MeshStandardMaterial({ color: '#35493c', roughness: .12, metalness: .0, envMapIntensity: 1.15 });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, { uCity: { value: coast ? .18 : 1 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');

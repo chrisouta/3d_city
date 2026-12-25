@@ -25,10 +25,17 @@ fireworks, detail level and a button that copies a link to the current view.
 
 ## What is real
 
-- Streets, water, rail, parks, power lines, bus stops, the coastline and mapped footprints come from
+- Streets, water, rail, parks, power lines, bus stops, the coastline and 3,829 building footprints come from
   OpenStreetMap at true scale.
-- 3,829 buildings use mapped footprints. About 44,000 more are inferred to fill unmapped blocks.
-  Most heights are estimates. "Colour by data source" in Layers shows which is which.
+- About 32,000 more building outlines were traced from satellite photos (GlobalBuildingAtlas). They are squared
+  up here, and villages that ran together are split into houses. Place and size are close to the truth, while
+  windows, balconies and roof shapes follow the building type.
+- About 24,000 buildings are inferred. They stand only where photos from 2026 show something built and no outline exists.
+  "Colour by data source" in Layers shows which building is which.
+- Most heights are estimates, corrected with the length of shadows in a photo of January 2026. A building can be
+  off by a few metres, a tall one by more than ten.
+- Most trees stand where a canopy height map shows a crown. Roof, field and ground colours come from a satellite
+  photo of May 2026.
 - The 48 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
   Layouts inside the temples, the People's Park garden and the power station are guesses, and the
   cards say so.
@@ -37,16 +44,29 @@ fireworks, detail level and a button that copies a link to the current view.
   sculptures, coastal sheds, food stalls, the exact site of the kite-flying
   ground, crowds, trees, kites, sounds and weather.
 
-Map data © OpenStreetMap contributors, Open Database License.
+## Licences of the data
+
+- Map data © OpenStreetMap contributors, Open Database License.
+- Traced buildings (`raw/atlas/city.json`, `raw/atlas/binhai.json`, `data/*-atlas.json`) are adapted from
+  [GlobalBuildingAtlas](https://github.com/zhu-xlab/GlobalBuildingAtlas), Zhu et al. 2025, Technical University of
+  Munich, **CC BY-NC 4.0: non-commercial use only**.
+- Trees: canopy height maps by Meta and the World Resources Institute, CC BY 4.0.
+- Colours and shadows contain modified Copernicus Sentinel data 2026.
+
+Details are in `raw/atlas/LICENCE.txt`.
 
 ## Rebuild the map data
 
     tools/fetch_osm.sh raw                     # optional: download fresh extracts
-    pip install numpy shapely mapbox_earcut
+    pip install numpy scipy shapely mapbox_earcut opencv-python-headless
     python3 tools/build_city.py raw data       # a few minutes; run the four in this order
     python3 tools/build_street.py raw data
     python3 tools/build_coast.py raw data
     python3 tools/build_names.py raw data      # needs: pip install pypinyin
+
+The satellite data in `raw/atlas/` is made by the scripts in `tools/satellite/`, run in this order:
+`fetch_images.py`, `fetch_buildings.py`, `buildings.py`, `trees.py`, then `build_city.py`, then `land.py`.
+They also need `pip install rasterio pyproj scikit-learn` and download about 400 MB into `raw/sat/`.
 
 ## Files
 
@@ -63,4 +83,4 @@ Map data © OpenStreetMap contributors, Open Database License.
 | `js/facade.js`, `js/ground.js`, `js/sky.js`, `js/nature.js` | materials: walls, ground and water, sky and sun, trees |
 | `js/buildings.js`, `js/life.js`, `js/city.js`, `js/mesher.js` | city fabric; cars, trains, kites, people; lookups; mesh builder |
 | `data/` | generated map files the page loads |
-| `raw/`, `tools/` | source extracts and the scripts that process them |
+| `raw/`, `tools/` | source extracts and the scripts that process them; `tools/atlas.py` squares and types the traced buildings |

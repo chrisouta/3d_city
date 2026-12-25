@@ -46,9 +46,10 @@ export class Forest {
   }
   build(t) {
     const r = t.r, n = (r.length - 2) / 3, m = new THREE.InstancedMesh(this.far, this.mat, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color(), Y = new THREE.Vector3(0, 1, 0);
-    const pal = [['#4f7a34', '#668c3c', '#44702f', '#7b9444'], ['#2f5233', '#28492f', '#38603a'], ['#6f9142', '#5b8238', '#87a04c'], ['#e3a9b8', '#efc4cf', '#d98fa5']];
+    const pal = [['#566f3a', '#697d45', '#4b6535', '#7a8450'], ['#36523a', '#304a35', '#40593f'], ['#728549', '#607a40', '#858f55'], ['#e3a9b8', '#efc4cf', '#d98fa5']];
     for (let i = 0; i < n; i++) {
-      const X = r[2 + i * 3], Z = r[3 + i * 3], k = r[4 + i * 3], h1 = hash(X + t.x, Z), h2 = hash(Z, X + 7); p.set(t.x - 250 + X, 0, t.z - 250 + Z); const h = [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
+      const X = r[2 + i * 3], Z = r[3 + i * 3], c0 = r[4 + i * 3], k = c0 % 10, H = (c0 - k) / 10, h1 = hash(X + t.x, Z), h2 = hash(Z, X + 7); p.set(t.x - 250 + X, 0, t.z - 250 + Z);      // H: height measured from above, 0 where a tree is placed by rule
+      const h = H ? H + h1 - .5 : [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = H ? Math.min([9.5, 6, 7.5, 6][k], [1.1, .62, .72, 1.25][k] * h * (.85 + .3 * h2)) : [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
       s.set(w, h, w); q.setFromAxisAngle(Y, h2 * 6.28); M.compose(p, q, s); m.setMatrixAt(i, M); c.set(pal[k][Math.floor(h2 * pal[k].length)]).multiplyScalar(.75 + .4 * h1); m.setColorAt(i, c);
     }
     m.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, 6, t.z), 366); m.receiveShadow = true; this.group.add(m); t.m = m; t.r = null; t.n = n;

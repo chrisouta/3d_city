@@ -120,7 +120,7 @@ function dress(m, q, b, mapped, bg) {
   } else if (st === S.school) {
     let main = null; for (const w of Ws) { if (w.L > 12 && (!main || w.nz * w.L > main.nz * main.L)) main = w; if (w.L > 12) for (let y = 3.7; y < h - 1; y += 3.7) w.box(m, .1, w.L - .1, y - .16, y + .1, 0, .55, C.cream, S.matte); }
     if (main) { const u = main.L / 2; main.box(m, u - 5, u + 5, 4, 4.6, 0, 5, C.cream); for (const e of [-4.5, -1.6, 1.6, 4.5]) main.box(m, u + e - .22, u + e + .22, 0, 4, 4.2, 4.65, C.cream); main.box(m, u - 5.4, u + 5.4, 0, .45, 0, 5.8, C.conc, S.stone); main.box(m, u - 2, u + 2, .45, 3.2, .05, .16, C.glass, S.gloss, { seed: .1 }); }
-  } else if (st === S.village) {
+  } else if (st === S.village && rc) {
     const x = rc.cx, z = rc.cz, w = rc.w, d = rc.d, c = Math.cos(rc.a), s = Math.sin(rc.a), P = (u, v) => [x + u * c - v * s, z + u * s + v * c];
     if (!mapped) { const a = P(w / 2 - 1.2, d / 2 + 6), b2 = P(w / 2 - 4.2, d / 2 + 6), g = new Wall(a, b2, 0); g.box(m, .2, 2.8, 0, 2.5, -.18, .2, C.red, S.shutter); g.box(m, 0, 3, 2.5, 2.8, -.5, .5, C.tile, S.tile); for (const e of [-.1, 2.85]) g.box(m, e, e + .25, 0, 2.5, -.25, .28, C.brick, S.brick); const p = P(-w / 2 + 1.6, d / 2 + 4.6); if (rr(1) < .6) m.box(p[0], 0, p[1], 2.6, 2.2, 2.2, rc.a, S.brick, C.brick, { roofCol: C.grey }); else m.cyl(p[0], 0, p[1], .8, .8, 1.1, 10, S.matte, C.conc); }
     const k = P(w * .3, -d * .12); m.box(k[0], h, k[1], .5, 2.4, .5, rc.a, S.brick, C.brick);

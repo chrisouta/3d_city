@@ -15,6 +15,7 @@ from shapely.strtree import STRtree
 from shapely.prepared import prep
 from shapely import affinity
 import mapbox_earcut as earcut
+import atlas
 
 TILE = 1000
 
@@ -372,10 +373,10 @@ def build(raw, bbox, origin, out, seed, city):
             elif bt == 'retail' or t.get('shop') or z == 'retail': style, ht = 'retail', 11 + 9 * r
             elif bt in ('stadium', 'grandstand'): style, ht = 'school', 16
             elif bt == 'carport' or bt == 'garage': style, ht = 'plain', 3.2
-            elif '大厦' in nm or bt == 'office': style, ht = ('glass' if r > .5 else 'office'), 42 + 34 * h01(e['id'], 'x')
+            elif '大厦' in nm or bt == 'office': style, ht = ('glass' if r > .72 else 'office'), 42 + 34 * h01(e['id'], 'x')
             elif a < 90: style, ht = 'plain', 3.8
             elif a > 3500: style, ht = ('retail', 14 + 8 * r) if core else ('shed', 10 + 4 * r)
-            elif bt == 'commercial' or z == 'commercial': style, ht = ('office' if r < .6 else 'glass'), 16 + 44 * h01(e['id'], 'c') * (1 if a < 2200 else .4)
+            elif bt == 'commercial' or z == 'commercial': style, ht = ('office' if r < .82 else 'glass'), 16 + 44 * h01(e['id'], 'c') * (1 if a < 2200 else .4)
             else: style, ht = ('office' if r < .5 else 'walkup'), 3.3 * (4 + int(r * 5))
             if t.get('building:levels'):
                 try:
@@ -387,7 +388,7 @@ def build(raw, bbox, origin, out, seed, city):
             if t.get('height'):
                 try: ht = float(t['height'].replace('m', '').strip()); src = 'd'
                 except ValueError: pass
-            if nm.endswith('大厦') and h01(nm) > .45 and style == 'office': style = 'glass'
+            if nm.endswith('大厦') and h01(nm) > .7 and style == 'office': style = 'glass'
             if '水印公寓' in nm or '公寓' in nm and ht > 30: style = 'tower'
             if '万达中心' in nm: style = 'glass'
             if e['id'] in BY_ID: style, ht, src = BY_ID[e['id']]
@@ -401,6 +402,19 @@ def build(raw, bbox, origin, out, seed, city):
             ring[0] = orient(ring[0], True); ring[1:] = [orient(i, False) for i in ring[1:]]
             blds.append((style, round(ht, 1), src, nm if len(nm) > 2 else '', ring, e['id'])); bpolys.append(pp)
     print('mapped buildings', len(blds), stats)
+    # ---------------------------------------------------------------- buildings traced from satellite photographs, where the map has none
+    small0 = [LineString(w['l']).buffer(60, quad_segs=1) for w in ways if w['h'] in ('residential', 'unclassified', 'living_street')]
+    zres = [(p, nm) for p, nm, t, i in area['residential']]; zt = STRtree([p for p, _ in zres]) if zres else None
+    def village_at(c, z, red):       # low houses in rows: named villages, and anything low and unzoned outside the inner city
+        if z in ('industrial', 'commercial', 'retail', 'school', 'hospital'): return False
+        if z == 'residential': return any('村' in zres[i][1] or '庄' in zres[i][1] or red or math.hypot(c.x, c.y) > 5500 for i in zt.query(c) if zres[i][0].contains(c))
+        return True
+    PRECINCTS = [box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2300, -1110, 2800, -370), box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
+                 box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700), box(-2490, -900, -2120, -570), box(2600, 185, 2925, 470), Point(-1455, 222).buffer(90)] if city else []
+    keep_ = PRECINCTS + [p for k in ('themepark', 'pitch', 'track', 'plaza', 'salt') for r_ in area[k] for p in polys(r_[0])] + [p for p in polys(clear)]
+    photo = atlas.Photo(os.path.dirname(raw.rstrip('/'))) if city and os.path.exists(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'photo.jpg')) else None
+    aboxes, aouts, ashapes = atlas.place(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'city.json' if city else 'binhai.json'), C.ext, bpolys, asphalt, railbed, water, keep_, zone_at, village_at, photo)
+    built = atlas.Grid(os.path.dirname(raw.rstrip('/'))) if city and aboxes else None; nosm = len(bpolys); bpolys = bpolys + ashapes
     btree = STRtree(bpolys) if bpolys else None
 
     # ---------------------------------------------------------------- blocks and infill
@@ -414,6 +428,9 @@ def build(raw, bbox, origin, out, seed, city):
         block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2300, -1110, 2800, -370),
                                       box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
                                       box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700)]))
+    bo = atlas.tiled(block_out, C.ext.buffer(500), 300); bot = STRtree(bo)
+    def less(p):                     # the part of a block that is still free
+        hit = bot.query(p); return p.difference(unary_union([bo[i] for i in hit])) if len(hit) else p
     infill, extras = [], []   # infill: (style, cx, cz, w, d, ang, h)
     taken = []
     INF = collections.Counter()
@@ -449,7 +466,7 @@ def build(raw, bbox, origin, out, seed, city):
         return o[4] if o and abs(o[4]) < math.radians(24) else 0.0
 
     def housing(p, nm, ident):
-        av = make(p.difference(block_out)).buffer(-3.5)
+        av = make(less(p)).buffer(-3.5)
         if av.is_empty or av.area < 500: return
         c = p.centroid; dist = math.hypot(c.x + 200, c.y); r = h01(ident, nm); ang = shape(p)
         old = any(k in nm for k in ('宿舍', '公寓区', '家属', '社区')) or r < (.62 if dist < 3500 else .34)
@@ -467,11 +484,11 @@ def build(raw, bbox, origin, out, seed, city):
         INF['res'] += n
 
     def village(p):
-        av = make(p.difference(block_out)).buffer(-2)
+        av = make(less(p)).buffer(-2)
         INF['village'] += rows(av, shape(p), 13, 6.2, 3.4, 8.8, 1.6, 'village', keep=.9)
 
     def commercial(p, nm, ident, tall=1.0):
-        av = make(p.difference(block_out)).buffer(-5)
+        av = make(less(p)).buffer(-5)
         for part in polys(av):
             if part.area < 500: continue
             ang = shape(part); r = h01(ident, part.area)
@@ -480,7 +497,7 @@ def build(raw, bbox, origin, out, seed, city):
             INF['com'] += k
 
     def industrial(p, ident):
-        av = make(p.difference(block_out)).buffer(-7)
+        av = make(less(p)).buffer(-7)
         for part in polys(av):
             if part.area < 900: continue
             r = h01(ident, part.area); ang = shape(part)
@@ -502,7 +519,7 @@ def build(raw, bbox, origin, out, seed, city):
             commercial(pp, nm, i)
     for p, nm, t, i in area['retail']:
         for pp in polys(p):
-            av = make(pp.difference(block_out)).buffer(-5); INF['ret'] += rows(av, shape(pp), 48, 26, 13, 16, 12, 'retail', keep=.85)
+            av = make(less(pp)).buffer(-5); INF['ret'] += rows(av, shape(pp), 48, 26, 13, 16, 12, 'retail', keep=.85)
     for p, nm, t, i in area['industrial']:
         if i == 410844529 or t.get('power') == 'substation' or t.get('amenity') == 'fuel': continue          # the power station is built by hand
         for pp in polys(p):
@@ -511,12 +528,12 @@ def build(raw, bbox, origin, out, seed, city):
     for p, nm, t, i in area['school'] + area['hospital']:
         for pp in polys(p):
             if btree and sum(bpolys[j].area for j in btree.query(pp) if pp.contains(bpolys[j].centroid)) > .05 * pp.area: continue
-            av = make(pp.difference(block_out)).buffer(-6); INF['sch'] += rows(av, shape(pp), 58, 13, 18.5, 26, 16, 'school', keep=.8, cap=7)
+            av = make(less(pp)).buffer(-6); INF['sch'] += rows(av, shape(pp), 58, 13, 18.5, 26, 16, 'school', keep=.8, cap=7)
     cranes = []
     for p, nm, t, i in area['construction']:
         for pp in polys(p):
             if h01(i, 'c') > .42 or pp.area < 6000: continue
-            av = make(pp.difference(block_out)).buffer(-8); n0 = len(infill)
+            av = make(less(pp)).buffer(-8); n0 = len(infill)
             rows(av, shape(pp), 34, 16, 2.95 * (6 + int(h01(i, 'h') * 20)), 42, 24, 'site', jitter=2.95 * 3, keep=.75, cap=10)
             for b in infill[n0:][::3]: cranes.append((b[1] + 17, b[2] + 14, b[6] + 22, h01(b[1]) * 6.28))
     print('zoned infill', len(infill), INF)
@@ -524,7 +541,7 @@ def build(raw, bbox, origin, out, seed, city):
     if city:       # courtyard houses in the old quarter, which the map leaves blank
         for e in A:
             if e['type'] == 'way' and e['tags'].get('name') == '十笏园文化街区':
-                av = make(Polygon(C.line(e['geometry'])).difference(block_out)).buffer(-3); n0 = len(infill)
+                av = make(less(Polygon(C.line(e['geometry'])))).buffer(-3); n0 = len(infill)
                 rows(av, math.radians(4.2), 15, 7.2, 4.6, 6.4, 2.6, 'historic', keep=.97); INF['old'] += len(infill) - n0
 
     # blocks with no land use: villages, unnamed inner-city housing, or fields
@@ -564,6 +581,24 @@ def build(raw, bbox, origin, out, seed, city):
     assert len(taken) == len(infill)
     infill = [b for i, b in enumerate(infill) if i not in dead]; taken = [b for i, b in enumerate(taken) if i not in dead]
     print('infill after overlap check', len(infill), 'dropped', len(dead))
+    if built:                        # a guess stays only where the photographs of 2026 show something built and nobody has traced it
+        ok = [b[0] in ('site', 'historic') or built.at(b[1], b[2]) > .62 for b in infill]; infill = [b for b, k in zip(infill, ok) if k]; taken = [b for b, k in zip(taken, ok) if k]; print('infill the photographs agree with', len(infill), collections.Counter(b[0] for b in infill))
+
+    if built:                        # newer blocks: the photographs of 2026 show buildings, neither the map nor the tracing has them
+        shade = atlas.Grid(os.path.dirname(raw.rstrip('/')), 'shade'); knownb = STRtree([b.buffer(24, quad_segs=1) for b in bpolys + taken]); m_ = built.m; cells = []
+        not_here = [q0 for g in (roads_all, water.buffer(10), parkU, woodU, plazaU, pitchU.buffer(5), trackU.buffer(5), railU, closedU, themeU, parkingU, U('industrial')) for q0 in atlas.tiled(g, C.ext, 300)] + PRECINCTS; nt = STRtree(not_here)
+        jj, ii = np.where(built.a > 165); X_ = m_['x0'] + (ii + .5) * m_['m']; Z_ = m_['z0'] + (jj + .5) * m_['m']; pt = shapely.points(X_, Z_); bad = np.zeros(len(pt), bool)
+        for t_ in (knownb, nt): bad[t_.query(pt, predicate='intersects')[0]] = True
+        fresh = make(unary_union([box(x - 5.1, z - 5.1, x + 5.1, z + 5.1) for x, z in zip(X_[~bad], Z_[~bad])]).buffer(12, quad_segs=1).buffer(-12, quad_segs=1)); n0, cnt = len(infill), collections.Counter()
+        for p in polys(fresh):
+            p = make(p.difference(unary_union([not_here[i] for i in nt.query(p)]).buffer(3)))
+            for pp in polys(p):
+                if pp.area < 2600 or not C.ext.contains(pp): continue
+                c = pp.representative_point(); r = h01(round(c.x), round(c.y)); a = shape(pp); lum = np.mean([shade.at(c.x + u, c.y + v) for u in (-30, 0, 30) for v in (-30, 0, 30)])
+                if lum > .7: k = rows(pp.buffer(-4), a, 34 if r < .6 else 28, 15.5, 2.95 * (17 + int(r * 14)) + 1, 34, 14, 'tower', jitter=2.95 * 2, keep=.95); cnt['tower'] += k
+                elif lum > .32: k = rows(pp.buffer(-3), a, 48, 12, 17.4, 17, 9, 'walkup', keep=.96); cnt['walkup'] += k
+                elif zone_at(c) in (None, '') and pp.area > 6000 and math.hypot(c.x, c.y) > 4500: k = rows(pp.buffer(-2), a, 13, 6.2, 3.4, 8.8, 1.6, 'village', keep=.9); cnt['village'] += k
+        print('newer blocks seen in 2026', cnt, 'area', round(fresh.area / 1e6, 2), 'km2')
 
     # ---------------------------------------------------------------- vegetation
     solid = [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
@@ -585,19 +620,44 @@ def build(raw, bbox, origin, out, seed, city):
             if pr.contains(Point(x, z)) and free(x, z): trees.append((x, z, kind if kind != 9 else (1 if rng.random() < .25 else (3 if rng.random() < .12 else 0)))); k += 1
             if k >= n: break
     def cd(p): c = p.centroid; return math.hypot(c.x, c.y)
-    for p, nm, t, i in area['park']:
+    real = atlas.crowns(os.path.dirname(raw.rstrip('/')), 'city' if city else 'binhai')
+    if real:                         # crowns seen in the 1 m canopy height map, where the ground is free
+        X_, Z_, H_, E_ = real; pt = shapely.points(X_, Z_); bad = np.zeros(len(pt), bool); bad[stree2.query(pt, predicate='intersects')[0]] = True; bad[ht.query(pt, predicate='intersects')[0]] = True; bad |= ~shapely.contains_xy(C.ext, X_, Z_)
+        print('crowns', len(pt), 'on buildings, roads or water', int(bad.sum()))
+        for x, z, h, e in zip(X_[~bad], Z_[~bad], H_[~bad], E_[~bad]):
+            r = rng.random(); trees.append((float(x), float(z), (1 if e > .75 or r < .3 * e else 2 if h > 10.5 and r < .5 else 3 if h < 4.5 and r > .95 else 0) + 10 * int(round(min(24, max(2.5, h * (.95 + .15 * r)))))))
+        crown_t = STRtree([Point(t[0], t[1]) for t in trees]); green_g = atlas.Grid(os.path.dirname(raw.rstrip('/')), 'green') if city else None
+    if real and green_g:             # parks and banks planted since the height map: trees where the photographs of May 2026 are deep green
+        banks_ = make(water.buffer(45).difference(water.buffer(3))); add = []
+        for g in [r_[0] for k in ('park', 'wood', 'themepark') for r_ in area[k]] + polys(banks_):
+            for pp in polys(g):
+                x0, z0, x1, z1 = pp.bounds; pr = prep(pp)
+                for _ in range(int((x1 - x0) * (z1 - z0) / 62)):
+                    x, z = rng.uniform(x0, x1), rng.uniform(z0, z1); v = green_g.at(x, z)
+                    if v < .5 or rng.random() > (v - .42) * 2.4 or not pr.contains(Point(x, z)): continue
+                    add.append((x, z))
+        ap = shapely.points([a_[0] for a_ in add], [a_[1] for a_ in add]); bad = np.zeros(len(add), bool)
+        for t_ in (stree2, ht): bad[t_.query(ap, predicate='intersects')[0]] = True
+        bad[crown_t.query(ap, predicate='dwithin', distance=4.2)[0]] = True; grid_ = set()
+        for (x, z), b_ in zip(add, bad):
+            k = (int(x // 4.5), int(z // 4.5))
+            if b_ or k in grid_: continue
+            grid_.add(k); trees.append((x, z, 9 if False else (2 if rng.random() < .2 else 1 if rng.random() < .12 else 3 if rng.random() < .05 else 0)))
+        print('trees added where the photographs are green', len(grid_))
+    seen = area if not real else collections.defaultdict(list)      # without the canopy map, trees are scattered over parks and yards
+    for p, nm, t, i in seen['park']:
         for pp in polys(p):
             if t.get('natural') == 'scrub': scatter(pp, 900, 2)
             else: scatter(pp, 105 if cd(pp) < 4200 else 210, 9, 2600)
-    for p, *_ in area['wood']:
+    for p, *_ in seen['wood']:
         for pp in polys(p): scatter(pp, 130, 9, 1500)
     np_ = len(trees)
-    for p, nm, t, i in area['residential']:
+    for p, nm, t, i in seen['residential']:
         for pp in polys(p): scatter(pp, 330 if cd(pp) < 4500 else 620, 0, 220)
     for k in ('school', 'hospital', 'commercial', 'themepark'):
-        for p, *_ in area[k]:
+        for p, *_ in seen[k]:
             for pp in polys(p): scatter(pp, 300 if k != 'themepark' else 85, 0 if k != 'themepark' else 9, 400 if k != 'themepark' else 1700)
-    for p in village_z: scatter(p, 420, 0, 120)
+    for p in (village_z if not real else []): scatter(p, 420, 0, 120)
     nr = len(trees)
     for w, l in maj + [x for x in mino if x[0]['h'] in ('residential', 'unclassified')]:
         if w['h'].endswith('_link') or w['h'] == 'motorway' or len(l) < 2: continue
@@ -609,6 +669,7 @@ def build(raw, bbox, origin, out, seed, city):
                 a, b = ls.interpolate(d), ls.interpolate(min(ls.length, d + 1)); L = max(1e-6, math.dist((a.x, a.y), (b.x, b.y)))
                 nx, nz = -(b.y - a.y) / L, (b.x - a.x) / L     # right-hand side when x east, z south
                 x, z = a.x + nx * off * side, a.y + nz * off * side
+                if real and (len(crown_t.query(Point(x, z).buffer(4.5))) or green_g and green_g.at(x, z) < .3): d += step; continue      # a crown is there already, or the photographs show no green
                 if C.ext.contains(Point(x, z)) and free(x, z): trees.append((x, z, 0 if h01(w['t'].get('name', w['h'])) < .62 else 2))
                 d += step
     for e in X:
@@ -752,7 +813,7 @@ def build(raw, bbox, origin, out, seed, city):
                     zz += 21
         rng.shuffle(green); green = green[:1500]
     # parked cars, aligned with the bays the ground shader draws (2.6 m along x, two rows every 16 m along z)
-    nc = 0; cars = []; near_b = STRtree(bpolys) if bpolys else None
+    nc = 0; cars = []; near_b = STRtree(bpolys) if bpolys else None; green = [g for g in green if not len(near_b.query(box(g[0] - 40, g[1] - 8, g[0] + 40, g[1] + 8))) and (not photo or 118 < photo.raw(*g).mean() and np.ptp(photo.raw(*g).astype(int)) < 34)] if near_b else green          # only where the photograph shows pale plastic
     for p, *_ in area['parking']:
         blocked = [make(asphalt.intersection(box(*p.bounds)))] + ([bpolys[i].buffer(2) for i in near_b.query(p)] if near_b else [])
         for pp in polys(make(p.difference(make(unary_union(blocked))).buffer(-.4))):
@@ -778,8 +839,9 @@ def build(raw, bbox, origin, out, seed, city):
         print('  wrote', name, len(recs), 'records', os.path.getsize(fn) // 1024, 'KB')
     pre = 'city' if city else 'binhai'
     dump(pre + '-ground.json', ground)
-    dump(pre + '-buildings.json', [[STY.index(s), q(h), 1 if src == 'd' else 0, nm, [[q(v) for c in r for v in c] for r in ring]] for s, h, src, nm, ring, i in blds])
+    dump(pre + '-buildings.json', [[STY.index(s), q(h), 1 if src == 'd' else 0, nm, [[q(v) for c in r for v in c] for r in ring]] + ([photo.roof(Polygon(ring[0]))] if photo else []) for s, h, src, nm, ring, i in blds])
     dump(pre + '-infill.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h)] for s, x, z, w, d, a, h in infill])
+    dump(pre + '-atlas.json', [[STY.index(s), q(x), q(z), q(w), q(d), round(a, 3), q(h), c] for s, x, z, w, d, a, h, c in aboxes] + [[STY.index(s), q(h), 2, '', [[q(v) for k in orient(list(r.coords)[:-1], r is g.exterior) for v in k] for r in [g.exterior] + [i for i in g.interiors if Polygon(i).area > 25]], c] for s, h, g, c in aouts])
     tt = collections.defaultdict(list)
     for x, z, k in trees: tt[(math.floor(x / 500), math.floor(z / 500))].append((x, z, k))
     dump(pre + '-trees.json', [[a, b] + [v for x, z, k in L for v in (round(x - a * 500), round(z - b * 500), k)] for (a, b), L in sorted(tt.items())])
@@ -790,7 +852,7 @@ def build(raw, bbox, origin, out, seed, city):
     net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
     dump(pre + '-network.json', net)
     if city:
-        meta = {'buildingsMapped': len(blds) + len(SKIP), 'buildingsInferred': len(infill), 'heightsDocumented': sum(1 for b in blds if b[2] == 'd'), 'trees': len(trees),
+        meta = {'buildingsMapped': len(blds) + len(SKIP), 'buildingsTraced': len(ashapes), 'buildingsInferred': len(infill), 'heightsDocumented': sum(1 for b in blds if b[2] == 'd'), 'trees': len(trees),
                 'roadKm': round(sum(LineString(w['l']).intersection(C.ext).length for w in veh) / 1000), 'bridges': sum(1 for w in ways if w['br']), 'parks': len(area['park'])}
         json.dump(meta, open(os.path.join(out, 'meta.json'), 'w')); print(meta)
 

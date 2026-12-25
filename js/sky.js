@@ -10,7 +10,7 @@ export function sunAt(t) {          // t in hours -> unit vector (x east, y up, 
 
 const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure
   [-18, '#040814', '#101a30', '#ff9a5a', 0, .30, 1.18], [-9, '#0a1836', '#25304f', '#ff9a5a', 0, .36, 1.12], [-4, '#1b3564', '#7c6a80', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
-  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#2566b4', '#a3bed2', '#ffd9ae', 2.9, .82, .78], [35, '#1f5eae', '#8fb4d4', '#fff0da', 3.6, .9, .72], [70, '#1d5aab', '#8db2d5', '#fff6e8', 3.8, .92, .7]
+  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#4579ad', '#bcc3c2', '#ffd9ae', 2.9, .82, .78], [35, '#3f74ad', '#b3c0c6', '#fff0da', 3.6, .9, .72], [70, '#3b70ab', '#b0bfc8', '#fff6e8', 3.8, .92, .7]
 ].map(r => [r[0], new THREE.Color(r[1]), new THREE.Color(r[2]), new THREE.Color(r[3]), r[4], r[5], r[6]]);
 
 export function palette(el) {
@@ -36,7 +36,7 @@ void main(){
   }
   if(y>.0){ vec2 p=d.xz/(y+.11)*1.15+uTime*vec2(.0022,.0008); float n=fb(p); float cov=smoothstep(.50,.80,n+uCloud); float lit=clamp(fb(p+uSun.xz*.16)-n+.55,0.,1.); vec3 cc=mix(uHor*1.02+uSunC*.06,mix(uHor,vec3(1.45),.45)+uSunC*.25,1.-lit); cc=mix(cc,uHor*.55+uZen*.5,uNight); c=mix(c,cc,cov*smoothstep(.0,.3,y)*.8); }
   c=mix(uHor,c,smoothstep(-.005,.11,y));
-  if(uEnv>.5&&y<0.) c=mix(uHor,uHor*vec3(.34,.33,.28),smoothstep(0.,.18,-y));
+  if(uEnv>.5){ if(y<0.) c=mix(uHor,uHor*vec3(.36,.33,.28),smoothstep(0.,.18,-y)); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,mix(.5,1.,uNight)); }      // city haze: light in the shade is nearly grey
   gl_FragColor=vec4(c,1.);
   if(uEnv<.5){
   #include <tonemapping_fragment>
@@ -67,7 +67,7 @@ export class Sky {
     if (wx) { const c = Math.min(1, wx.cloud * 1.7), h = Math.min(1, (wx.fog - 1) / 5), q = (k, a) => { const l = k.r * .3 + k.g * .59 + k.b * .11; k.lerp(new THREE.Color(l * 1.0, l * (1.02 - h * .02), l * (1.05 - h * .12)), a); }; q(p.zen, c * .9); q(p.hor, Math.max(c, h) * .85); p.zen.lerp(p.hor, Math.max(c * .6, h * .5)); p.sun.multiplyScalar(.25 + .75 * wx.sun); this.u.uCloud.value = wx.cloud; }
     this.u.uSun.value.copy(s.v); this.u.uZen.value.copy(p.zen); this.u.uHor.value.copy(p.hor); this.u.uSunC.value.copy(p.sun); this.u.uNight.value = n;
     this.dir = s.el > -1.5 ? s.v.clone() : this.u.uMoon.value.clone(); if (s.el > -1.5 && this.dir.y < .035) this.dir.y = .035; this.dir.normalize(); this.sun.color.copy(s.el > -1.5 ? p.sun : new THREE.Color('#9db8e8')); this.sun.intensity = s.el > -1.5 ? p.pow : .55 * THREE.MathUtils.smoothstep(-s.el, 1.5, 9);
-    this.hemi.color.copy(p.hor).lerp(p.zen, .35); this.hemi.groundColor.copy(p.hor).multiplyScalar(.42); const low = 1 - THREE.MathUtils.smoothstep(Math.abs(s.el - 1), 4, 13); if (wx) this.sun.intensity *= wx.sun; this.hemi.intensity = p.amb * (.5 + n * 1.3 + low * .75) * (1 + (wx ? (1 - wx.sun) * .9 : 0)); this.scene.environmentIntensity = .46 + Math.max(n * .46, low * .42); aces(p.hor, p.exp, this.scene.fog.color); this.r.toneMappingExposure = p.exp;
+    this.hemi.color.copy(p.hor).lerp(p.zen, .1 + .25 * n); this.hemi.groundColor.copy(p.hor).multiplyScalar(.42); const low = 1 - THREE.MathUtils.smoothstep(Math.abs(s.el - 1), 4, 13); if (wx) this.sun.intensity *= wx.sun; this.hemi.intensity = p.amb * (.68 + n * 1.12 + low * .6) * (1 + (wx ? (1 - wx.sun) * .9 : 0)); this.scene.environmentIntensity = .54 + Math.max(n * .46, low * .42); aces(p.hor, p.exp, this.scene.fog.color); this.r.toneMappingExposure = p.exp;
     const now = performance.now(); if (force || (Math.abs(s.el - this.last) > (n > 0 && n < 1 ? .5 : 1.6) && now - this.lastT > 160)) { this.last = s.el; this.lastT = now; const o = this.rt; this.rt = this.pm.fromScene(this.es, 0, .1, 100); this.scene.environment = this.rt.texture; o?.dispose(); }
   }
   // keep the shadow box centred on what the viewer is looking at, snapped to whole texels
