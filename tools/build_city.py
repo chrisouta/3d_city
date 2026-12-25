@@ -623,7 +623,7 @@ def build(raw, bbox, origin, out, seed, city):
             if j > i and j not in dead and taken[j].intersects(r): dead.add(int(j))
     assert len(taken) == len(infill)
     infill = [b for i, b in enumerate(infill) if i not in dead]; taken = [b for i, b in enumerate(taken) if i not in dead]
-    ok = [not (city and -1282 < b[1] < -1225 and 312 < b[2] < 360) for b in infill]; infill = [b for b, k in zip(infill, ok) if k]; taken = [b for b, k in zip(taken, ok) if k]   # drawn from photographs instead
+    ok = [not (city and (-1282 < b[1] < -1225 and 312 < b[2] < 360 or -2112 < b[1] < -2070 and -166 < b[2] < -114)) for b in infill]; infill = [b for b, k in zip(infill, ok) if k]; taken = [b for b, k in zip(taken, ok) if k]   # drawn from photographs instead
     print('infill after overlap check', len(infill), 'dropped', len(dead))
     if built:                        # a guess stays only where the photographs of 2026 show something built and nobody has traced it
         ok = [b[0] in ('site', 'historic') or built.at(b[1], b[2]) > .62 for b in infill]; infill = [b for b, k in zip(infill, ok) if k]; taken = [b for b, k in zip(taken, ok) if k]; print('infill the photographs agree with', len(infill), collections.Counter(b[0] for b in infill))
