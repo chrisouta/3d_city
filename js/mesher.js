@@ -141,7 +141,7 @@ export class Mesher {
   ball(cx, cy, cz, r, c, s = S.paint, n = 10, m = 7, sy = 1) { this.grid(n, m, (u, v) => { const a = u * Math.PI * 2, b = (v - .5) * Math.PI; return [cx + Math.cos(a) * Math.cos(b) * r, cy + Math.sin(b) * r * sy, cz + Math.sin(a) * Math.cos(b) * r]; }, c, s, { flip: true, nf: (u, v) => { const a = u * Math.PI * 2, b = (v - .5) * Math.PI; return [Math.cos(a) * Math.cos(b), Math.sin(b) / sy, Math.sin(a) * Math.cos(b)]; } }); }
   // traditional roof. tg = 1 full hip, .55 hip-and-gable, 0 plain gable
   roofCN(cx, cz, w, d, y, rise, o = {}) {
-    const { ang = 0, over = 1.4, curl = .9, c = lin('#4b5052'), ridge = lin('#3a3f41'), tg = .55, under = lin('#5b2e22'), n = 10, m = 6, glow = false } = o;
+    const { ang = 0, over = 1.4, curl = .55, c = lin('#8b908e'), ridge = lin('#777c7b'), tg = .55, under = lin('#53342b'), n = 10, m = 6, glow = false } = o;
     const W = w / 2 + over, D = d / 2 + over, C = Math.cos(ang), Z = Math.sin(ang), k = Math.min(W, D) * .7;
     const put = (x, yy, z) => [cx + x * C - z * Z, yy, cz + x * Z + z * C], Y = t => y + rise * (.42 * t + .58 * t * t);
     const lift = (x, z) => { const a = Math.max(0, 1 - (W - Math.abs(x)) / k), b = Math.max(0, 1 - (D - Math.abs(z)) / k); return curl * a * a * b * b; };

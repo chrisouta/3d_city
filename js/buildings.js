@@ -18,6 +18,8 @@ const WALL = [
   C(['#c9c2b4', '#b7b0a4', '#d3c8b2']),  // plain
   C(['#a9a69f', '#9c9890']),  // site
   C(['#e2d6bd', '#d7bf9f', '#c99f80'])];  // villa
+// seen from the wheel or the river the real city is mostly off-white and grey, so the wall colours are pulled that way
+for (const k of [0, 1, 2, 4, 6, 7, 9]) WALL[k] = WALL[k].map(v => { const g = v[0] * .3 + v[1] * .59 + v[2] * .11, s = Math.min(1, (Math.max(...v) - Math.min(...v)) / Math.max(...v)), f = s > .62 ? .12 : .42; return v.map((x, i) => Math.min(228, Math.round((x + (g - x) * f) * [1, 1.015, 1.04][i]))); });
 const TILE = C(['#a5695a', '#9c6254', '#5f7890', '#94665a', '#74797b', '#ae7866']), VTILE = C(['#a87566', '#b08373', '#9a6c5f', '#8a837d', '#b58a7a', '#a37a6c']);
 const FLAT = C(['#8d8a84', '#9a958c', '#7f7d79', '#a39b8d', '#87908f']), METAL = C(['#5f83a6', '#c5cacd', '#8d99a1', '#a5574a', '#7f9db5', '#d8d8d4', '#4d7698']);
 // roof colour from the satellite photograph, 4 bits a channel, as linear bytes; small roofs are mixed with their yards, so tiles lean towards a real tile

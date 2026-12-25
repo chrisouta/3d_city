@@ -43,11 +43,11 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     else if(st==1){ fl=2.95; bay=3.5; w4=vec4(.12,.88,.22,.86); }
     else if(st==2){ fl=3.6; bay=3.1; w4=sd>.42?vec4(.24,.76,.27,.8):vec4(.14,.86,.2,.84); lit=.26; gr=.55; gc=vec3(.04,.06,.075); }
     else if(st==3){ fl=3.8; bay=1.55; w4=vec4(.05,.95,.05,.95); lit=.24; gr=.9; gc=mix(vec3(.035,.065,.10),vec3(.05,.095,.10),step(.6,sd)); }
-    else if(st==4){ fl=5.2; bay=8.; w4=vec4(.2,.8,.28,.72); lit=.5; gr=.5; }
+    else if(st==4){ float md=fract(sd*5.3); fl=5.2; bay=md<.35?1.6:md<.7?4.4:7.5; w4=md<.35?vec4(.03,.97,.34,.70):md<.7?vec4(.13,.87,.28,.74):vec4(.1,.9,.3,.72); lit=.45; gr=.5; }
     else if(st==5){ fl=max(4.,vH-1.); bay=6.; w4=vec4(.08,.92,.72,.84); lit=.3; }
     else if(st==6){ fl=3.7; bay=4.2; w4=vec4(.06,.94,.3,.82); lit=.2; }
     else if(st==7){ fl=3.4; bay=3.3; w4=vec4(.26,.74,.32,.74); lit=.35; }
-    else if(st==8){ fl=max(3.8,vH); bay=3.2; w4=vec4(.14,.86,.1,.74); lit=.3; gc=vec3(.16,.035,.02); gr=.05; }
+    else if(st==8){ fl=max(3.8,vH); bay=3.2; w4=vec4(.14,.86,.1,.74); lit=.3; gc=vec3(.115,.034,.022); gr=.05; }
     else if(st==9){ fl=3.3; bay=4.4; w4=vec4(.3,.7,.36,.76); lit=.25; }
     else if(st==10){ fl=2.95; bay=3.6; w4=vec4(.09,.91,.1,.9); lit=.0; gr=.0; gc=vec3(.03); }
     else { fl=3.1; bay=4.; w4=vec4(.24,.76,.3,.78); lit=.4; }
@@ -78,7 +78,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     if((st==0&&sd<.42)||st==4||(st==2&&sd<.7)){ if(p.y<4.3){ shop=1.; float bw=st==4?6.:4.2; vec2 q=vec2(p.x/bw,p.y/4.3), wq=fwidth(q); float i=floor(q.x), fx=fract(q.x), l2=smoothstep(.3,.9,wq.x); float sg=bx(q.y,.72,.97,wq.y)*bx(fx,.02,.98,wq.x);
         float hh=h1(vec2(i,sd*13.)); vec3 sc=board(hh); base=mix(base,sc,sg*(1.-l2*.6)); gEm+=sc*sg*uNight*1.15*(1.-uLate*.6);
         m=bx(q.y,.02,.68,wq.y)*mix(bx(fx,.06,.94,wq.x),.88,l2); r=.0+.5*hh; lit=.72; rev=0.; shp=vec3(i,fx,bw); } }
-    if(st==4&&p.y>4.3){ float ad=step(.8,r)*m; vec3 ac=mix(hue(r2)*.3+.1,vec3(.3),.45); base=mix(base,ac,ad*(1.-lod)*.85); gEm+=ac*ad*uNight*(1.-lod)*1.1; m*=step(r,.35); rev*=step(r,.35); }
+    if(st==4&&p.y>4.3){ float md=fract(sd*5.3), kp=md<.7?1.:step(r,.22); m*=kp; rev*=kp; vec2 pn=vec2(p.x/1.5,p.y/1.05); base*=mix(1.,(.94+.10*h1(floor(pn)+sd))*(1.-.22*max(ln(p.x,1.5,.03),ln(p.y,1.05,.03))),1.-smoothstep(.3,.9,fwidth(pn.x)+fwidth(pn.y))); if(md>.7) base*=1.-.24*ln(p.x,2.4,.4); }      // stone or metal panels; ribbon glass, paired windows or mostly blank walls
     vec3 gcol=gc*(.75+.5*r2);
     if(st!=3&&lod<.95){ // sash bars, curtains and the shadow under the lintel, close up only
       vec2 g=(f-vec2(w4.x,w4.z))/vec2(w4.y-w4.x,w4.w-w4.z); float near=(1.-lod)*(1.-shop);
@@ -98,7 +98,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     gEm+=base*(1.-m*.8)*vec3(1.,.66,.36)*uNight*(.20*exp(-max(p.y,0.)/6.5)+.022)*(1.-uLate*.35);
     base*=mix(.78,1.,smoothstep(0.,6.,p.y));
   } else if(st==20){ base*=.86+.2*ns(vW.xz*.22)+.08*ns(vW.xz*1.7); base*=1.-.1*ln(vW.x,4.,.1); }
-  else if(st==21){ float rb=.5+.5*cos(p.x*6.2832/.42); float wq=fwidth(p.x/.42); base*=mix(.62+.55*rb,.9,smoothstep(.25,.8,wq)); base*=1.-.22*ln(p.y,.38,.06); base*=.86+.24*ns(vW.xz*.8); gRo=.62; }
+  else if(st==21){ float rb=.5+.5*cos(p.x*6.2832/.42); float wq=fwidth(p.x/.42); base*=mix(.62+.55*rb,.9,smoothstep(.25,.8,wq)); base*=1.-.22*ln(p.y,.38,.06); base*=.92+.26*ns(vW.xz*.8); gRo=.62; }
   else if(st==22){ base*=1.-.12*ln(p.x,1.05,.22); base*=.93+.1*ns(vW.xz*.08); gRo=.5; gMe=.12; }
   else if(st==30){ base*=.93+.1*ns(vW.xz*.6+vW.y*.5); }
   else if(st==31){ gGl=.92; gEm+=vec3(1.,.8,.5)*uNight*.18*step(.45,h1(floor(p/vec2(3.,3.6))+sd))*step(0.,sd); }
@@ -116,7 +116,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
   else if(st==40){ vec2 q=vec2(p.x+p.y,p.x-p.y)/3.4,w=fwidth(q); vec2 a=abs(fract(q)-.5); float g=1.-clamp((.5-max(a.x,a.y)-.05)/max(max(w.x,w.y),1e-3)+.5,0.,1.); gGl=.8*(1.-g); base=mix(vec3(.04,.1,.13),base,g); gEm+=vec3(.5,.8,1.)*uNight*.16*(1.-g); }
   else if(st==41){ base*=1.-.2*max(ln(p.y,.75,.04),ln(p.x+.6*floor(p.y/.75),1.3,.04)); base*=.9+.16*ns(p*.5); }
   else if(st==42){ base*=.85+.25*ns(vec2(p.x*4.,p.y*.4)); }
-  else if(st==43){ vec2 c=p/vec2(1.5,3.6),w=fwidth(c),f=fract(c); float g=mix(bx(f.x,.05,.95,w.x)*bx(f.y,.08,.96,w.y),.8,smoothstep(.3,.9,max(w.x,w.y))); base=mix(vec3(.6),base,g); gGl=g*.85; float on=step(h1(floor(c)+sd),.35); float bk=h1(floor(p/vec2(9.,14.))+sd*31.); gEm+=vec3(1.,.8,.5)*mix(on*.6,.03+.16*bk*bk,smoothstep(.3,.9,w.x))*g*uNight*(1.-uLate*.6); }
+  else if(st==43){ base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,.62)*.86; vec2 c=p/vec2(1.5,3.6),w=fwidth(c),f=fract(c); float g=mix(bx(f.x,.05,.95,w.x)*bx(f.y,.08,.96,w.y),.8,smoothstep(.3,.9,max(w.x,w.y))); base=mix(vec3(.6),base,g); gGl=g*.85; float on=step(h1(floor(c)+sd),.35); float bk=h1(floor(p/vec2(9.,14.))+sd*31.); gEm+=vec3(1.,.8,.5)*mix(on*.6,.03+.16*bk*bk,smoothstep(.3,.9,w.x))*g*uNight*(1.-uLate*.6); }
   else if(st==44){ // stacked balconies: slab edge, parapet, glazing with sashes; vH is the storey height
     float y=p.y/vH, wy=fwidth(y), fy=fract(y), fx=p.x/1.12, wx=fwidth(fx), lo=smoothstep(.25,.8,max(wy,wx*.5)); float par=1.-bx(fy,.40,.93,wy), slab=1.-bx(fy,.035,.985,wy); float gl=(1.-par)*mix(1.-ln(p.x,1.12,.06),.9,lo); gl=mix(gl,.5,lo);
     float r=h1(vec2(floor(y),sd*77.)); vec3 g=mix(vec3(.05,.07,.09),mix(vec3(.40,.35,.28),vec3(.30,.36,.42),h1(vec2(floor(y),sd*13.)))*.55,step(.55,r)*step(fract(fx+r),.62)); vec3 pc=sd>.5?mix(vec3(.05,.11,.15),vec3(.55),.25):base*1.08; base=mix(mix(base,pc,par),vec3(.60,.58,.54),slab*(1.-lo)); base=mix(base,g,gl); gGl=max(gl*.45,(sd>.5?par*.4:0.)*(1.-slab)); float on=step(r,.4*(1.-uLate*.75)); gEm+=vec3(1.,.72,.42)*gl*uNight*mix(on*.6,.10,lo); base*=mix(.8,1.,smoothstep(0.,6.,p.y)); }

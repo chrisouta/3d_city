@@ -101,17 +101,28 @@ export function squareLamps(group, sites, facade, blocked) {
 }
 
 // ---------------------------------------------------------------- people
+// colour marks: white takes the coat colour, pure green the trousers, pure blue the hair, blue 254 long hair, red 254 a bag
 function personGeo() {              // limbs carry their swing in aH: +1 / -1 legs, +2 / -2 arms
-  const m = new Mesher(600), W = lin('#ffffff'), sk = lin('#c99b78'), tr = lin('#2a2d36'), hr = lin('#1a1613'), sh = lin('#3b3430'), mark = (v, f) => { const a = m.n; f(); for (let i = a; i < m.n; i++) m.h[i] = v; };
-  for (const e of [-1, 1]) { mark(e * 101, () => { m.tube([0, .84, e * .09], [0, .1, e * .09], .085, tr, S.matte, 6, .055); m.box(.05, 0, e * .09, .25, .1, .1, 0, S.matte, sh); }); mark(-e * 102, () => { m.tube([0, 1.38, e * .22], [.03, .86, e * .25], .052, W, S.matte, 5, .042); m.ball(.03, .81, e * .25, .045, sk, S.matte, 5, 4); }); }
-  m.cyl(0, .8, 0, .15, .19, .5, 8, S.matte, W, { sx: .72, sz: 1.05 }); m.cyl(0, 1.3, 0, .19, .07, .14, 8, S.matte, W, { sx: .72, sz: 1.05 }); m.tube([0, 1.42, 0], [0, 1.52, 0], .05, sk, S.matte, 5); m.ball(.01, 1.6, 0, .115, sk, S.matte, 8, 7, 1.18); m.ball(-.02, 1.645, 0, .125, hr, S.matte, 8, 6, .98); return m.geometry();
+  const m = new Mesher(1200), W = [255, 255, 255], sk = lin('#d3a686'), tr = [0, 255, 0], hr = [0, 0, 255], hl = [0, 0, 254], bg = [254, 0, 0], sh = lin('#2e2a29'), so = lin('#d9d7d2'), mark = (v, f) => { const a = m.n; f(); for (let i = a; i < m.n; i++) m.h[i] = v; };
+  for (const e of [-1, 1]) {
+    mark(e * 101, () => { m.tube([0, .90, e * .085], [.012, .50, e * .088], .088, tr, S.matte, 7, .062); m.tube([.012, .50, e * .088], [-.005, .09, e * .09], .062, tr, S.matte, 7, .048); m.ball(.05, .055, e * .09, .062, sh, S.matte, 7, 4, .8); m.box(.045, 0, e * .09, .25, .035, .092, 0, S.matte, so); m.ball(.12, .045, e * .09, .05, sh, S.matte, 6, 4, .7); });
+    mark(-e * 102, () => { m.tube([-.01, 1.375, e * .185], [-.02, 1.12, e * .215], .056, W, S.matte, 6, .045); m.tube([-.02, 1.12, e * .215], [.05, .89, e * .215], .045, W, S.matte, 6, .034); m.ball(.065, .85, e * .213, .038, sk, S.matte, 6, 4, 1.2); }); }
+  m.lathe(0, 0, [[.150, .82, S.matte, W], [.158, .92, S.matte, W], [.140, 1.08, S.matte, W], [.168, 1.27, S.matte, W], [.176, 1.36, S.matte, W], [.120, 1.42, S.matte, W], [.056, 1.455, S.matte, W], [.054, 1.47, S.matte, W]], 12, .5, .68, 1.12);
+  m.tube([0, 1.43, 0], [.012, 1.54, 0], .048, sk, S.matte, 7); m.ball(.018, 1.615, 0, .094, sk, S.matte, 10, 8, 1.24); m.ball(-.012, 1.65, 0, .104, hr, S.matte, 10, 7, 1.06); m.ball(-.045, 1.53, 0, .085, hl, S.matte, 8, 6, 1.7); m.box(-.17, 1.0, 0, .13, .36, .26, 0, S.matte, bg); return m.geometry();
 }
 export function gaitMaterial(facade) {
-  const m = facade.clone(); m.onBeforeCompile = s => { facade.onBeforeCompile(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG;').replace('#include <begin_vertex>', `#include <begin_vertex>
-    { float k=abs(aH); if(k>100.){ float leg=step(k,101.5), top=mix(1.38,.84,leg); vec3 ip=instanceMatrix[3].xyz; float an=sin((ip.x*instanceMatrix[0].x+ip.z*instanceMatrix[0].z)*4.6+aG*9.)*sign(aH)*.55*step(.01,aG)*mix(.7,1.,leg); float y=transformed.y-top, c=cos(an), q=sin(an); transformed.x+=y*-q; transformed.y=top+y*c; } }`); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance+=gEm;', 'totalEmissiveRadiance+=gEm+diffuseColor.rgb*vec3(1.,.74,.48)*uNight*.17*(1.-uLate*.35);'); };
+  const m = facade.clone(); m.onBeforeCompile = s => { facade.onBeforeCompile(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG;').replace('#include <color_vertex>', `#include <color_vertex>
+    #ifdef USE_INSTANCING_COLOR
+    { vec3 k=color.rgb; float q=fract(instanceMatrix[3].w*0.+instanceColor.x*37.7+instanceColor.z*91.3+aG*13.1), r=fract(q*17.3); vColor.rgb=k;
+      if(k.g>.99&&k.r>.99) vColor.rgb=instanceColor; else if(k.g>.99) vColor.rgb=q<.34?vec3(.018,.02,.026):q<.6?vec3(.035,.055,.10):q<.74?vec3(.10,.098,.095):q<.86?vec3(.24,.19,.13):vec3(.012); else if(k.b>.99&&k.g<.01) vColor.rgb=r<.72?vec3(.012,.010,.009):r<.9?vec3(.05,.03,.02):vec3(.30,.29,.28); else if(k.r>.99&&k.g<.01) vColor.rgb=r<.5?vec3(.03,.035,.05):vec3(.22,.05,.04); }
+    #endif`).replace('#include <begin_vertex>', `#include <begin_vertex>
+    #ifdef USE_INSTANCING_COLOR
+    { vec3 k=color.rgb; float r=fract(fract(instanceColor.x*37.7+instanceColor.z*91.3+aG*13.1)*29.1); if(k.b>.99&&k.b<.9985&&k.g<.01&&r<.55) transformed=vec3(0.,1.6,0.); if(k.r>.99&&k.r<.9985&&k.g<.01&&r>.3) transformed=vec3(0.,1.2,0.); }
+    #endif
+    { float k=abs(aH); if(k>100.){ float leg=step(k,101.5), top=mix(1.37,.90,leg); vec3 ip=instanceMatrix[3].xyz; float an=sin((ip.x*instanceMatrix[0].x+ip.z*instanceMatrix[0].z)*4.6+aG*9.)*sign(aH)*.40*step(.01,aG)*mix(.75,1.,leg); float y=transformed.y-top, c=cos(an), q=sin(an); transformed.x+=y*-q; transformed.y=top+y*c; } }`); s.fragmentShader = s.fragmentShader.replace('totalEmissiveRadiance+=gEm;', 'totalEmissiveRadiance+=gEm+diffuseColor.rgb*vec3(1.,.74,.48)*uNight*.17*(1.-uLate*.35);'); };
   m.customProgramCacheKey = () => 'gait'; return m;
 }
-const SHIRT = ['#b8332a', '#e8e6df', '#2f4f7d', '#3b3f45', '#d9a53a', '#5f8f6a', '#8a5f86', '#c9b59a', '#1f2a36', '#d67a8c', '#9fb7c9', '#6a4a3a'];
+const SHIRT = ['#23262c', '#e9e7e1', '#2b3a55', '#3b3f45', '#8f9296', '#1c1e22', '#5f6a4c', '#c9bda6', '#7a2b2b', '#b98c96', '#8fa6b8', '#5a4032', '#d8d5cd', '#30343b', '#a8823a', '#47605f'];
 function crowd(group, mat, n) { const g = personGeo(), aG = new THREE.InstancedBufferAttribute(new Float32Array(n), 1); g.setAttribute('aG', aG); const m = new THREE.InstancedMesh(g, mat, n), c = new THREE.Color(); m.frustumCulled = false; m.castShadow = true; for (let i = 0; i < n; i++) m.setColorAt(i, c.set(SHIRT[Math.floor(hash(i, 9) * SHIRT.length)])); group.add(m); return { m, aG }; }
 
 // strollers on squares and lanes: sites = [x, z, half-width, half-depth, count]

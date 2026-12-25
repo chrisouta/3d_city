@@ -42,7 +42,7 @@ const BUSH = /* glsl */`
   vec2 w=spot(); float g0=mask(w).a, ok=step(.95,g0)*step(.95,mask(w+vec2(1.1,0.)).a)*step(.95,mask(w-vec2(1.1,0.)).a)*step(.95,mask(w+vec2(0.,1.1)).a)*step(.95,mask(w-vec2(0.,1.1)).a);
   float r=aO.z, t=aO.w, sz=(.55+.55*r)*ok*edge(w); vec3 n0=normalize(position); float bump=sin(n0.x*7.+r*30.)*sin(n0.y*6.+r*11.)*sin(n0.z*7.+r*50.);
   vec3 q=n0*(1.+(t<.35?.05:.13)*bump)+aL.xyz*(t<.35?.6:1.); q.y=max(.02,q.y*.78+.62); vL=q; vec3 pp=q*vec3(sz,sz*(t<.35?.95:.8),sz); pp.xz+=w; vec3 nn=normalize(n0+vec3(0.,.35,0.)+aL.xyz*1.6);
-  vC=t<.35?vec3(.055,.125,.045):t<.55?vec3(.185,.225,.05):t<.72?vec3(.155,.06,.045):t<.86?vec3(.065,.13,.05):vec3(.08,.145,.055); vC*=.8+.55*fract(aL.w*7.3+r);
+  vC=t<.35?vec3(.055,.125,.045):t<.55?vec3(.115,.15,.05):t<.72?vec3(.092,.050,.036):t<.86?vec3(.065,.13,.05):vec3(.08,.145,.055); vC*=.8+.55*fract(aL.w*7.3+r);
   float fl=step(.72,t)*step(.62,aL.w); vC=mix(vC,(t<.86?vec3(.56,.17,.29):vec3(.60,.47,.10))*(.75+.4*r),fl);`;
 
 function tuft() {      // a few tapered blades leaning outwards
@@ -51,10 +51,10 @@ function tuft() {      // a few tapered blades leaning outwards
 }
 
 function shrub() {      // a rough ball with sprays of small leaves standing off it; aL holds each leaf's offset and a random number
-  const b = new THREE.SphereGeometry(1, 9, 6), p = [...b.attributes.position.array], l = new Array(p.length / 3 * 4).fill(0), ix = [...b.index.array], N = 84;
+  const b = new THREE.SphereGeometry(1, 9, 6), p = [...b.attributes.position.array], l = new Array(p.length / 3 * 4).fill(0), ix = [...b.index.array], N = 130;
   for (let i = 0; i < N; i++) {
     const y = 1 - 1.55 * (i + .5) / N, a = i * 2.39996, c = Math.sqrt(1 - y * y), d = [Math.cos(a) * c, y, Math.sin(a) * c], g = hash(i, 2) * 6.28, w = hash(i, 4), k = p.length / 3;
-    const u = [-Math.sin(a), 0, Math.cos(a)], v = [-d[1] * u[2], d[0] * u[2] - d[2] * u[0], d[1] * u[0]], A = Math.cos(g), B = Math.sin(g), L = .15 + .09 * hash(i, 6), W = L * .42, up = .05 + .1 * hash(i, 7);
+    const u = [-Math.sin(a), 0, Math.cos(a)], v = [-d[1] * u[2], d[0] * u[2] - d[2] * u[0], d[1] * u[0]], A = Math.cos(g), B = Math.sin(g), L = .12 + .08 * hash(i, 6), W = L * .42, up = .05 + .1 * hash(i, 7);
     for (const [f, s, o] of [[-L, 0, .02], [0, W, up * .7], [L, 0, up], [0, -W, up * .7]]) { p.push(...d); l.push(...[0, 1, 2].map(j => u[j] * (A * f - B * s) + v[j] * (B * f + A * s) + d[j] * o), w); }
     ix.push(k, k + 1, k + 2, k, k + 2, k + 3);
   }

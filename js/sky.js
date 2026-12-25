@@ -10,7 +10,7 @@ export function sunAt(t) {          // t in hours -> unit vector (x east, y up, 
 
 const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure
   [-18, '#040814', '#101a30', '#ff9a5a', 0, .30, 1.18], [-9, '#0a1836', '#25304f', '#ff9a5a', 0, .36, 1.12], [-4, '#1b3564', '#7c6a80', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
-  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#4579ad', '#bcc3c2', '#ffd9ae', 2.9, .82, .78], [35, '#3f74ad', '#b3c0c6', '#fff0da', 3.6, .9, .72], [70, '#3b70ab', '#b0bfc8', '#fff6e8', 3.8, .92, .7]
+  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#3b70ad', '#bcc3c4', '#ffd9ae', 2.9, .82, .78], [35, '#2f66aa', '#b3c1ca', '#fff0da', 3.6, .9, .72], [70, '#2b60a6', '#b0c0cc', '#fff6e8', 3.8, .92, .7]
 ].map(r => [r[0], new THREE.Color(r[1]), new THREE.Color(r[2]), new THREE.Color(r[3]), r[4], r[5], r[6]]);
 
 export function palette(el) {
@@ -21,7 +21,7 @@ export function palette(el) {
 const VS = 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }';
 const FS = /* glsl */`
 varying vec3 vD; uniform vec3 uZen,uHor,uSunC,uSun,uMoon; uniform float uTime,uNight,uEnv,uCloud;
-float h1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.y*17.); }
+float h1(vec2 p){ uvec2 q=uvec2(ivec2(floor(p)))*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; return float((n^(n>>15))>>8)/16777216.; }      // whole numbers: no rounding seams in the clouds
 float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*ns(p); p=mat2(1.6,1.2,-1.2,1.6)*p+3.1; a*=.5; } return s; }
 void main(){
@@ -67,7 +67,7 @@ export class Sky {
     if (wx) { const c = Math.min(1, wx.cloud * 1.7), h = Math.min(1, (wx.fog - 1) / 5), q = (k, a) => { const l = k.r * .3 + k.g * .59 + k.b * .11; k.lerp(new THREE.Color(l * 1.0, l * (1.02 - h * .02), l * (1.05 - h * .12)), a); }; q(p.zen, c * .9); q(p.hor, Math.max(c, h) * .85); p.zen.lerp(p.hor, Math.max(c * .6, h * .5)); p.sun.multiplyScalar(.25 + .75 * wx.sun); this.u.uCloud.value = wx.cloud; }
     this.u.uSun.value.copy(s.v); this.u.uZen.value.copy(p.zen); this.u.uHor.value.copy(p.hor); this.u.uSunC.value.copy(p.sun); this.u.uNight.value = n;
     this.dir = s.el > -1.5 ? s.v.clone() : this.u.uMoon.value.clone(); if (s.el > -1.5 && this.dir.y < .035) this.dir.y = .035; this.dir.normalize(); this.sun.color.copy(s.el > -1.5 ? p.sun : new THREE.Color('#9db8e8')); this.sun.intensity = s.el > -1.5 ? p.pow : .55 * THREE.MathUtils.smoothstep(-s.el, 1.5, 9);
-    this.hemi.color.copy(p.hor).lerp(p.zen, .1 + .25 * n); this.hemi.groundColor.copy(p.hor).multiplyScalar(.42); const low = 1 - THREE.MathUtils.smoothstep(Math.abs(s.el - 1), 4, 13); if (wx) this.sun.intensity *= wx.sun; this.hemi.intensity = p.amb * (.68 + n * 1.12 + low * .6) * (1 + (wx ? (1 - wx.sun) * .9 : 0)); this.scene.environmentIntensity = .54 + Math.max(n * .46, low * .42); aces(p.hor, p.exp, this.scene.fog.color); this.r.toneMappingExposure = p.exp;
+    this.hemi.color.copy(p.hor).lerp(p.zen, .1 + .25 * n); this.hemi.groundColor.copy(p.hor).multiplyScalar(.52); const low = 1 - THREE.MathUtils.smoothstep(Math.abs(s.el - 1), 4, 13); if (wx) this.sun.intensity *= wx.sun; this.hemi.intensity = p.amb * (.94 + n * .86 + low * .5) * (1 + (wx ? (1 - wx.sun) * .9 : 0)); this.scene.environmentIntensity = .70 + Math.max(n * .30, low * .30); aces(p.hor, p.exp, this.scene.fog.color); this.r.toneMappingExposure = p.exp;
     const now = performance.now(); if (force || (Math.abs(s.el - this.last) > (n > 0 && n < 1 ? .5 : 1.6) && now - this.lastT > 160)) { this.last = s.el; this.lastT = now; const o = this.rt; this.rt = this.pm.fromScene(this.es, 0, .1, 100); this.scene.environment = this.rt.texture; o?.dispose(); }
   }
   // keep the shadow box centred on what the viewer is looking at, snapped to whole texels
