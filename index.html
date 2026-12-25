@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>Weifang in 3D</title>
+<title>潍坊三维城市</title>
+<meta name="description" content="可在浏览器中游览的潍坊三维地图：真实街道与建筑轮廓、48处地点、白天到夜晚的光线，以及渤海之眼。">
 <meta name="claude:search" content="An interactive 3D map of Weifang (潍坊), the kite city in Shandong, China, built at true scale from OpenStreetMap. Visitors orbit, fly at street level, ride a bus, train, kite or airliner, search for streets, or take a tour of 48 places such as Kite Square, the World Kite Museum, Kuiwen Gate and the Bohai Eye wheel. Time runs from dawn to a lit-up night, with rain, snow and fireworks. Layers show which buildings are mapped and which are inferred. It resembles a city view in Google Earth.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,47 +13,62 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D model of Weifang. Drag to turn, scroll to zoom, arrow keys to move."></canvas>
+<canvas id="view" tabindex="0" aria-label="潍坊三维模型。拖动旋转，滚轮缩放，方向键移动。" data-en-label="3D model of Weifang. Drag to turn, scroll to zoom, arrow keys to move."></canvas>
 <div id="labels"></div>
 
 <div id="left">
-  <header id="sign"><h1 lang="zh">潍坊</h1><p>Weifang<br>city of kites</p></header>
-  <div id="worlds" class="seg" role="group" aria-label="Scene"><button type="button" value="city" aria-pressed="true">City</button><button type="button" value="binhai" aria-pressed="false">Bohai coast</button></div>
-  <section id="places" class="panel" aria-label="Places"><div class="ph"><h2>Places</h2><button type="button" class="x" aria-label="Close places">Close</button></div><div id="findrow"><input id="find" type="search" placeholder="Find a street or building" aria-label="Find a place, street or building" autocomplete="off" spellcheck="false"></div><div id="list"></div><div id="found" hidden></div></section>
+  <header id="sign"><h1 lang="zh">潍坊</h1><p data-lang="zh">风筝之都<br>三维城市</p><p data-lang="en" lang="en" hidden>Weifang<br>city of kites</p></header>
+  <div id="worlds" class="seg" role="group" aria-label="场景" data-en-label="Scene"><button type="button" value="city" aria-pressed="true" data-en="City">市区</button><button type="button" value="binhai" aria-pressed="false" data-en="Bohai coast">渤海岸</button></div>
+  <section id="places" class="panel" aria-label="地点" data-en-label="Places"><div class="ph"><h2 data-en="Places">地点</h2><button type="button" class="x" aria-label="关闭地点" data-en-label="Close places" data-en="Close">关闭</button></div><div id="findrow"><input id="find" type="search" placeholder="查找街道或建筑" data-en-hint="Find a street or building" aria-label="查找地点、街道或建筑" data-en-label="Find a place, street or building" autocomplete="off" spellcheck="false"></div><div id="list"></div><div id="found" hidden></div></section>
 </div>
 
 <div id="tools">
-  <button type="button" id="b-places" aria-expanded="false" aria-controls="places">Places</button>
-  <button type="button" id="b-layers" aria-expanded="false" aria-controls="layers">Layers</button>
-  <button type="button" id="b-about" aria-expanded="false" aria-controls="about">About</button>
+  <button type="button" id="b-places" aria-expanded="false" aria-controls="places" data-en="Places">地点</button>
+  <button type="button" id="b-layers" aria-expanded="false" aria-controls="layers" data-en="Layers">图层</button>
+  <button type="button" id="b-about" aria-expanded="false" aria-controls="about" data-en="About">关于</button>
+  <button type="button" id="b-lang" lang="en">English</button>
 </div>
 
 <div id="right">
-  <section id="layers" class="panel" aria-label="Layers" hidden>
-    <div class="ph"><h2>Layers</h2><button type="button" class="x" aria-label="Close layers">Close</button></div>
+  <section id="layers" class="panel" aria-label="图层" data-en-label="Layers" hidden>
+    <div class="ph"><h2 data-en="Layers">图层</h2><button type="button" class="x" aria-label="关闭图层" data-en-label="Close layers" data-en="Close">关闭</button></div>
     <div class="pb">
-      <label class="ck"><input type="checkbox" value="names">Names</label>
-      <label class="ck"><input type="checkbox" value="traffic">Traffic and people</label>
-      <label class="ck"><input type="checkbox" value="kites">Kites</label>
-      <label class="ck"><input type="checkbox" value="fireworks">Fireworks, 20:00 to 21:00</label>
-      <label class="ck"><input type="checkbox" value="trees">Trees</label>
-      <label class="ck"><input type="checkbox" value="inferred">Inferred buildings</label>
-      <label class="ck"><input type="checkbox" value="source">Colour by data source</label>
-      <p id="key" hidden><span class="k m"></span>Mapped or hand-built<br><span class="k i"></span>Inferred</p>
-      <label class="sl" for="weather">Weather<select id="weather"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="haze">Haze</option><option value="rain">Rain</option><option value="snow">Snow</option></select></label>
-      <label class="sl" for="quality">Detail<select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-      <label class="ck" id="soundrow"><input type="checkbox" id="sound">Sound</label>
-      <button type="button" id="link">Copy a link to this view</button>
-      <button type="button" id="bare">Hide the panels</button>
+      <label class="ck"><input type="checkbox" value="names"><span data-en="Names">名称</span></label>
+      <label class="ck"><input type="checkbox" value="traffic"><span data-en="Traffic and people">车流与行人</span></label>
+      <label class="ck"><input type="checkbox" value="kites"><span data-en="Kites">风筝</span></label>
+      <label class="ck"><input type="checkbox" value="fireworks"><span data-en="Fireworks, 20:00 to 21:00">烟花（20:00至21:00）</span></label>
+      <label class="ck"><input type="checkbox" value="trees"><span data-en="Trees">树木</span></label>
+      <label class="ck"><input type="checkbox" value="inferred"><span data-en="Inferred buildings">推断的建筑</span></label>
+      <label class="ck"><input type="checkbox" value="source"><span data-en="Colour by data source">按数据来源着色</span></label>
+      <p id="key" hidden><span class="k m"></span><span data-en="Mapped or hand-built">地图数据或手工建模</span><br><span class="k i"></span><span data-en="Inferred">推断</span></p>
+      <label class="sl" for="weather"><span data-en="Weather">天气</span><select id="weather"><option value="clear" data-en="Clear">晴</option><option value="cloudy" data-en="Cloudy">多云</option><option value="haze" data-en="Haze">雾霾</option><option value="rain" data-en="Rain">雨</option><option value="snow" data-en="Snow">雪</option></select></label>
+      <label class="sl" for="quality"><span data-en="Detail">画质</span><select id="quality"><option value="auto" data-en="Automatic">自动</option><option value="high" data-en="High">高</option><option value="medium" data-en="Medium">中</option><option value="low" data-en="Low">低</option></select></label>
+      <label class="ck" id="soundrow"><input type="checkbox" id="sound"><span data-en="Sound">声音</span></label>
+      <button type="button" id="link" data-en="Copy a link to this view">复制当前视角的链接</button>
+      <button type="button" id="bare" data-en="Hide the panels">隐藏面板</button>
       <p id="linked" role="status"></p>
     </div>
   </section>
-  <section id="about" class="panel" aria-label="About this model" hidden>
-    <div class="ph"><h2>About this model</h2><button type="button" class="x" aria-label="Close about">Close</button></div>
-    <div class="pb prose">
+  <section id="about" class="panel" aria-label="关于这个模型" data-en-label="About this model" hidden>
+    <div class="ph"><h2 data-en="About this model">关于这个模型</h2><button type="button" class="x" aria-label="关闭说明" data-en-label="Close about" data-en="Close">关闭</button></div>
+    <div class="pb prose" data-lang="zh">
+      <p>街道、河流、铁路、公园和建筑轮廓来自 OpenStreetMap，按真实比例制作，1个单位等于1米。市区场景约21×17公里。</p>
+      <h3>哪些是真实的，哪些是补充的</h3>
+      <p>OpenStreetMap 只收录了潍坊的一部分建筑。<span class="stat"></span>推断的建筑参照地图上的街区、用地类型和本地常见建筑样式，但并不对应真实的每一栋房子。大多数高度是估计值。点击任意建筑可以查看它属于哪一类，也可以打开“按数据来源着色”。</p>
+      <p>公交站、路名、电力线、变电站、加油站和盐田来自地图。街道设施、店铺招牌、海报、停放的车辆、货车、堆放的货物，以及厂站内的设备，都按规则摆放；人群、小吃摊和停放的飞机也是如此。地图上有名称的商店、银行和餐馆，名称会挂在最近的墙面上。招牌的样式是虚构的，公共雕塑的造型也是虚构的。</p>
+      <h3>地标</h3>
+      <p>地标为手工建模，造型参考照片和文字描述，大多建在地图轮廓上。寺庙内部、园林和电厂等没有详细平面图的地方，布局是推测的，卡片上会注明。</p>
+      <h3>滨海</h3>
+      <p>渤海之眼周围的海岸线、盐田、道路和风机来自地图。风机尺寸、厂房，以及风筝放飞场的确切位置和布局是估计的。</p>
+      <h3>光线</h3>
+      <p>太阳按4月20日（风筝会期间）潍坊的真实轨迹运行。天气和烟花只是视觉效果。声音由浏览器生成，不是在潍坊录制的。</p>
+      <h3>致谢</h3>
+      <p>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>，采用开放数据库许可（ODbL）。使用 three.js 绘制。</p>
+    </div>
+    <div class="pb prose" data-lang="en" lang="en" hidden>
       <p>Streets, rivers, railways, parks and footprints come from OpenStreetMap at true scale, 1 unit to 1 metre. The city scene covers about 21 by 17 km.</p>
       <h3>What is real and what is filled in</h3>
-      <p>OpenStreetMap has only part of Weifang’s buildings. <span id="stat"></span> Inferred buildings follow the mapped blocks, land use and local building types, but they are not surveys of real houses. Most heights are estimates. Click any building to see which kind it is, or turn on “Colour by data source”.</p>
+      <p>OpenStreetMap has only part of Weifang’s buildings. <span class="stat"></span> Inferred buildings follow the mapped blocks, land use and local building types, but they are not surveys of real houses. Most heights are estimates. Click any building to see which kind it is, or turn on “Colour by data source”.</p>
       <p>Bus stops, street names, power lines, substations, filling stations and salt pans are on the map. Street furniture, shop signs, posters, parked cars, lorries, stacked goods and the equipment on those sites are placed by rule. So are the crowds, the street-food stalls and the parked aircraft. Shops, banks and restaurants with a name on the map carry that name on the nearest wall. The boards themselves are invented, and so are the shapes of the public sculptures.</p>
       <h3>Landmarks</h3>
       <p>The landmarks were modelled by hand, with shapes judged from photographs and descriptions. Most stand on their mapped footprints. Where a site has no detailed plan, as inside the temples, the garden and the power station, the layout is a guess and its card says so.</p>
@@ -66,31 +82,32 @@
   </section>
   <aside id="card" class="panel" aria-live="polite" hidden>
     <div id="cardbody"></div>
-    <div class="cf"><button type="button" id="cardgo">Fly here</button><button type="button" id="cardx">Close</button></div>
+    <div class="cf"><button type="button" id="cardgo" data-en="Fly here">飞到这里</button><button type="button" id="cardx" data-en="Close">关闭</button></div>
   </aside>
 </div>
 
-<div id="corner"><canvas id="mini" width="200" height="160" aria-label="Overview map. Click to move there."></canvas><p id="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p></div>
+<div id="corner"><canvas id="mini" width="200" height="160" aria-label="全图。点击可前往该处。" data-en-label="Overview map. Click to move there."></canvas><p id="credit"><span data-en="Map data ©">地图数据 ©</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-en="OpenStreetMap contributors">OpenStreetMap 贡献者</a></p></div>
 
-<div id="pad" hidden aria-label="Movement">
-  <button type="button" value="w" class="u">Go</button><button type="button" value="a" class="l">Left</button><button type="button" value="d" class="r">Right</button><button type="button" value="s" class="d">Back</button><button type="button" value="e" class="up">Up</button><button type="button" value="q" class="dn">Down</button>
+<div id="pad" hidden aria-label="移动" data-en-label="Movement">
+  <button type="button" value="w" class="u" data-en="Go">前进</button><button type="button" value="a" class="l" data-en="Left">左移</button><button type="button" value="d" class="r" data-en="Right">右移</button><button type="button" value="s" class="d" data-en="Back">后退</button><button type="button" value="e" class="up" data-en="Up">上升</button><button type="button" value="q" class="dn" data-en="Down">下降</button>
 </div>
 
 <div id="dock">
   <p id="hint" role="status"></p>
-  <section id="rides" class="panel" aria-label="Rides" hidden><div class="ph"><h2>Ride along</h2><button type="button" id="leave" class="x" hidden>Leave the ride</button><button type="button" id="ridex" class="x" aria-label="Close rides">Close</button></div><div id="ridelist"></div></section>
+  <section id="rides" class="panel" aria-label="乘坐" data-en-label="Rides" hidden><div class="ph"><h2 data-en="Ride along">乘坐</h2><button type="button" id="leave" class="x" hidden data-en="Leave the ride">下车</button><button type="button" id="ridex" class="x" aria-label="关闭乘坐" data-en-label="Close rides" data-en="Close">关闭</button></div><div id="ridelist"></div></section>
   <div id="bar">
-    <div id="modes" class="seg" role="group" aria-label="Camera"><button type="button" value="orbit" aria-pressed="true">Orbit</button><button type="button" value="fly" aria-pressed="false">Fly</button><button type="button" value="tour" aria-pressed="false">Tour</button><button type="button" value="ride" aria-pressed="false" aria-expanded="false" aria-controls="rides">Ride</button></div>
-    <div id="clockrow"><button type="button" id="play" aria-pressed="false" aria-label="Run time forward"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 3.5v13l11-6.5z"/><path class="st" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button><input id="time" type="range" min="0" max="23.95" step="0.05" aria-label="Time of day"><output id="clock" for="time">16:40</output></div>
+    <div id="modes" class="seg" role="group" aria-label="视角" data-en-label="Camera"><button type="button" value="orbit" aria-pressed="true" data-en="Orbit">环绕</button><button type="button" value="fly" aria-pressed="false" data-en="Fly">飞行</button><button type="button" value="tour" aria-pressed="false" data-en="Tour">导览</button><button type="button" value="ride" aria-pressed="false" aria-expanded="false" aria-controls="rides" data-en="Ride">乘坐</button></div>
+    <div id="clockrow"><button type="button" id="play" aria-pressed="false" aria-label="播放时间"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 3.5v13l11-6.5z"/><path class="st" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></svg></button><input id="time" type="range" min="0" max="23.95" step="0.05" aria-label="时刻" data-en-label="Time of day"><output id="clock" for="time">16:40</output></div>
   </div>
 </div>
 
 <div id="tip" role="status" hidden></div>
-<button type="button" id="back">Show the panels</button>
+<button type="button" id="back" data-en="Show the panels">显示面板</button>
 
 <div id="load">
-  <div id="loadbox"><p class="big" lang="zh">潍坊</p><div id="loadbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadfill"></i></div><p id="loadmsg">Opening the map</p><button type="button" id="retry" hidden>Try again</button></div>
+  <div id="loadbox"><p class="big" lang="zh">潍坊</p><div id="loadbar" role="progressbar" aria-label="加载中" data-en-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadfill"></i></div><p id="loadmsg" data-en="Opening the map">正在打开地图</p><button type="button" id="retry" hidden data-en="Try again">重试</button></div>
 </div>
+<script type="module" src="js/i18n.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

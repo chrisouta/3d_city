@@ -1,4 +1,4 @@
-# Weifang in 3D (潍坊)
+# Weifang in 3D (潍坊三维城市)
 
 An interactive 3D model of Weifang, Shandong, for the web browser.
 
@@ -12,6 +12,9 @@ Or run it on your own computer, from this folder:
 
 Then open http://localhost:8000. The page needs WebGL 2 and an internet connection,
 because three.js and the fonts load from public CDNs.
+
+The interface is in Chinese by default. The English/中文 button at the top right switches it and remembers the
+choice. Add `?lang=en` to a link to open it in English: https://chrisouta.github.io/3d_city/?lang=en
 
 Add a landmark id to open it directly, for example `http://localhost:8000/#towers`. The ids are in
 `js/places.js`. When running locally, `#place=towers&t=19.3&q=high` also sets the hour and detail level.
@@ -52,7 +55,8 @@ Map data © OpenStreetMap contributors, Open Database License.
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
-| `js/places.js` | names, facts, sources, tour order |
+| `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |
+| `js/i18n.js` | language switch; Chinese is in `index.html`, English in its `data-en` attributes |
 | `js/coast.js` | shoreline, salt pans, wind farm and kite-flying ground |
 | `js/detail.js`, `js/yards.js`, `js/grass.js` | street furniture and shop signs; works yards and substations; grass and shrubs near the camera |
 | `js/rides.js`, `js/weather.js`, `js/smoke.js`, `js/birds.js`, `js/sound.js` | rides; rain, snow and fireworks; steam; flocks; generated sound |

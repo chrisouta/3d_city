@@ -6,6 +6,7 @@
   --zh: "Noto Serif SC", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
   --gap: 14px;
 }
+:root:lang(zh) { --body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; background: var(--deep); color: var(--ink); font: 500 16px/1.4 var(--body); -webkit-text-size-adjust: 100%; }
 button, input, select { font: inherit; color: inherit; }
@@ -33,6 +34,12 @@ a { color: var(--glaze); }
 .ar.wt { color: #cdeef0; }
 .lb.pin { background: var(--verm); color: #fff; border-bottom-color: var(--gold); } .lb.pin .en { color: #ffe3d2; }
 .bn .zh { font-size: 13px; color: #fff; text-shadow: 0 0 3px #0a1a1c, 0 0 6px #0a1a1c; }
+
+:root:lang(zh) :is(#labels, #list) .en { display: none; }       /* English names stay on the cards */
+:root:lang(zh) :is(.prose p, #cardbody .txt) { line-height: 1.65; font-size: 15px; }
+:root:lang(zh) :is(#list, #found) button { padding-block: 9px 10px; }
+:root:lang(zh) #found .en { font-size: 13px; }
+:root:lang(zh) dl > div { grid-template-columns: 110px 1fr; }
 
 /* frame */
 #left { position: fixed; left: var(--gap); top: var(--gap); bottom: var(--gap); width: 250px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; pointer-events: none; }
@@ -181,5 +188,6 @@ dd { line-height: 1.3; font-weight: 700; }
   .lb .en { display: none; }
 }
 @media (max-width: 400px) { #tools button { padding: 0 9px; } #sign p { display: none; } }
+@media (max-width: 374px) { #sign h1 { font-size: 28px; } #tools button { padding: 0 6px; font-size: 14px; } }
 @media (max-height: 560px) and (min-width: 860px) { #corner { width: 150px; } #right { bottom: 190px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

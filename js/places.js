@@ -1,10 +1,10 @@
-// Places with cards. pos = [x, label height, z] in metres; view = camera distance, compass bearing
+// Places with cards; places-zh.js holds the Chinese text. pos = [x, label height, z] in metres; view = camera distance, compass bearing
 // of the camera seen from the target, elevation angle, target height.
 // Fact status: 'src' read on the linked page, 'rep' seen only in search excerpts, 'map' measured from
 // OpenStreetMap, 'est' judged from photographs.
 const W = 'https://en.wikipedia.org/wiki/', HIGH = ['Weifang high-rise list (sohu.com)', 'https://www.sohu.com/a/283397034_120026861'], IF = ['ifeng.com Shandong', 'http://sd.ifeng.com/c/7ryg3C0FTho'], GATE = ['Gates of old Weifang (sohu.com)', 'https://www.sohu.com/a/296587379_99969214'], OSM = ['OpenStreetMap', 'https://www.openstreetmap.org/copyright'], PIX = ['Photographs on Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Weifang'];
 
-export const GROUPS = [['kite', 'Kites'], ['old', 'Old walled town'], ['river', 'Riverside towers'], ['east', 'New centre'], ['park', 'Fuhua district'], ['works', 'Works and airport'], ['out', 'Edges of the city'], ['sea', 'Binhai coast']];
+export const GROUPS = [['kite', 'Kites', '风筝'], ['old', 'Old walled town', '老城'], ['river', 'Riverside towers', '白浪河畔'], ['east', 'New centre', '新城中心'], ['park', 'Fuhua district', '富华片区'], ['works', 'Works and airport', '工厂与机场'], ['out', 'Edges of the city', '城区周边'], ['sea', 'Binhai coast', '滨海']];
 
 export const PLACES = [
   { id: 'museum', g: 'kite', zh: '潍坊世界风筝博物馆', en: 'World Kite Museum', pos: [-1407, 26, 420], view: { d: 165, az: 338, el: 24, ty: 8 }, t: 9.2, r: 1,
