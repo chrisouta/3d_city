@@ -172,6 +172,16 @@ export function buildLandmarks(group, facade) {
     m.extrude(Q(0, 12, 0, 3.6), 19.2, 23.6, S.paint, W, flat); m.extrude(Q(.3, 8, -.14, .2), 19.6, 23.2, S.paint, lin('#20262a')); for (let i = 0; i < 12; i++) for (let k = 0; k < 6; k++) m.extrude(Q(.42 + i * .62, 1.02 + i * .62, -.2, .1), 19.72 + k * .57, 20.27 + k * .57, S.paint, lin(['#8a2b2c', '#2c4a33', '#5b2a2b', '#33383a', '#a33a35', '#24382b'][(i * 7 + k * 5 + (i * k) % 4) % 6]));
     const R = Math.atan2(-.99, .141), at = (u, d) => P(u, d); let t = at(10, -.2); sign('金融是现代', t[0], 21.8, t[1], .72, R, '#1c1c1c', { flat: true }); sign('经济的核心', t[0], 20.5, t[1], .72, R, '#1c1c1c', { flat: true }); t = at(6, .4); sign('中国人民银行', t[0], 24.2, t[1], 1.7, R, '#d0231c');
   });
+  // low stone building with a rooftop billboard opposite the kite museum, from two photographs taken on the square
+  add('cityrooms', m => {
+    const B = lin('#b9a08c'), P = lin('#c7b09c'), G = lin('#355f86'), D = lin('#33454c'), X = -1277, Z = 314, w = 5.5, flat = { roof: S.flat, roofCol: c.grey };
+    m.box(X + 9, 0, Z + 22, 18, 13.9, 44, 0, S.stone, B, { seed: .5, parapet: .5, ...flat }); m.box(X + 8, 0, Z - 5, 14, 9.6, 10, 0, S.stone, B, { seed: .5, parapet: .4, ...flat });
+    for (let i = 0; i <= 8; i++) m.box(X - .15, 0, Z + i * w, .7, 13.9, .9, 0, S.stone, P); for (let i = 0; i < 8; i++) { const z = Z + (i + .5) * w; for (const u of [-1.15, 1.15]) m.box(X, 10.9, z + u, .24, 1.6, 1.8, 0, S.curtain, D, { seed: .4 }); m.box(X, 4.6, z, .24, 4.6, 4, 0, S.curtain, G, { seed: .4, H: 200 }); m.box(X, .5, z, .24, 3, 4, 0, S.curtain, D, { seed: .2 }); }
+    for (const z of [Z - 7.4, Z - 2.6]) for (const y of [.5, 4.6]) m.box(X + 1, y, z, .24, 3, 3.6, 0, S.curtain, D, { seed: .3 });
+    m.box(X - .35, 9.5, Z + 22, .3, 1.1, 27, 0, S.paint, lin('#8f9896')); m.box(X - 1.4, 3.7, Z + 22, 3, .25, 44, 0, S.paint, lin('#8fa3a3'));
+    m.box(X + .6, 14.3, Z + 22, .5, 4, 44, 0, S.paint, lin('#e9c6a4')); m.box(X + .3, 14.3, Z + 37.5, .2, 4, 12.6, 0, S.paint, lin('#c98a5e')); for (let i = 0; i <= 11; i++) m.tube([X + .9, 14, Z + i * 4], [X + 3.4, 14, Z + i * 4], .08, c.steel, S.paint, 4), m.tube([X + 3.4, 14, Z + i * 4], [X + .9, 18, Z + i * 4], .08, c.steel, S.paint, 4);
+    m.box(X + .4, 10, Z - 4.9, .5, 4.2, 9.2, 0, S.paint, lin('#c92f4c')); sign('城市客房', X + .1, 12.1, Z - 4.9, 2, -Math.PI / 2, '#ffffff', { flat: true }); sign('潍坊·唯芳', X + .3, 16.3, Z + 20, 2.3, -Math.PI / 2, '#2a2320', { flat: true });
+  });
   // ---------------------------------------------------------------- Century Global Centre: twin glass drums, helipads, steel crown to 168 m
   add('global', m => {
     const pts = [[1510, -356], [1511, -302.3]], g = lin('#5f8a9c'), f = lin('#aebfc6'); m.box(1512, 0, -329, 46, 22, 76, 0, S.retail, c.cream, { seed: .5, roof: S.flat, parapet: 1 });
