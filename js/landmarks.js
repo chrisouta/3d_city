@@ -189,6 +189,19 @@ export function buildLandmarks(group, facade) {
       for (let f = 1; f * 3.05 + 1.6 < h; f++) { const y = f * 3.05 + .4; m.box(a - .16, y, z, .3, 1.35, 1.7, 0, S.curtain, G, { seed: .5 }); for (const s of [-1, 1]) { m.box(a - .5, y - .5, z + s * (w / 2 - 1.3), 1.1, 1, 2.4, 0, S.paint, B); m.box(a - .3, y + .5, z + s * (w / 2 - 1.3), .6, 1.4, 2.2, 0, S.curtain, G, { seed: .7 }); } } });
     for (const [x0, x1, z0, z1] of [[-1526, -1515.2, -29, -2.9], [-1522.6, -1513.2, 47, 62.1]]) m.box((x0 + x1) / 2, 0, (z0 + z1) / 2, x1 - x0, 19.4, z1 - z0, 0, S.walkup, B, { seed: .6, roof: S.flat, roofCol: c.grey });
   });
+  // clipped shrubs, slatted planters and stepping slabs on the east bank at Taihua, the foreground of two river photographs
+  add('rivergarden', m => {
+    const E = [[-184, -1798.6], [-170, -1795.6], [-160, -1793.4], [-150, -1790.2], [-140, -1787.6], [-130, -1783.8], [-114, -1779.6]], ed = z => { let i = 0; while (i < E.length - 2 && E[i + 1][0] < z) i++; const a = E[i], b = E[i + 1]; return a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0]); };
+    const soil = lin('#4a4032'), col = ['#33422a', '#3d4c2c', '#2f3d29', '#57522e', '#6a4028', '#45502c'], slab = lin('#b9b2a4'), wd = lin('#3b2b22'), tw = lin('#5d4a3c'), dk = lin('#23282a');
+    for (let z = -183; z < -115; z += 4) { const a = ed(z), b = ed(z + 4); m.extrude([[a + 1.1, z], [a + 11, z], [b + 11, z + 4.02], [b + 1.1, z + 4.02]], 0, .14, S.matte, soil, { roof: S.matte, roofCol: soil }); }
+    for (let z = -182, i = 0; z < -116; z += 1.05, i++) m.box(ed(z) + 6.6 + Math.sin(z * .16) * .9, .1, z, 2.1, .12, .72, .3 * Math.cos(z * .16), S.stone, slab);
+    for (let z = -181.5, i = 0; z < -116; z += 1.75, i++) for (const [o, j] of [[2.3, 0], [4.2, 1], [9.3, 2]]) { const h = hash(z, o), q = hash(o, z + 3); if (h < .16) continue; const r = .55 + q * .75, x = ed(z) + o + (h - .5) * .9, zz = z + (q - .5) * .9; if ((i + j * 2) % 7 === 3) {
+      for (let y = 0; y < 5; y++) for (const v of [-1, 1]) { m.box(x + v * .62, .16 + y * .27, zz, .1, .13, 1.34, 0, S.wood, wd); m.box(x, .16 + y * .27, zz + v * .62, 1.34, .13, .1, 0, S.wood, wd); } for (let n = 0; n < 7; n++) { const a = n * .9 + h * 6, l = .5 + hash(n, z) * .8; m.tube([x, .9, zz], [x + Math.cos(a) * l, 2 + hash(z, n) * 1.3, zz + Math.sin(a) * l], .035, tw, S.paint, 3, .012); } }
+      else m.ball(x, .1 + r * .72, zz, r, lin(col[Math.floor(h * 60) % 6]), S.hedge, 10, 6, .88); }
+    // fish-shaped lamps and a dark post row along the water
+    for (const z of [-176, -158, -140, -122]) { const x = ed(z) + 11.6; m.tube([x, 0, z], [x, 3.6, z], .06, dk, S.paint, 5); m.ball(x, 3.8, z, .5, dk, S.paint, 10, 6, .5); m.tri3([x, 3.8, z + .4], [x, 4.15, z + .95], [x, 3.45, z + .95], dk, S.paint); m.tri3([x, 3.8, z + .4], [x, 3.45, z + .95], [x, 4.15, z + .95], dk, S.paint); }
+    for (let z = -182; z < -116; z += 3) m.box(ed(z) + 1.2, 0, z, .14, .75, .14, 0, S.paint, dk);
+  });
   // ---------------------------------------------------------------- Century Global Centre: twin glass drums, helipads, steel crown to 168 m
   add('global', m => {
     const pts = [[1510, -356], [1511, -302.3]], g = lin('#5f8a9c'), f = lin('#aebfc6'); m.box(1512, 0, -329, 46, 22, 76, 0, S.retail, c.cream, { seed: .5, roof: S.flat, parapet: 1 });

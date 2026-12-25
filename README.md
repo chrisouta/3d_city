@@ -37,7 +37,7 @@ fireworks, detail level and a button that copies a link to the current view.
 - Most trees stand where a canopy height map shows a crown. Roof, field, salt pan and ground colours come from
   satellite photos of May 2026. The same photos show which open ground is paved, and 42 school running tracks.
 - The 48 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
-  Along the Bailang River, at the station square and on People's Square, the camera position of real photographs was
+  Along the Bailang River, at the station square, on Kite Square and on People's Square, the camera position of real photographs was
   worked out first, and heights and positions of the buildings were then measured in the picture.
   Layouts inside the temples, the People's Park garden and the power station are guesses, and the
   cards say so.
