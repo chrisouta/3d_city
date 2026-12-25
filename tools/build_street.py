@@ -171,6 +171,15 @@ def main(raw, data):
             for l in lines(LineString(pp.exterior.coords)):
                 if l.length > 6: hedges.append(['fence', 3] + [q(v) for k in l.coords for v in k])
     print('hedges', len(hedges))
+    # white and green railings down the middle of undivided main streets, open at junctions
+    mt = STRtree([w['ls'] for w in major]); rails = 0
+    for w in major:
+        c = w['ls'].centroid
+        if w['one'] or w['w'] < 10 or w['h'] not in ('primary', 'secondary', 'tertiary', 'trunk') or math.hypot(c.x, c.y) > 5200 or w['ls'].length < 30: continue
+        cut = [major[i]['ls'].buffer(major[i]['w'] / 2 + 15, quad_segs=2) for i in mt.query(w['ls']) if major[i]['nm'] != w['nm'] and major[i]['ls'].intersects(w['ls'])]
+        for l in lines(w['ls'].simplify(.3).difference(unary_union(cut)) if cut else w['ls'].simplify(.3)):
+            if l.length > 24: hedges.append(['fence', 4] + [q(v) for k in l.coords for v in k]); rails += l.length
+    print('street railings', round(rails), 'm')
 
     # ---------------------------------------------------------------- compounds: walls with railings, gates where a lane crosses, exercise corners
     small = [w for w in ways if w['h'] in ROAD_W]; st = STRtree([w['ls'] for w in small]); fence, gates = [], []

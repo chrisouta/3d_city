@@ -177,8 +177,11 @@ function gantry(m, q, x, z, a, text, i, j) {        // overhead direction board:
 }
 
 const HEDGE = ['#4d7431', '#577f38', '#7a5a3a'].map(lin), FC = [lin('#c9b392'), lin('#d8d2c4'), lin('#b8b4aa')];
+const RAILW = lin('#e6e8e6'), RAILG = lin('#2f8f5a');
 function fence(m, f) {                              // plinth, piers and railings round a compound
-  const [k, ax, az, bx, bz, u0] = f, w = new Wall([ax, az], [bx, bz], u0), c = FC[k]; if (k === 3) { w.box(m, -.1, w.L + .1, 0, .72, -.42, .42, HEDGE[Math.floor(hash(ax, bz) * 3)], S.hedge, { cs: HEDGE[1], ss: S.hedge, bot: 0 }); return; } if (k === 2) { w.box(m, 0, w.L, 0, 2.2, -.12, .12, c, S.matte); w.box(m, 0, w.L, 2.2, 2.32, -.18, .18, C.tile, S.matte); return; }
+  const [k, ax, az, bx, bz, u0] = f, w = new Wall([ax, az], [bx, bz], u0), c = FC[k]; if (k === 4) {   // street railing: white frame, white and green bars, a weighted foot every three metres
+    const n = Math.max(1, Math.round(w.L / 3)); for (const [d, col, o] of [[0, RAILW, 0], [.03, RAILG, .5]]) m.quad(w.at(w.L, .16, d), w.at(0, .16, d), w.at(0, 1.02, d), w.at(w.L, 1.02, d), col, S.rail, .5, [o, 0, w.L + o, 0, w.L + o, .95, o, .95]); for (const y of [.14, .98]) w.box(m, 0, w.L, y, y + .06, -.03, .03, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .05, u + .05, 0, 1.16, -.05, .05, RAILW, S.paint); w.box(m, u - .13, u + .13, 0, .1, -.24, .24, C.conc, S.matte); } return; }
+  if (k === 3) { w.box(m, -.1, w.L + .1, 0, .72, -.42, .42, HEDGE[Math.floor(hash(ax, bz) * 3)], S.hedge, { cs: HEDGE[1], ss: S.hedge, bot: 0 }); return; } if (k === 2) { w.box(m, 0, w.L, 0, 2.2, -.12, .12, c, S.matte); w.box(m, 0, w.L, 2.2, 2.32, -.18, .18, C.tile, S.matte); return; }
   w.box(m, 0, w.L, 0, .5, -.12, .12, c, k ? S.matte : S.brick, { bot: 0 }); m.quad(w.at(w.L, .5, 0), w.at(0, .5, 0), w.at(0, 1.95, 0), w.at(w.L, 1.95, 0), C.dark, S.rail, .5, [0, -.5, w.L, -.5, w.L, .95, 0, .95]); for (let u = 0; u < w.L; u += 6) { w.box(m, u, u + .42, 0, 2.15, -.21, .21, c, k ? S.matte : S.brick, { bot: 0 }); w.box(m, u - .06, u + .48, 2.15, 2.27, -.27, .27, C.conc, S.matte, { bot: 0 }); }
 }
 function gate(m, q, r, text) {                      // gatehouse, lift barrier and a stone with the compound's name

@@ -43,7 +43,7 @@ NAMED = {
  '世界之窗商务大厦': (70, 'e'), '晟景商务大厦': (62, 'e'), '创富商务大厦': (66, 'e'), '潍坊电力大厦': (58, 'e'), '潍坊邮电大厦': (72, 'e'),
  '泰恒大厦': (52, 'e'), '亚星大厦': (64, 'e'), '吉祥大厦': (54, 'e'), '东盛大厦': (56, 'e'), '齐润大厦': (58, 'e'), '天翔大厦': (54, 'e'),
  '沈潍大厦': (62, 'e'), '联运大厦': (50, 'e'), '化建大厦': (54, 'e'), '金利大厦': (48, 'e'), '中国人寿大厦': (64, 'e'), '金宇国际商务广场': (88, 'e'),
- '泰华·领域': (92, 'e'), '摩尔公寓': (70, 'e'), '谷德广场': (24, 'e'), '吾悦广场(潍坊店)': (26, 'e'), '新辰天地购物中心': (24, 'e'), '大润发(奎文店)': (18, 'e'),
+ '泰华·领域': (92, 'e'), '摩尔公寓': (108, 'e'), '谷德广场': (24, 'e'), '吾悦广场(潍坊店)': (26, 'e'), '新辰天地购物中心': (24, 'e'), '大润发(奎文店)': (18, 'e'),
  '潍坊商品城南区': (14, 'e'), '潍坊商品城北区': (14, 'e'), '鲁伟商务中心': (60, 'e'), '圣邦东领道': (64, 'e'), '潍坊学院图书馆': (28, 'e'),
  '广电数码广场': (22, 'e'), '水上皇宫酒店': (22, 'e'), '庆鹏国际': (60, 'e'), '潍坊市体育馆': (24, 'e'), '体育馆': (20, 'e'),
  '潍坊东站站房': (24, 'e'), '泰华城(坊子店)': (22, 'e')}
@@ -51,7 +51,8 @@ for c in 'CDEF': NAMED['泰华城水印公寓%s座' % c] = (84, 'e')
 HISTORIC = ('关帝庙', '文昌阁', '戏台', '城隍庙', '万印楼', '郑板桥', '齐民要术馆', '旧址', '故居', '五道庙', '古玩城入口', '红木城入口', '玉清宫',
             '集文斋', '美术馆', '小洋楼', '全国书画名家展示馆', '杨家埠风筝博物馆', '潍坊文化产权交易中心')
 # OSM ids modelled by hand in js/landmarks.js, or not really buildings
-SKIP = {427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
+SKIP = {801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
+        427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
         1121252852, 1237990859, 1237990860, 1237990861, 1115422419, 442375057, 801946107, 801672621, 925019743, 469020359, 869127112, 869127113, 983653457, 1125396327,
         # second set, js/landmarks2.js
@@ -195,6 +196,7 @@ def build(raw, bbox, origin, out, seed, city):
         elif le in ('park', 'garden') or lu in ('grass', 'cemetery', 'flowerbed', 'religious') or na == 'scrub': area['park'].append(rec)
         elif le == 'pitch' or le == 'schoolyard': area['pitch'].append(rec)
         elif le == 'track': area['track'].append(rec)
+        elif am == 'parking' and t.get('parking') == 'underground': pass
         elif am == 'parking' or t.get('amenity') == 'parking_space': area['parking'].append(rec)
         elif am in ('school', 'kindergarten', 'college', 'university'): area['school'].append(rec)
         elif am in ('hospital',): area['hospital'].append(rec)
@@ -396,6 +398,9 @@ def build(raw, bbox, origin, out, seed, city):
             if city and 2560 < c.x < 3080 and 565 < c.y < 715: style, ht = 'plain', 7      # raised walkways of the culture centre
             if city and -2965 < c.x < -2775 and 1060 < c.y < 1165: style, ht = 'plain', 4.2      # low arcades on the station square
             if city and -2480 < c.x < -2140 and -890 < c.y < -585: style, ht = 'historic', min(ht, 9.5)   # rebuilt old quarter round Shihu Garden
+            if city:      # office towers south of the Rainbow Bridge, measured in a photograph
+                for x_, z_, h_ in ((-1422, 694, 119), (-1371, 694, 116), (-1392, 752, 126)):
+                    if math.hypot(c.x - x_, c.y - z_) < 11: style, ht = 'office', h_; print('measured', round(c.x), round(c.y), h_)
             stats[style, src] += 1
             ring = [list(pp.exterior.coords)[:-1]] + [list(i.coords)[:-1] for i in pp.interiors if Polygon(i).area > 25]
             # exterior counter-clockwise as seen from above in (x, z), holes reversed
@@ -409,11 +414,15 @@ def build(raw, bbox, origin, out, seed, city):
         if z in ('industrial', 'commercial', 'retail', 'school', 'hospital'): return False
         if z == 'residential': return any('村' in zres[i][1] or '庄' in zres[i][1] or red or math.hypot(c.x, c.y) > 5500 for i in zt.query(c) if zres[i][0].contains(c))
         return True
-    PRECINCTS = [box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385), box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
+    PRECINCTS = [box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385), Polygon([(-1950, -505), (-1895, -505), (-1895, -330), (-1890, -200), (-1840, -100), (-1800, -20), (-2045, -20), (-1996, -200), (-1966, -340)]), box(-2175, -385, -2005, -178), box(-1818, -465, -1737, -256), box(-1702, -56, -1664, -20), box(-1625, -30, -1575, 20), box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
                  box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700), box(-2490, -900, -2120, -570), box(2600, 185, 2925, 470), Point(-1455, 222).buffer(90)] if city else []
     keep_ = PRECINCTS + [p for k in ('themepark', 'pitch', 'track', 'plaza', 'salt') for r_ in area[k] for p in polys(r_[0])] + [p for p in polys(clear)]
     photo = atlas.Photo(os.path.dirname(raw.rstrip('/'))) if city and os.path.exists(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'photo.jpg')) else None
     aboxes, aouts, ashapes = atlas.place(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'city.json' if city else 'binhai.json'), C.ext, bpolys, asphalt, railbed, water, keep_, zone_at, village_at, photo)
+    if city:      # heights measured in photographs from the river: (x, z) -> metres, style
+        for k, b in enumerate(aouts):
+            for (x_, z_), (st_, h_) in {(-2284, 224): ("tower", 100), (-2335, 174): ("office", 84), (-1560, -15): ("walkup", 24), (-1558, 56): ("walkup", 26), (-1647, 7): ("walkup", 21)}.items():
+                if b[2].buffer(3).contains(Point(x_, z_)) or math.hypot(sum(p[0] for p in b[2].exterior.coords[:-1]) / (len(b[2].exterior.coords) - 1) - x_, sum(p[1] for p in b[2].exterior.coords[:-1]) / (len(b[2].exterior.coords) - 1) - z_) < 4: print('measured', k, b[0], b[1], '->', h_); aouts[k] = (st_, h_) + tuple(b[2:])
     built = atlas.Grid(os.path.dirname(raw.rstrip('/'))) if city and aboxes else None; nosm = len(bpolys); bpolys = bpolys + ashapes
     btree = STRtree(bpolys) if bpolys else None
 
@@ -435,7 +444,7 @@ def build(raw, bbox, origin, out, seed, city):
     if city:   # the old quarter is tagged as a theme park; it gets houses, not rides
         themeU = make(themeU.difference(box(-2490, -900, -2120, -570))); block_out = make(unary_union([roads_all, water.buffer(9), parkU, woodU, pitchU.buffer(4), trackU.buffer(3), plazaU, railU, closedU, themeU, bU, saltU]))
     if city:   # keep hand-modelled precincts clear
-        block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385),
+        block_out = make(unary_union([block_out, box(-2322, -824, -2224, -734), box(-2362, -905, -2288, -822), box(2560, 440, 3110, 900), box(2356, -985, 2815, -540), box(2440, -540, 2625, -385), Polygon([(-1950, -505), (-1895, -505), (-1895, -330), (-1890, -200), (-1840, -100), (-1800, -20), (-2045, -20), (-1996, -200), (-1966, -340)]), box(-2175, -385, -2005, -178), box(-1818, -465, -1737, -256), box(-1702, -56, -1664, -20), box(-1625, -30, -1575, 20),
                                       box(-1500, 370, -1330, 460), box(-1830, -780, -1690, -660), box(2590, -110, 2920, 175), box(-3110, 1080, -2780, 1470),
                                       box(-5760, -2590, -5290, -2200), box(-1790, -130, -1670, -30), box(7900, -5900, 8250, -5450), box(-1960, -790, -1860, -700)]))
     bo = atlas.tiled(block_out, C.ext.buffer(500), 300); bot = STRtree(bo)
@@ -610,6 +619,9 @@ def build(raw, bbox, origin, out, seed, city):
                 elif lum > .32: k = rows(pp.buffer(-3), a, 48, 12, 17.4, 17, 9, 'walkup', keep=.96); cnt['walkup'] += k
                 elif pp.intersection(bright).area > .5 * pp.area: k = rows(pp.buffer(-3), a, 42, 19, 10.4, 15, 9, 'shed', jitter=1.6, keep=.95); cnt['workshop'] += k
                 elif zone_at(c) in (None, '') and pp.area > 6000 and math.hypot(c.x, c.y) > 4500: k = rows(pp.buffer(-2), a, 13, 6.2, 3.4, 8.8, 1.6, 'village', keep=.9); cnt['village'] += k
+        # small guessed houses do not stand on bare building land or concrete, which are very bright in the photograph
+        def glare(b): return pic[min(max(int((b[2] - m_['z0']) / 10), 0), m_['h'] - 1), min(max(int((b[1] - m_['x0']) / 10), 0), m_['w'] - 1)][0] > (204 if math.hypot(b[1], b[2]) < 4500 else 224)
+        ok = [b[0] != 'village' or not glare(b) for b in infill]; print('houses on bright ground dropped', ok.count(False)); infill = [b for b, k in zip(infill, ok) if k]; taken = [b for b, k in zip(taken, ok) if k]
         print('newer blocks seen in 2026', cnt, 'area', round(fresh.area / 1e6, 2), 'km2')
 
     # ---------------------------------------------------------------- vegetation

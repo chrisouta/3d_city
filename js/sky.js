@@ -10,7 +10,7 @@ export function sunAt(t) {          // t in hours -> unit vector (x east, y up, 
 
 const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure
   [-18, '#040814', '#101a30', '#ff9a5a', 0, .30, 1.18], [-9, '#0a1836', '#25304f', '#ff9a5a', 0, .36, 1.12], [-4, '#1b3564', '#7c6a80', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
-  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#3b70ad', '#bcc3c4', '#ffd9ae', 2.9, .82, .78], [35, '#2f66aa', '#b3c1ca', '#fff0da', 3.6, .9, .72], [70, '#2b60a6', '#b0c0cc', '#fff6e8', 3.8, .92, .7]
+  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#3b70ad', '#bcc3c4', '#ffd9ae', 3.4, .73, .78], [35, '#2f66aa', '#b3c1ca', '#fff0da', 4.2, .78, .72], [70, '#2b60a6', '#b0c0cc', '#fff6e8', 4.4, .80, .7]
 ].map(r => [r[0], new THREE.Color(r[1]), new THREE.Color(r[2]), new THREE.Color(r[3]), r[4], r[5], r[6]]);
 
 export function palette(el) {

@@ -70,7 +70,7 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
 }
 
 export function waterMaterial(coast) {
-  const m = new THREE.MeshStandardMaterial({ color: '#2f4338', roughness: .07, metalness: .0, envMapIntensity: 1.15 });
+  const m = new THREE.MeshStandardMaterial({ color: '#2c403c', roughness: .06, metalness: .0, envMapIntensity: 1.15 });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, { uCity: { value: coast ? .18 : 1 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -80,10 +80,10 @@ export function waterMaterial(coast) {
       float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
       vec3 waves(vec2 p, float px){      // slope of fourteen crossing wave trains, 9 m down to 20 cm long, plus the slope that is too small to draw
         vec2 g=vec2(0.), w=p+2.2*(vec2(ns(p*.06+uTime*.02),ns(p*.06+21.-uTime*.02))-.5); float L=9., lost=0., gust=.45+1.1*ns(p*.017+uTime*.03);
-        for(int i=0;i<14;i++){ float n=float(i), a=.7+1.35*sin(n*2.41+.8), k=6.2832/L, s=(i<4?.026:.050)*gust, see=1.-smoothstep(.22,.55,px/L); vec2 D=vec2(cos(a),sin(a)); g+=D*cos(dot(D,w)*k+uTime*sqrt(9.8*k)*.8+n*1.9)*s*see; lost+=s*s*(1.-see*see); w+=D.yx*vec2(-1.,1.)*sin(dot(D,w)*k*.37+n)*L*.10; L*=.745; }
+        for(int i=0;i<14;i++){ float n=float(i), a=.7+1.35*sin(n*2.41+.8), k=6.2832/L, s=(i<4?.026:.062)*gust, see=1.-smoothstep(.22,.55,px/L); vec2 D=vec2(cos(a),sin(a)); g+=D*cos(dot(D,w)*k+uTime*sqrt(9.8*k)*.8+n*1.9)*s*see; lost+=s*s*(1.-see*see); w+=D.yx*vec2(-1.,1.)*sin(dot(D,w)*k*.37+n)*L*.10; L*=.745; }
         return vec3(g,lost); }`)
       .replace('#include <normal_fragment_maps>', `vec3 wR; { vec2 p=vW.xz; vec3 q=waves(p,max(length(dFdx(p)),length(dFdy(p)))); vec3 n=normalize(vec3(-q.x,1.,-q.y)); roughnessFactor=sqrt(roughnessFactor*roughnessFactor+q.z*3.2); wR=reflect(normalize(vW-cameraPosition),n); normal=normalize((viewMatrix*vec4(n,0.)).xyz); }`)
-      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n reflectedLight.indirectSpecular*=mix(mix(.68,.42,uCity),1.,smoothstep(.03,.26,wR.y)); // banks, trees and houses stand in front of the pale horizon`)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n reflectedLight.indirectSpecular*=mix(mix(.68,.50,uCity),1.,smoothstep(.03,.26,wR.y))*mix(vec3(.80,.97,1.20),vec3(1.),uNight); // banks, trees and houses stand in front of the pale horizon`)
       .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=.75+.5*ns(vW.xz*.012);')
       // long wavering reflections of lit windows and lamps, radiating towards the viewer
       .replace('#include <emissivemap_fragment>', `if(uNight>.02){ vec3 v=vW-cameraPosition; float D=length(v); float a=atan(v.z,v.x)*95.+(ns(vW.xz*.35+uTime*.5)-.5)*1.1; float i=floor(a), f=fract(a)-.5, r=h1(vec2(i,3.)), q=h1(vec2(i,11.)); float g=pow(1.-abs(v.y)/D,2.5), w=smoothstep(.38,.8,ns(vW.xz*vec2(.55)+vec2(uTime*.5,uTime*.3))); vec3 c=q>.95?vec3(1.,.2,.12):q>.78?vec3(.6,.72,1.):vec3(1.,.62,.30); totalEmissiveRadiance+=c*exp(-f*f*16.)*step(.5,r)*(.15+.85*w)*g*uNight*uCity*(.05+.22*r*q)*smoothstep(4000.,300.,D); }`);

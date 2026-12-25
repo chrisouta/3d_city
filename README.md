@@ -30,13 +30,15 @@ fireworks, detail level and a button that copies a link to the current view.
 - About 32,000 more building outlines were traced from satellite photos (GlobalBuildingAtlas). They are squared
   up here, and villages that ran together are split into houses. Place and size are close to the truth, while
   windows, balconies and roof shapes follow the building type.
-- About 19,400 buildings are inferred. They stand only where photos from 2026 show something built and no outline exists.
+- About 19,200 buildings are inferred. They stand only where photos from 2026 show something built and no outline exists.
   "Colour by data source" in Layers shows which building is which.
 - Most heights are estimates, corrected with the length of shadows in a photo of January 2026. A building can be
   off by a few metres, a tall one by more than ten.
 - Most trees stand where a canopy height map shows a crown. Roof, field, salt pan and ground colours come from
   satellite photos of May 2026. The same photos show which open ground is paved, and 42 school running tracks.
 - The 48 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
+  Along the Bailang River, at the station square and on People's Square, the camera position of real photographs was
+  worked out first, and heights and positions of the buildings were then measured in the picture.
   Layouts inside the temples, the People's Park garden and the power station are guesses, and the
   cards say so.
 - Placed by rule or invented: street furniture, shop signs, posters, parked cars and aircraft, works

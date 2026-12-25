@@ -134,6 +134,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
   else if(st==8) gEm+=base*vec3(1.,.7,.4)*uNight*.22*(1.-uLate*.7);
   else if(st==21) gEm+=base*vec3(1.,.74,.46)*uNight*.09*(1.-uLate*.7);
   if(st>=20&&st!=33&&st!=39&&st!=47) gEm+=base*vec3(1.,.72,.45)*uNight*.022;
+  if(vNw.y>.9&&vW.y<.32&&(st==22||st==30||st==31||st==32||st==41)) gEm+=base*vec3(1.,.66,.38)*uNight*(.16+.26*ns(vW.xz*.045))*(1.-uLate*.5);     // paving under the street lamps
   base=mix(base,uSrc*(.35+.65*dot(base,vec3(.33))),uTint*.86);
   if(uWet>0.){ base*=1.-.2*uWet; gRo*=1.-.4*uWet; }
   if(uSnow>0.&&st!=33){ float up=smoothstep(.5,.85,vNw.y)*uSnow*(.72+.28*ns(vW.xz*.6)); base=mix(base,vec3(.78,.82,.88),up); gGl*=1.-up; gRo=mix(gRo,.95,up); }
@@ -156,7 +157,7 @@ export function facadeMaterial(source = '#d9c79a', o = {}) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + BODY)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(gRo,.09,gGl);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(gMe,.72,gGl); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*2.6+.12,gGl);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(gMe,.72,gGl); diffuseColor.rgb=mix(diffuseColor.rgb,(diffuseColor.rgb*2.6+.12)*mix(vec3(.72,.94,1.19),vec3(1.),uNight),gGl);')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gEm;');
   };
   m.customProgramCacheKey = () => 'facade';
