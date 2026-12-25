@@ -9,7 +9,7 @@ export function sunAt(t) {          // t in hours -> unit vector (x east, y up, 
 }
 
 const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure
-  [-18, '#040814', '#101a30', '#ff9a5a', 0, .30, 1.18], [-9, '#0a1836', '#25304f', '#ff9a5a', 0, .36, 1.12], [-4, '#1b3564', '#7c6a80', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
+  [-18, '#0a0e18', '#393334', '#ff9a5a', 0, .30, 1.18], [-9, '#101a30', '#413d44', '#ff9a5a', 0, .36, 1.12], [-4, '#23385a', '#80727a', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
   [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#3b70ad', '#bcc3c4', '#ffd9ae', 3.4, .73, .78], [35, '#2f66aa', '#b3c1ca', '#fff0da', 4.2, .78, .72], [70, '#2b60a6', '#b0c0cc', '#fff6e8', 4.4, .80, .7]
 ].map(r => [r[0], new THREE.Color(r[1]), new THREE.Color(r[2]), new THREE.Color(r[3]), r[4], r[5], r[6]]);
 
@@ -31,7 +31,7 @@ void main(){
   c+=uSunC*(pow(sd,7.)*.16*low*(1.-h)+pow(sd,64.)*.18+pow(sd,900.)*.55)*(1.-uNight);
   if(uEnv<.5){
     c+=uSunC*smoothstep(.99990,.99996,sd)*14.*smoothstep(-.02,.01,uSun.y);
-    if(uNight>.02&&y>.0){ vec2 q=vec2(atan(d.z,d.x)*60.,asin(y)*70.); vec2 i=floor(q); float r=h1(i); vec2 o=fract(q)-.5-(vec2(h1(i+3.),h1(i+7.))-.5)*.7; float s=step(.955,r)*smoothstep(.10,.0,length(o*vec2(cos(asin(y)),1.))); c+=vec3(.85,.9,1.)*s*uNight*(.35+.65*fract(r*91.))*smoothstep(.02,.25,y);
+    if(uNight>.02&&y>.0){ vec2 q=vec2(atan(d.z,d.x)*60.,asin(y)*70.); vec2 i=floor(q); float r=h1(i); vec2 o=fract(q)-.5-(vec2(h1(i+3.),h1(i+7.))-.5)*.7; float s=step(.982,r)*smoothstep(.06,.0,length(o*vec2(cos(asin(y)),1.))); c+=vec3(.85,.9,1.)*s*uNight*(.15+.6*fract(r*91.))*smoothstep(.12,.6,y);
       float m=dot(d,uMoon); vec3 mc=vec3(.95,.93,.86); c+=mc*uNight*(smoothstep(.99985,.99990,m)*1.2+pow(max(m,0.),420.)*.10); }
   }
   if(y>.0){ vec2 p=d.xz/(y+.11)*1.15+uTime*vec2(.0022,.0008); float n=fb(p); float cov=smoothstep(.50,.80,n+uCloud); float lit=clamp(fb(p+uSun.xz*.16)-n+.55,0.,1.); vec3 cc=mix(uHor*1.02+uSunC*.06,mix(uHor,vec3(1.45),.45)+uSunC*.25,1.-lit); cc=mix(cc,uHor*.55+uZen*.5,uNight); c=mix(c,cc,cov*smoothstep(.0,.3,y)*.8); }

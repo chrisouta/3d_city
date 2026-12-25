@@ -38,10 +38,12 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
 {
   int st=int(vK_.x+.5); vec2 p=vUV_; float sd=vK_.y, vH=vK_.z; vec3 base=diffuseColor.rgb;
   if(st<12){
-    float fl=3., bay=3.4, lit=.36, gr=.4; vec4 w4=vec4(.17,.83,.30,.82); vec3 gc=vec3(.045,.065,.085);
+    float fl=3., bay=3.4, lit=.36, gr=.4, ov=0.; vec4 w4=vec4(.17,.83,.30,.82); vec3 gc=vec3(.045,.065,.085);
     if(st==0){ fl=2.9; bay=3.55; w4=vec4(.16,.84,.27,.8); }
     else if(st==1){ fl=2.95; bay=3.5; w4=vec4(.12,.88,.22,.86); }
-    else if(st==2){ fl=3.6; bay=3.1; w4=sd>.42?vec4(.24,.76,.27,.8):vec4(.14,.86,.2,.84); lit=.26; gr=.55; gc=vec3(.04,.06,.075); }
+    else if(st==2){ fl=3.6; bay=3.1; w4=sd>.42?vec4(.24,.76,.27,.8):vec4(.14,.86,.2,.84); lit=.26; gr=.55; gc=vec3(.04,.06,.075);
+      // ordinary blocks come in four kinds: single windows, ribbons, stone piers with glass between them, windows with a glazed bay now and then
+      ov=vH<190.&&abs(fract(sd*100.+.5)-.5)>.006?fract(sd*9.73):0.; if(ov>.78){ if(mod(floor(p.x/bay)+floor(sd*50.),6.)<1.5) w4=vec4(.03,.97,.04,.97); } else if(ov>.58){ bay=3.9; w4=vec4(.17,.83,.0,1.); } else if(ov>.36){ bay=1.8; w4=vec4(.015,.985,.34,.80); } }
     else if(st==3){ fl=3.8; bay=1.55; w4=vec4(.05,.95,.05,.95); lit=.24; gr=.9; gc=mix(vec3(.035,.065,.10),vec3(.05,.095,.10),step(.6,sd)); }
     else if(st==4){ float md=fract(sd*5.3); fl=5.2; bay=md<.35?1.6:md<.7?4.4:7.5; w4=md<.35?vec4(.03,.97,.34,.70):md<.7?vec4(.13,.87,.28,.74):vec4(.1,.9,.3,.72); lit=.45; gr=.5; }
     else if(st==5){ fl=max(4.,vH-1.); bay=6.; w4=vec4(.08,.92,.72,.84); lit=.3; }
@@ -64,9 +66,9 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     if(st==0){ float bal=step(.5,h1(vec2(id.x,sd*77.))); base=mix(base,base*1.13+.02,bal*.6*(1.-lod)); base*=1.-.16*ln(p.y,fl,.2);
       float ac=bx(f.x,.86,.97,w.x)*bx(f.y,.3,.5,w.y)*step(.45,r2)*(1.-lod)*smoothstep(150.,240.,cd); base=mix(base,vec3(.62),ac); }
     if(st==1){ // point blocks: brown or grey brick piers running the full height between pale window strips, a darker stone foot
-      float ps=fract(sd*7.31), pw=ps<.45?1.:ps<.75?.45:0.; float pier=mix(step(.5,h1(vec2(floor(id.x/2.),sd*31.))),step(.5,fract((id.x+.5)/4.+ps)),step(.2,ps)); pier=mix(pier,.5,smoothstep(.35,.9,w.x*.5));
-      vec3 bk=mix(vec3(.21,.125,.095),vec3(.17,.15,.14),step(.6,fract(sd*3.7))); base=mix(base,mix(base,bk,.85),pier*pw); base=mix(base,base*vec3(.72,.64,.56),step(p.y,8.8)*.8); float sl=bx(f.y,.0,.12,w.y); base=mix(base,vec3(.66,.64,.6),mix(sl,.12,lod)*.75); }
-    if(st==2){ base=mix(base,base*1.1,step(.5,fract(id.x*.5))); }
+      float ps=fract(sd*7.31), pw=ps<.26?1.:ps<.62?.6:0.; float pier=mix(step(.5,h1(vec2(floor(id.x/2.),sd*31.))),step(.5,fract((id.x+.5)/4.+ps)),step(.2,ps)); pier=mix(pier,.5,smoothstep(.35,.9,w.x*.5));
+      float bq=fract(sd*3.7); vec3 bk=bq<.34?vec3(.24,.145,.11):bq<.56?vec3(.20,.18,.165):bq<.8?vec3(.40,.31,.235):vec3(.37,.255,.20); base=mix(base,mix(base,bk,.85),pier*pw); base=mix(base,base*vec3(.72,.64,.56),step(p.y,8.8)*.8); float sl=bx(f.y,.0,.12,w.y); base=mix(base,vec3(.66,.64,.6),mix(sl,.12,lod)*.75); }
+    if(st==2){ if(ov<.36||ov>.78) base=mix(base,base*1.1,step(.5,fract(id.x*.5))); else if(ov>.58){ float sp=bx(f.y,.0,.30,w.y); gc=mix(gc,mix(vec3(.10,.115,.125),base*.42,step(.5,fract(sd*31.))),mix(sp,.3,lod)); } else base*=1.-.10*ln(p.y-.2,fl,.12); }
     if(st==3){ float sp=bx(f.y,.05,.26,w.y); gc=mix(gc,gc*1.9+.015,mix(sp,.2,lod)); }
     if(st==5){ base*=1.-.13*ln(p.x,.9,.35); base=mix(base,vec3(.32,.31,.29),step(p.y,1.1)); }
     if(st==6){ base=mix(base,vec3(.68,.66,.62),bx(f.y,.0,.16,w.y)*(1.-lod)*.6); }
@@ -93,9 +95,10 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     base=mix(base,gcol,m); gGl=m*gr; base*=1.-.42*rev*(1.-lod);
     { float sill=bx(f.y,w4.z-.055,w4.z,w.y)*bx(f.x,w4.x-.02,w4.y+.02,w.x)*(1.-lod)*tg*(1.-shop)*float(st<3||st==6||st==7); base=mix(base,base*1.18+.03,sill); }
     // lit rooms
+    if(st==3||(st==2&&ov>.36)){ float rw=h1(vec2(id.y*3.1+sd*17.,floor(id.x/(st==3?14.:7.)+sd*9.)+.5)); lit*=rw>.74?2.9:rw>.5?.9:.22; r2=mix(r2,fract(rw*13.7),.75); }   // offices light up by the floor, not by the pane
     float on=step(r,lit*(1.-uLate*.75)); on=mix(on,lit*(1.-uLate*.75),lod);
     vec3 warm=mix(vec3(1.,.66,.34),vec3(.86,.93,1.),step(.68,r2)*(st==2||st==3||st==6?1.:.45)); float dim=.35+.65*fract(r2*7.3);
-    float blk=h1(floor(p/vec2(14.,11.))+sd*53.); vec3 glow=mix(vec3(1.),inl*1.5,rk*step(.01,dot(inl,vec3(1.)))); gEm+=warm*glow*on*m*uNight*mix(dim,.10+.42*blk*blk,lod)*(st==8?.7:1.)*(st==3?.75:1.05);
+    float blk=h1(floor(p/vec2(14.,11.))+sd*53.); vec3 glow=mix(vec3(1.),inl*1.5,rk*step(.01,dot(inl,vec3(1.)))); gEm+=warm*glow*on*m*uNight*mix(dim,.10+.42*blk*blk,lod)*(st==8?.7:1.)*(st==3?.42:1.0);
     gEm+=base*(1.-m*.8)*vec3(1.,.66,.36)*uNight*(.20*exp(-max(p.y,0.)/6.5)+.022)*(1.-uLate*.35);
     base*=mix(.78,1.,smoothstep(0.,6.,p.y));
   } else if(st==20){ base*=.86+.2*ns(vW.xz*.22)+.08*ns(vW.xz*1.7); base*=1.-.1*ln(vW.x,4.,.1); }
@@ -105,6 +108,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
   else if(st==31){ gGl=.92; gEm+=vec3(1.,.8,.5)*uNight*.18*step(.45,h1(floor(p/vec2(3.,3.6))+sd))*step(0.,sd); }
   else if(st==32){ gRo=.42; gMe=.08; gEm+=base*uNight*.13*(1.-uLate*.7); }
   else if(st==33){ gEm+=base*(.12+uNight*2.4); gRo=.5; }
+  else if(st==51){ gEm+=base*uNight*2.7*(1.-uLate*.6); base=mix(vec3(.72),base,uNight); gRo=.5; }
   else if(st==34){ float row=floor(p.y/.32); float br=max(ln(p.y,.32,.035),ln(p.x+row*.31,.62,.035)); base*=1.-.42*br; base*=.82+.34*h1(vec2(floor((p.x+row*.31)/.62),row)); base*=.88+.2*ns(p*.15); }
   else if(st==35){ vec2 q=mat2(.7071,-.7071,.7071,.7071)*p/1.25; vec2 a=abs(fract(q)-.5); float wq=max(fwidth(q.x),fwidth(q.y)); if(max(a.x,a.y)<.40-wq*.0&&wq<.45) discard; gRo=.4; gEm+=base*uNight*.35; }
   else if(st==36){ float q=p.x/1.6,wq=fwidth(q),f=fract(q); bool post=f<.13; bool bar=p.y>.86||p.y<.12; float fb=fract(p.x/.27); if(!post&&!bar&&(fb>.42)&&wq<.35) discard; gRo=.7; }

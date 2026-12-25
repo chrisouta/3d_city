@@ -5,7 +5,7 @@ import * as THREE from 'three';
 // surface styles understood by the shader in facade.js
 export const S = {
   walkup: 0, tower: 1, office: 2, glass: 3, retail: 4, shed: 5, school: 6, village: 7, historic: 8, plain: 9, site: 10, villa: 11,
-  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49
+  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49, led: 51
 };
 
 const cache = new Map(), tmp = new THREE.Color();
