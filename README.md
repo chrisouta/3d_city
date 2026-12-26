@@ -98,6 +98,7 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `js/guandi.js` | Guandi Temple gate, pavilions, incense trough, and the stone lions |
 | `js/kuiwen.js` | Kuiwen Gate, the city wall beside it and the square in front, measured in a photograph |
 | `js/shihu.js` | pond, rockery and pavilions of Shihu Garden, laid out from a photograph |
+| `js/fuwah.js` | Fuhua Hotel with its terraces, the villas behind it and the standing parts of the amusement park, measured from a ferris wheel photograph |
 | `js/service.js` | Citizens' service centre with its forecourt, and the stone office tower beside it |
 | `js/citymuseum.js` | the City Museum with the relief on its drums, redrawn by hand, and the buildings behind it |
 | `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js`, `town.js`, `taihua.js`, `clinics.js`, `corners.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square; the corners known from single photographs (station hotels, Peace Square, old houses, offices); the Taihua towers; two hospitals; schools, offices and gates |
