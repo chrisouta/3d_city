@@ -178,11 +178,11 @@ function gantry(m, q, x, z, a, text, i, j) {        // overhead direction board:
 }
 
 const HEDGE = ['#3a5427', '#435e2b', '#50652f'].map(lin), FC = [lin('#c9b392'), lin('#d8d2c4'), lin('#b8b4aa')];
-const RAILW = lin('#e6e8e6'), RAILG = lin('#2f8f5a');
+const RAILW = lin('#e6e8e6');
 const ROCK = [lin('#a39c8c'), lin('#8b8577'), lin('#b8b1a1')], REED = [lin('#6f8a3c'), lin('#a8935a')], RAILS = lin('#aeb4b6');
 function fence(m, f) {                              // plinth, piers and railings round a compound
   const [k, ax, az, bx, bz, u0] = f, w = new Wall([ax, az], [bx, bz], u0), c = FC[k]; if (k === 4) {   // street railing: white frame, white and green bars, a weighted foot every three metres
-    const n = Math.max(1, Math.round(w.L / 3)); for (const [d, col, o] of [[0, RAILW, 0], [.03, RAILG, .5]]) m.quad(w.at(w.L, .16, d), w.at(0, .16, d), w.at(0, 1.02, d), w.at(w.L, 1.02, d), col, S.rail, .5, [o, 0, w.L + o, 0, w.L + o, .95, o, .95]); for (const y of [.14, .98]) w.box(m, 0, w.L, y, y + .06, -.03, .03, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .05, u + .05, 0, 1.16, -.05, .05, RAILW, S.paint); w.box(m, u - .13, u + .13, 0, .1, -.24, .24, C.conc, S.matte); } return; }
+    const n = Math.max(1, Math.round(w.L / 3)); m.quad(w.at(w.L, .2, 0), w.at(0, .2, 0), w.at(0, 1.04, 0), w.at(w.L, 1.04, 0), RAILW, S.rail, .9, [0, 0, w.L, 0, w.L, .92, 0, .92]); for (const y of [.17, .94, 1.04]) w.box(m, 0, w.L, y, y + .045, -.022, .022, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .05, u + .05, 0, 1.16, -.05, .05, RAILW, S.paint); w.box(m, u - .13, u + .13, 0, .1, -.24, .24, C.conc, S.matte); } return; }
   if (k === 5 || k === 6) {      // between main and side road: white balusters under a rounded rail; down the middle of a trunk road: two bars on low posts
     const n = Math.max(1, Math.round(w.L / (k === 5 ? 3 : 2.5))), h = k === 5 ? 1.05 : .72; if (k === 5) m.quad(w.at(w.L, .2, 0), w.at(0, .2, 0), w.at(0, .98, 0), w.at(w.L, .98, 0), RAILW, S.rail, .5, [0, .15, w.L, .15, w.L, .84, 0, .84]);
     for (const y of k === 5 ? [.16, .98] : [.36, .64]) w.box(m, 0, w.L, y, y + .07, -.035, .035, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .055, u + .055, 0, h + .06, -.055, .055, RAILW, S.paint); if (k === 5) w.box(m, u - .14, u + .14, 0, .1, -.2, .2, C.conc, S.matte); } return; }

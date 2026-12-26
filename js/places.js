@@ -83,7 +83,7 @@ export const PLACES = [
   { id: 'fuwah', g: 'park', zh: '富华游乐园', en: 'Fuhua Amusement Park', pos: [2640, 40, -780], view: { d: 270, az: 155, el: 30, ty: 8 }, t: 16.2, r: 2,
     text: 'A blue-roofed castle in a pond, a teal coaster, a drop tower, a swinging ship and a carousel. All of the rides run.', facts: [['Ride positions', 'mapped where known, others from photographs', 'est']], src: [OSM] },
   { id: 'fuhotel', g: 'park', zh: '富华大酒店', en: 'Fuhua Hotel', pos: [2625, 80, -951], view: { d: 260, az: 190, el: 14, ty: 28 }, t: 16, r: 3, text: 'White terraces step down on both sides of a dark glass core.', facts: [['Footprint', '184 × 54 m', 'map'], ['Height', 'about 70 m', 'est']], src: [OSM] },
-  { id: 'citymuseum', g: 'park', zh: '潍坊市博物馆', en: 'Weifang Museum', pos: [2531, 46, -450], view: { d: 84, az: 22, el: 15, ty: 14 }, t: 9, r: 2,
+  { id: 'citymuseum', g: 'park', zh: '潍坊市博物馆', en: 'Weifang Museum', pos: [2531, 39, -430], view: { d: 84, az: 22, el: 15, ty: 14 }, t: 9, r: 2,
     text: 'A dark-tiled hall with a pagoda roof between two white drums.', facts: [['Grounds', 'mapped outline', 'map'], ['Hall heights', 'read from photographs', 'est']], src: [OSM] },
   { id: 'dongfang', g: 'park', zh: '东方大酒店', en: 'Dongfang Hotel', pos: [3156, 100, -660], view: { d: 240, az: 205, el: 14, ty: 40 }, t: 16.5, r: 3, text: 'A white cylinder banded with dark glass, on a broad podium.', facts: [['Height', 'about 86 m to the roof', 'est']], src: [OSM] },
   { id: 'station', g: 'out', zh: '潍坊站', en: 'Weifang Railway Station', pos: [-2943, 44, 1269], view: { d: 330, az: 38, el: 17, ty: 12 }, t: 8.4, r: 1,

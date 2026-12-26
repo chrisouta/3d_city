@@ -91,6 +91,9 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `js/palace.js` | People's Square: Workers' Palace, observation towers, city hall, the mosaics in the paving |
 | `js/theatre.js` | the Grand Theatre, the Concert Hall and the glazed gallery of the culture centre |
 | `js/science.js`, `js/library.js`, `js/planning.js` | the Science Museum, the City Library and the City Planning Art Center, each measured in a photograph |
+| `js/parkgate.js` | the street front of Fuhua amusement park, measured in a photograph |
+| `js/yangjiabu.js` | Yangjiabu: the kite hall, the painted pavilion and the gateway avenue |
+| `js/citymuseum.js` | the City Museum with the relief on its drums, redrawn by hand, and the buildings behind it |
 | `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js`, `town.js`, `taihua.js`, `clinics.js`, `corners.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square; the corners known from single photographs (station hotels, Peace Square, old houses, offices); the Taihua towers; two hospitals; schools, offices and gates |
 | `js/cars.js` | cars, four kinds of city bus, the yellow school bus, lorries, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |

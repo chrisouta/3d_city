@@ -222,7 +222,7 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
     if (T > 6) low.quad([P[0][0], -1.25, P[0][1]], [P[0][0], -1.25, P[0][1]], [P[n][0], -1.25, P[n][1]], [P[n][0], -1.25, P[n][1]], dark);
   }
   // white railings along the middle of wide two-way streets in the centre
-  for (const r of net) if (r[0] === 'mark' && !(r[3] & 1) && r[1] >= 165) { const P = pairs(r, 4); if (!P.length || !core(...P[0])) continue; let u = 0; for (let i = 0; i + 1 < P.length; i++) { const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (L > .5) up.quad([P[i][0], .08, P[i][1]], [P[i + 1][0], .08, P[i + 1][1]], [P[i + 1][0], 1.08, P[i + 1][1]], [P[i][0], 1.08, P[i][1]], lin('#eef0ee'), S.rail, .5, [u, 0, u + L, 0, u + L, 1, u, 1]); u += L; } }
+  for (const r of net) if (r[0] === 'mark' && !(r[3] & 1) && r[1] >= 165) { const P = pairs(r, 4); if (!P.length || !core(...P[0])) continue; let u = 0; for (let i = 0; i + 1 < P.length; i++) { const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (L > .5) up.quad([P[i][0], .08, P[i][1]], [P[i + 1][0], .08, P[i + 1][1]], [P[i + 1][0], 1.08, P[i + 1][1]], [P[i][0], 1.08, P[i][1]], lin('#eef0ee'), S.rail, .97, [u, 0, u + L, 0, u + L, 1, u, 1]); u += L; } }
   const lm = new THREE.Mesh(low.geometry(), facade); lm.renderOrder = -9; lm.receiveShadow = true; group.add(lm);
   decks(up, net);
   const um = new THREE.Mesh(up.geometry(), facade); um.castShadow = um.receiveShadow = true; group.add(um);
