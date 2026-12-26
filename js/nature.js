@@ -51,8 +51,18 @@ const BEDS = [[[[2719.5, 444.5], [2744, 436], [2770, 434.2], [2797, 435.6], [281
   [[[2605, 441], [2658, 434], [2673, 439], [2692, 458], [2708, 490], [2690, 489], [2627, 473], [2605, 464]], 6.2, 6, 10], [[[2838, 485], [2862, 446], [2875, 431], [2935, 426], [2937, 452], [2904, 464], [2860, 480]], 6.2, 6, 10]];
 const bedTrees = () => { const o = []; for (const [P, g, lo, hi] of BEDS) { const xs = P.map(p => p[0]), zs = P.map(p => p[1]); for (let z = Math.min(...zs) + 1.2; z < Math.max(...zs); z += g * .87) for (let x = Math.min(...xs) + hash(z, 1) * g; x < Math.max(...xs); x += g) { const X = x + (hash(x, z) - .5) * g * .5, Z = z + (hash(z, x) - .5) * g * .5; if (inside(P, X, Z)) o.push([Math.round(X * 10) / 10, Math.round(Z * 10) / 10, Math.round(lo + (hi - lo) * hash(X, Z)), hash(Z, X + 3) < .1 ? 1 : 0]); } } return o; };
 export class Forest {
-  constructor(group, recs, city = true) {
-    this.fine = treeGeo(true, true); this.near = treeGeo(true); this.far = treeGeo(false); this.fineAt = 420; this.group = group; if (city) { const by = new Map(recs.map(r => [r[0] + ',' + r[1], r])); for (const [x, z, h, k = 0] of [...MORE, ...bankTrees(), ...bedTrees()]) { const a = Math.floor(x / 500), b = Math.floor(z / 500); by.get(a + ',' + b)?.push(x - a * 500, z - b * 500, h * 10 + k); } } this.tiles = recs.map(r => ({ x: r[0] * 500 + 250, z: r[1] * 500 + 250, r, city, m: null }));
+  constructor(group, recs, city = true, sounds) {
+    this.fine = treeGeo(true, true); this.near = treeGeo(true); this.far = treeGeo(false); this.fineAt = 420; this.group = group; this.city = city;
+    this.tiles = [];
+    this.cells = new Set();
+    this.extra = new Map();
+    if (city) for (const [x,z,h,k=0] of [...MORE,...bankTrees(),...bedTrees()]) {
+      const a = Math.floor(x/500), b = Math.floor(z/500), key = a+','+b;
+      if (!this.extra.has(key)) this.extra.set(key,[]);
+      this.extra.get(key).push(x-a*500,z-b*500,h*10+k);
+    }
+    this.sounds = sounds;
+    this.add(recs);
     const leaf = { value: leafPicture() }, m = this.mat = new THREE.MeshStandardMaterial({ roughness: .9, envMapIntensity: .5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, alphaTest: .4, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
     const dm = this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide, alphaTest: .4 }); dm.onBeforeCompile = s => { s.uniforms.uLeaf = leaf; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; varying vec4 vT; varying float vNe;').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + BEND); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vT; varying float vNe; uniform sampler2D uLeaf;\n' + LEAF).replace('#include <map_fragment>', '{ float l_; diffuseColor.a=leafA(vT,vNe,l_); }'); }; dm.customProgramCacheKey = () => 'treedepth';
     m.onBeforeCompile = s => {
@@ -70,6 +80,17 @@ export class Forest {
     };
     m.customProgramCacheKey = () => 'tree';
   }
+  add(rows) {
+    for (const r of rows) {
+      const key = r[0]+','+r[1];
+      if (this.cells.has(key)) continue;
+      this.cells.add(key);
+      if (this.extra.has(key)) r.push(...this.extra.get(key));
+      this.tiles.push({ x:r[0]*500+250, z:r[1]*500+250, r, city:this.city, m:null });
+      if (this.sounds) for (let i=2; i<r.length; i+=9)
+        this.sounds.add(r[0]*500+r[i],r[1]*500+r[i+1]);
+    }
+  }
   build(t) {
     const r = t.r, n = (r.length - 2) / 3, m = new THREE.InstancedMesh(this.far, this.mat, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color(), Y = new THREE.Vector3(0, 1, 0);
     const pal = [['#56683a', '#647342', '#4a5d34', '#717a4a'], ['#38503a', '#324936', '#425843'], ['#6a7a46', '#5b7040', '#7a8450'], ['#e3a9b8', '#efc4cf', '#d98fa5']];
@@ -78,15 +99,26 @@ export class Forest {
       const h = H ? H * 1.1 + h1 - .2 : [6.5, 7.5, 9, 4.2][k] * (.7 + .65 * h1), w = H ? Math.min([11.5, 6.5, 8, 6.5][k], [1.48, .74, .86, 1.45][k] * h * (.85 + .3 * h2)) : [1.02, .5, .55, 1.2][k] * h * (.85 + .3 * h2);
       const open = CLEAR.some(b => p.x > b[0] && p.x < b[2] && p.z > b[1] && p.z < b[3]) && t.city; s.set(w, h, w); if (open) s.set(0, 0, 0); q.setFromAxisAngle(Y, h2 * 6.28); M.compose(p, q, s); m.setMatrixAt(i, M); c.set(pal[k][Math.floor(h2 * pal[k].length)]).multiplyScalar(.75 + .4 * h1); if (k === 1 || k === 2) c.r += 4 * k; m.setColorAt(i, c);
     }
-    m.customDepthMaterial = this.depth; m.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, 6, t.z), 366); m.receiveShadow = true; this.group.add(m); t.m = m; t.r = null; t.n = n;
+    m.customDepthMaterial = this.depth; m.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, 6, t.z), 366); m.receiveShadow = true; this.group.add(m); t.m = m; t.n = n;
   }
   update(cam, range, on) {
-    let made = 0;
+    const missing = [];
     for (const t of this.tiles) {
-      const d = Math.hypot(cam.x - t.x, cam.z - t.z, cam.y * .8), v = on && d < range; if (v && !t.m) { if (made++ > 40) continue; this.build(t); } if (!t.m) continue; t.m.visible = v; if (!v) continue;
-      const near = Math.hypot(Math.max(0, Math.abs(cam.x - t.x) - 250), Math.max(0, Math.abs(cam.z - t.z) - 250), cam.y * .8) < this.fineAt ? 2 : d < 850 ? 1 : 0; if (t.near !== near) { t.near = near; t.m.geometry = [this.far, this.near, this.fine][near]; t.m.castShadow = d < 1500; } t.m.count = d > 3200 ? Math.ceil(t.n * .5) : t.n;
+      const d = Math.hypot(cam.x - t.x, cam.z - t.z, cam.y * .8), v = on && d < range; if (v && !t.m) { missing.push({t,d}); continue; }
+      if (!t.m) continue;
+      t.m.visible = v;
+      if (!v) {
+        if (d > range + 1200) { this.group.remove(t.m); t.m.dispose(); t.m = null; t.near = null; }
+        continue;
+      }
+      this.lod(t,d,cam);
     }
-    return made > 0;
+    missing.sort((a,b) => a.d-b.d);
+    for (const {t,d} of missing.slice(0,41)) { this.build(t); this.lod(t,d,cam); }
+    return missing.length > 0;
+  }
+  lod(t,d,cam) {
+      const near = Math.hypot(Math.max(0, Math.abs(cam.x - t.x) - 250), Math.max(0, Math.abs(cam.z - t.z) - 250), cam.y * .8) < this.fineAt ? 2 : d < 850 ? 1 : 0; if (t.near !== near) { t.near = near; t.m.geometry = [this.far, this.near, this.fine][near]; } t.m.castShadow = d < 1500; t.m.count = d > 3200 ? Math.ceil(t.n * .5) : t.n;
   }
 }
 

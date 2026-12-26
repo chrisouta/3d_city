@@ -1,0 +1,10 @@
+# GitHub Pages serves the browser assets and the JSON fallback.
+# Keep the raw inputs and development tools in the source repository.
+exclude:
+  - raw
+  - tools
+  - tests
+  - node_modules
+  - package.json
+  - package-lock.json
+  - README.md

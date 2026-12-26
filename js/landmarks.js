@@ -41,7 +41,7 @@ import { buildCoast } from './coast.js';
 
 const c = Object.fromEntries(Object.entries({ white: '#e9e8e3', cream: '#d8cdb8', stone: '#b9b1a3', grey: '#9b9d9c', dark: '#3b3f42', steel: '#c3c8cb', red: '#8f3226', bright: '#d8301f', gold: '#d6a93a', glaze: '#417a6b', tile: '#8b908e', brick: '#8b8a86', brickRed: '#a5553c', green: '#4d9a62', lime: '#9ac25a', yellow: '#e6bf35', orange: '#dd7a2c', blue: '#2f6fae', teal: '#35b5a5', wood: '#6b2a1c', marble: '#e2dfd7', earth: '#a89574', pink: '#d78b93', glass: '#6e8fa3', navy: '#27466b', lawn: '#4e7a37', rock: '#8f8a7d', concrete: '#b6b2a9' }).map(([k, v]) => [k, lin(v)]));
 
-export function buildLandmarks(group, facade, net = []) {
+export async function buildLandmarks(group, facade, net, pause) {
   const spin = [], names = {}, signs = [];
   const add = (id, fn, o = {}) => { const m = new Mesher(o.cap || 6000), g = new THREE.Group(); fn(m, g); const me = new THREE.Mesh(m.geometry(), facade); me.castShadow = me.receiveShadow = true; g.add(me); g.name = id; group.add(g); names[id] = g; };
   const sign = (text, x, y, z, h, rot, col = '#e02a1c', o = {}) => signs.push({ text, x, y, z, h, rot, col, ...o });
@@ -90,6 +90,7 @@ export function buildLandmarks(group, facade, net = []) {
   });
 
   // ---------------------------------------------------------------- Kite Square and its white lattice monument
+  await pause();
   add('square', (m, g) => {      // solved from two photographs, one from each end: three lattice slabs 120 degrees apart, 21 m high, in the middle of a round terrace 60 m across
     const X = -1451.8, Z = 244.8, H = 21, B = .32, w = lin('#eceeed'), R0 = .51, R1 = 4.25, T = .33, st = lin('#a79c82'), pv = lin('#8a6f66');
     m.cyl(X, 0, Z, 30.45, 30.45, B / 2, 120, S.stone, st, { capCol: st, capS: S.stone, seed: .8 }); m.cyl(X, B / 2, Z, 30, 30, B / 2, 120, S.stone, st, { capCol: pv, capS: S.stone, seed: .8 });
@@ -165,6 +166,7 @@ export function buildLandmarks(group, facade, net = []) {
   const cityWall = (m, P, h = 6.6, st = S.brick, col = lin('#8d8a83')) => { for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), an = Math.atan2(b[1] - a[1], b[0] - a[0]), mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; m.box(mx, 0, mz, L, h, 5.2, an, st, col, { roof: S.stone, roofCol: c.brick }); const n = Math.floor(L / 2.2); for (let k = 0; k < n; k++) { const f = (k + .5) / n; for (const s of [-1, 1]) m.box(a[0] + (b[0] - a[0]) * f - Math.sin(an) * s * 2.4, h, a[1] + (b[1] - a[1]) * f + Math.cos(an) * s * 2.4, 1.3, 1, .45, an, S.brick, c.brick); } } };
   // loose shrubs along a line: many small tufts of uneven height and colour
   const shrubs = (m, x0, z0, x1, z1, y, w, h, n) => { const L = Math.hypot(x1 - x0, z1 - z0) || 1, ux = (x1 - x0) / L, uz = (z1 - z0) / L; for (let i = 0; i < n; i++) { const t = hash(i, 31 + n) * L, o = (hash(i, 32 + n) - .5) * w, k = .55 + .45 * Math.sin(t * .9 + n) * Math.sin(t * .37), r = .28 + .3 * hash(i, 33), g = lin(['#4a5f33', '#5b6b36', '#3c5530', '#6d6f38', '#55632f'][i % 5]); m.ball(x0 + ux * t - uz * o, y + h * k * hash(i, 34) * .8 + r * .4, z0 + uz * t + ux * o, r, g, S.hedge, 6, 5, .9); } };
+  await pause();
   add('kuiwen', m => {
     const GA = -.165, GX = -1703.4, GZ = -63.7, gp = (u, v) => [GX + u * Math.cos(GA) - v * Math.sin(GA), GZ + u * Math.sin(GA) + v * Math.cos(GA)]; kuiwenGate(m, sign, c); kuiwenSquare(m, sign, c);
     // granite terrace walls with creepers, clipped hedges and planters on both sides of the way to the arch
@@ -182,6 +184,7 @@ export function buildLandmarks(group, facade, net = []) {
   add('tongji', m => { tongjiGate(m, sign, c); const F = (u, v) => [-1740 - Math.sin(.42) * u - Math.cos(.42) * v, -721 + Math.cos(.42) * u - Math.sin(.42) * v]; cityWall(m, [F(-26, 1), F(-150, -12)], 5); }, { cap: 60000 });
 
   // ---------------------------------------------------------------- Shihu Garden
+  await pause();
   add('shihu', m => {
     const X = -2272, Z = -776, gr = lin('#8c8f8e'), wall = lin('#ddd8cc'), hall = (x, z, w, d, a = 0, two = 0, tg = 0) => { const A = X + x, B = Z + z; m.box(A, 0, B, w + 1.2, .5, d + 1.2, a, S.stone, c.stone); m.box(A, .5, B, w, 3.5, d, a, S.historic, gr, { seed: .55 }); if (two) { m.roofCN(A, B, w, d, 4, .8, { ang: a, tg: .3, over: .9, curl: .3, n: 8, m: 4 }); m.box(A, 4.4, B, w - .8, 3.1, d - .8, a, S.historic, lin('#6e5548'), { seed: .5 }); m.roofCN(A, B, w - .8, d - .8, 7.5, 2.6, { ang: a, tg, over: 1, curl: .3, n: 8, m: 4 }); } else m.roofCN(A, B, w, d, 4, 2.3, { ang: a, tg, over: .8, curl: .2, n: 8, m: 4 }); };
     const W = (x0, z0, x1, z1, h = 3.1) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0), A = X + (x0 + x1) / 2, B = Z + (z0 + z1) / 2; m.box(A, 0, B, L, 1.35, .5, a, S.brick, lin('#7f7c75')); m.box(A, 1.35, B, L, h - 1.35, .42, a, S.matte, wall); gable(m, A, B, L, .6, a, h, .42, .25, c.tile, wall); };
@@ -195,6 +198,7 @@ export function buildLandmarks(group, facade, net = []) {
   }, { cap: 260000 });
 
   // ---------------------------------------------------------------- International Financial Building, 144 m
+  await pause();
   add('finance', m => {      // solved from the photograph taken on Kite Square: 39 m wide, white corner columns to 112 m, a low pyramid to 125 m; khaki stone, a teal glass strip that widens into a curved panel
     const X = -1394.6, Z = 17.5, w = 33.4, d = 21.4, F0 = 24, H = 110, f = lin('#8b7f66'), g = lin('#1f7488'), wh = lin('#e2e6e7'), dk = lin('#2d2f32'), wn = lin('#2a7f92');
     // the bank's dark stone podium on its mapped outline: window band under the name, glass hall set back behind columns
@@ -264,6 +268,7 @@ export function buildLandmarks(group, facade, net = []) {
     for (const [x0, x1, z0, z1] of [[-1526, -1515.2, -29, -2.9], [-1522.6, -1513.2, 47, 62.1]]) m.box((x0 + x1) / 2, 0, (z0 + z1) / 2, x1 - x0, 19.4, z1 - z0, 0, S.walkup, B, { seed: .6, roof: S.flat, roofCol: c.grey });
   });
   // clipped shrubs, slatted planters and stepping slabs on the east bank at Taihua, the foreground of two river photographs
+  await pause();
   add('rivergarden', m => {
     const E = [[-184, -1798.6], [-170, -1795.6], [-160, -1793.4], [-150, -1790.2], [-140, -1787.6], [-130, -1783.8], [-114, -1779.6]], ed = z => { let i = 0; while (i < E.length - 2 && E[i + 1][0] < z) i++; const a = E[i], b = E[i + 1]; return a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0]); };
     const soil = lin('#4a4032'), col = ['#33422a', '#3d4c2c', '#2f3d29', '#57522e', '#6a4028', '#45502c'], slab = lin('#b9b2a4'), wd = lin('#3b2b22'), tw = lin('#5d4a3c'), dk = lin('#23282a');
@@ -340,9 +345,11 @@ export function buildLandmarks(group, facade, net = []) {
   };
   // the theatre's east face, measured in the same photograph: glass in three bands, two stone ledges, a white blade from the roof to the terrace, slits in the stone behind it
   // city service centre, front from a photograph: granite piers, tall glass bays, a deep portal and the name on a frame on the roof; its front faces west, the tall tower stands to the left
+  await pause();
   add('service', m => {
     service(m, sign, c); sunshine(m, sign, c);
   });
+  await pause();
   add('culture', m => {
     theatre(m, sign);
     concertHall(m, sign);
@@ -370,6 +377,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
   }, { cap: 20000 });
 
   // ---------------------------------------------------------------- Fuwah Park, hotel, museum
+  await pause();
   add('fuwah', (m, g) => {
     fuwahHotel(m, sign, c); fuwahPark(m, sign, c); fuwahVillas(m);
     // V-EYE wheel, 106 m; it stands across the corner, from north-west to south-east (satellite image, and four photographs taken from its cabins)
@@ -427,6 +435,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
     for (let i = 0; i < 9; i++) { const z = -806 + (i - 4) * 20, x = 2432; for (const p of [-2, 2]) for (const q of [-2, 2]) m.tube([x + p, 22, z + q], [x + p * .7, 39, z + q * .7], .14, lin('#8a6a55'), S.paint, 4); for (let k = 0; k < 4; k++) for (const [e, f] of [[-1, 1], [1, -1]]) { m.tube([x + e * 2, 23 + k * 4, z - 2], [x + f * 1.9, 27 + k * 4, z - 1.9], .08, lin('#8a6a55'), S.paint, 3); m.tube([x + e * 2, 23 + k * 4, z + 2], [x + f * 1.9, 27 + k * 4, z + 1.9], .08, lin('#8a6a55'), S.paint, 3); } for (const u of [-26, 20]) m.tube([x, 38.6, z], [x + u, u < 0 ? 24.6 : 14.5, z], .05, c.steel, S.paint, 3); }
   }, { cap: 200000 });
   // exhibition centre: glass walls under a wide stepped grey disc
+  await pause();
   add('expo', m => {
     const O = [[3043, -846], [3054, -843], [3036, -820], [3020, -798], [3029, -781], [3031, -758], [3041, -757], [3053, -740], [3062, -718], [3063, -697], [3061, -677], [3055, -663], [3047, -648], [3019, -647], [3002, -640], [2988, -634], [2976, -632], [2968, -633], [2953, -638], [2934, -646], [2896, -650], [2885, -668], [2877, -691], [2878, -714], [2882, -732], [2888, -745], [2898, -758], [2917, -754], [2918, -774], [2922, -793], [2903, -819], [2885, -839], [2890, -848], [2910, -841], [2938, -834], [2974, -832], [3022, -839]];
     // measured from the wheel: a flat disc 120 m wide, 16 m up, with a pale lens on top; the roof below it runs down to low eaves
@@ -437,6 +446,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
     m.lathe(X, Z, [[R - 9, 13, S.curtain, lin('#3d4a50')], [R - 9, 14.6, S.paint, wt], [R, 15, S.paint, wt], [R + .3, 15.9, S.paint, wt], [R - .6, 16.1, S.matte, rf2], [28, 17.2, S.matte, rf2], [0, 17.6, S.matte, rf2]], 96); m.lathe(X + 9, Z - 3, [[26, 17, S.paint, wt], [25.6, 17.6, S.metal, lin('#8d979b')], [14, 18.9, S.metal, lin('#8d979b')], [0, 19.4, S.metal, lin('#8d979b')]], 64); m.box(2949.5, 6, -814.5, 14, 8, 16, .1, S.school, lin('#d8d0c0'), { seed: .4, roof: S.flat, roofCol: rf });
   }, { cap: 16000 });
   // city museum: tiled hall between two oval drums with a chariot frieze, and a three-tier tower behind; sizes from the map and two photographs
+  await pause();
   add('citymuseum', (m, g) => { cityMuseum(m, g, sign); museumNeighbours(m);
   }, { cap: 20000 });
   // ---------------------------------------------------------------- towers around the amusement park, shaped after photographs taken from the big wheel
@@ -498,6 +508,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
     const edge = [], top = []; for (let i = 0; i <= 56; i++) { const x = (i / 56 - .5) * len; edge.push(put(x, Y(x) - .7, f * D(x) / 2)); top.push(put(x, Y(x) + .3, f * D(x) / 2)); } m.path(top, .32, c.white, S.paint, 5); m.path(edge, .22, lin('#ffe2b0'), S.glow, 4); for (let i = 0; i < 10; i++) { const x = (i - 4.5) * len * .085; m.cyl(...((p) => [p[0], 0, p[2]])(put(x, 0, f * (D(x) / 2 - 3))), .75, .75, Y(x) - 1, 12, S.paint, c.white); }
     for (const e of f > 0 ? [-1, 1] : []) { const P = []; for (let i = 0; i <= 10; i++) { const u = e * (34 + i * 6); P.push(put(u, 9 + 3 * Math.sin(i / 10 * 3.14), f * (dep / 2 + 6 - i * .8))); } m.path(P, .5, c.white, S.paint, 5); m.path(P.map(p => [p[0], p[1] + 2.4, p[2]]), .3, c.white, S.paint, 4); for (let i = 0; i < 10; i++) m.tube(P[i], [P[i + 1][0], P[i + 1][1] + 2.4, P[i + 1][2]], .16, c.white, S.paint, 3); }
   };
+  await pause();
   add('station', m => {
     const an = .645; stationRoof(m, [-2891, 1172], an, 214, 74, -1); stationRoof(m, [-2996, 1366], an, 224, 72, 1); const nx = Math.sin(an), nz = -Math.cos(an);
     for (const [q, t] of [[1, '潍'], [-1, '坊']]) { const x = -2891 + nx * 31 + Math.cos(an) * q * 6.4, z = 1172 + nz * 31 + Math.sin(an) * q * 6.4; sign(t, x, 29.4, z, 4.4, Math.atan2(nx, nz), '#e8b437'); for (const k of [-.9, .9]) m.tube([x + Math.cos(an) * k, 23, z + Math.sin(an) * k], [x + Math.cos(an) * k, 27.4, z + Math.sin(an) * k], .14, lin('#8f3a2c'), S.paint, 4); } sign('潍 坊', -2996 - nx * 34, 29.6, 1366 - nz * 34, 7.5, Math.atan2(-nx, -nz), '#e8b437', { gap: 1.1 });
@@ -537,6 +548,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
 
   // ---------------------------------------------------------------- Taihua riverside towers, drawn from river photographs
   // Both banks of the Bailang River, measured from two photographs of 2021 (standing at -1810, -15 and looking 23 degrees west of north).
+  await pause();
   add('taihua', m => {
     const dark = lin('#6f665d'), rib = lin('#867b70'), pane = lin('#93b3cb'), tan = lin('#a58f7c'), steel = lin('#8b8379');
     // tower: a flat glass front with a strip of balconies, dark sides that bow outwards and fall away in an arc behind the front
@@ -573,6 +585,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
   // slender steel arches with a ball at the crown on the Dongfeng Street bridge
   add('yaxing', m => { const st = lin('#5b6266'); for (const z of [-527, -553]) { const P = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; P.push([-1847 - 22 * Math.cos(a), 1 + 21 * Math.sin(a), z]); } m.path(P, .42, st, S.paint, 6); m.ball(-1847, 22, z, 1.5, lin('#b9bdbd'), S.paint, 10, 8); for (let i = 3; i < 22; i += 3) m.tube(P[i], [P[i][0], 1, z], .07, st, S.paint, 4); } });
   // the corner south of Shengli Street seen over the arcade: clinic, slab with a spire, white tower and the Tianhong slab on the mall; standpoint solved, all on mapped or traced outlines
+  await pause();
   add('corner', m => {
     const P = (t, d) => [-1952.2 - .938 * t - .347 * d, 100.4 - .347 * t + .938 * d], Q = (a, b, d0, d1) => [P(b, d0), P(a, d0), P(a, d1), P(b, d1)], N = Math.atan2(.347, -.938), flat = { roof: S.flat, roofCol: c.grey }, W = lin('#d8dde0'), g = lin('#5d6d7b'), tl = lin('#2f9296');
     // slab with a spire at its east corner
@@ -603,6 +616,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
       for (let k = 0; k < n; k++) { const t = (k + .5) * L / n; for (const [y, h] of [[17.2, 4], [8.6, 3.4]]) { P(t, .56, w, y, h, .14, S.matte, lin('#5b5a55')); P(t, .6, w - .2, y + h * .74, h * .24, .14, S.shutter, lin('#8d8474')); for (let i = 0; i < 5; i++) for (const [e, g] of [[0, .4], [.42, .3]]) P(t - w / 2 + (i + .5) * w / 5, .64, w / 5 - .1, y + .08 + h * e, h * g - .06, .1, S.pane, lin(['#2c4258', '#3b566d', '#22344a'][Math.floor(hash(i + k * 5, y + i) * 3)]), { seed: hash(i, k + y) }); } for (const e of [-w * .62, w * .62]) if (t + e > .8 && t + e < L - .8) P(t + e, .62, .55, 13.6, 2, .1, S.pane, lin('#2c4258'), { seed: .3 }); }
       for (let t = 2.4; t < L - 1; t += 5.2) P(t, .64, 3.6, .5, 3, .12, S.pane, lin('#33495c'), { seed: .4 }); }
     { const gl = lin('#3f6079'), wf = lin('#dedcd4'); for (let i = 0; i < 9; i++) { const x = -1684.6 + i * 3.3; m.box(x + 1.6, .4, -77.9, 3.1, 17, .3, 0, S.pane, gl, { seed: hash(i, 2) }); m.box(x, 0, -77.7, .16, 17.6, .3, 0, S.paint, wf); } for (let y = 3; y < 17; y += 2.8) m.box(-1669.9, y, -77.7, 30, .12, .24, 0, S.paint, wf); for (let i = 0; i < 26; i++) m.box(-1684.6 + i * 1.18, 17.7, -75.9, .22, .3, 4.4, 0, S.paint, wf); for (const z of [-78, -73.8]) m.box(-1669.9, 17.5, z, 30.4, .5, .3, 0, S.paint, wf); } });
+  await pause();
   add('gude', m => {
     const blue = lin('#7d9fc4'), stone = lin('#a89d8e'), R = [[-2155.6, -380.4], [-2033, -372.8], [-2018.2, -373], [-2010.5, -359.4], [-2056.2, -192.5], [-2066.1, -180.5], [-2173.2, -191.9], [-2167.7, -246.4], [-2160.1, -282.2], [-2161.8, -332]];
     // mall, 40 m: pale stone below, dark folded glass above, a black screen towards the river
@@ -634,6 +648,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
   // two-level arcade on the west bank: shops behind a colonnade at the water, a promenade on its roof
   add('floatfountain', m => floatFountain(m, -2.6), { cap: 16000 });
   add('westoffices', m => { tealOffice(m); tubeOffice(m); parasols(m); }, { cap: 40000 });
+  await pause();
   add('westbank', m => {
     arcade(m, sign); const slab = lin('#8f8c86'), H = 5.8;
     for (const [x, z, a] of [[-1912, -503, 1.36], [-1867, -57, 1.16]]) for (let k = 0; k < 14; k++) { const s = z < -400 ? -1 : 1, d = k * .42; m.box(x - 4 + Math.cos(a) * d * s, 0, z + Math.sin(a) * d * s, .44, (H + .7) * (1 - k / 14), 5, a, S.stone, slab); }
@@ -643,10 +658,42 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
     { const P = [[-1866, -62], [-1842.6, -13.4], [-1812, 27], [-1781.2, 67], [-1757, 98]], rb = lin('#6b322d'), wd = lin('#7b6a5b'); for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax), nx = -(bz - az) / L, nz = (bx - ax) / L, mx = (ax + bx) / 2, mz = (az + bz) / 2; m.box(mx + nx * 1.6, .02, mz + nz * 1.6, L + 1, .12, 3.4, a, S.wood, wd, { roof: S.wood, roofCol: wd }); for (const y of [.35, .62, .89]) m.tube([ax, y, az], [bx, y, bz], .035, rb, S.paint, 4); m.tube([ax, 1.14, az], [bx, 1.14, bz], .07, rb, S.paint, 5); const n = Math.round(L / 2.2); for (let k = 0; k < n; k++) m.box(ax + (bx - ax) * k / n, .1, az + (bz - az) * k / n, .12, 1.08, .12, a, S.paint, rb); } }
   });
   add('church', m => { const X = -1472, Z = -239, w = lin('#dcd5c8'), r = lin('#8f3a2c'); m.box(X + 1, 0, Z, 15, 9, 15, 0, S.brick, lin('#9a5a45')); gable(m, X + 1, Z, 15, 15, 0, 9, 5.6, .5, r, w); m.box(X - 7, 0, Z, 5, 17, 5, 0, S.brick, lin('#9a5a45')); m.cyl(X - 7, 17, Z, 3.6, .1, 9, 4, S.tile, r, { rot: .785, cap: false }); m.tube([X - 7, 26, Z], [X - 7, 29.4, Z], .16, c.bright, S.glow, 4); m.tube([X - 7, 28.2, Z - 1], [X - 7, 28.2, Z + 1], .16, c.bright, S.glow, 4); });
+  await pause();
   add('yangjiabu', m => { yangjiabu(m, sign);
   }, { cap: 90000 });
 
-  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign }); camp({ add, sign }); town({ add, sign }); taihua({ add, sign }); clinics({ add, sign }); corners({ add, sign }); footbridges(net, { add, sign });
+  await pause();
+  moreLandmarks({ add, sign, spin, facade, c });
+  await pause();
+  evenMoreLandmarks({ add, sign, c });
+  await pause();
+  campus({ add, sign });
+  await pause();
+  heritage({ add, sign });
+  await pause();
+  civic({ add, sign });
+  await pause();
+  riverside({ add, sign });
+  await pause();
+  oldtown({ add, sign });
+  await pause();
+  center({ add, sign });
+  await pause();
+  colleges({ add, sign, facade });
+  await pause();
+  spots({ add, sign });
+  await pause();
+  camp({ add, sign });
+  await pause();
+  town({ add, sign });
+  await pause();
+  taihua({ add, sign });
+  await pause();
+  clinics({ add, sign });
+  await pause();
+  corners({ add, sign });
+  await pause();
+  footbridges(net, { add, sign });
 
   // ---------------------------------------------------------------- text signs
   paintSigns(group, signs);

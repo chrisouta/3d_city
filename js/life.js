@@ -38,6 +38,11 @@ function carGeo(kind) {
 }
 
 // Traffic follows the mapped streets, keeps right, queues at red lights and thins out away from the viewer
+function vehicleCounts(count) {
+    const nBus = Math.round(count * .035), nVan = Math.round(count * .06), nSuv = Math.round(count * .3), nEb = Math.round(count * .22), kinds = [[0, count - nBus - nVan - nSuv], [1, Math.ceil(nBus * .4)], [10, Math.ceil(nBus * .35)], [11, Math.ceil(nBus * .15)], [12, Math.ceil(nBus * .1)], [13, Math.round(count * .035)], [14, Math.round(count * .025)], [15, Math.round(count * .03)], [16, Math.round(count * .008)], [2, nVan], [3, nSuv], [4, nEb], [7, Math.round(count * .035)], [8, Math.round(count * .035)], [9, Math.round(count * .06)]];
+    return kinds;
+}
+
 export class Traffic {
   constructor(group, net, facade, count, focus, stops = []) {
     this.paths = net.filter(r => r[0] === 'path').map(r => { const p = []; for (let i = 5; i + 2 < r.length; i += 3) p.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); return { cls: r[2], one: r[3] & 1, nw: r[3] & 4, w: r[4] / 10, t: new Track(p), f: [], b: [] }; });
@@ -50,17 +55,44 @@ export class Traffic {
     const Z = this.Z = new Map(); for (const r of stops) { const x = r[1] / 10, z = r[2] / 10, k = Math.floor(x / 40) * 65536 + Math.floor(z / 40); (Z.get(k) || Z.set(k, []).get(k)).push([x, z, Math.cos(r[3]), Math.sin(r[3])]); }
     for (const p of this.paths) { p.f.sort((a, b) => a[0] - b[0]); p.b.sort((a, b) => a[0] - b[0]); }
     this.lanes = new Map(); this.F = new THREE.Vector3(focus[0], 0, focus[1]); this.R = 5000; this.near = []; this.pool(this.F, this.R); this.rr = 0;
-    const nBus = Math.round(count * .035), nVan = Math.round(count * .06), nSuv = Math.round(count * .3), nEb = Math.round(count * .22), kinds = [[0, count - nBus - nVan - nSuv], [1, Math.ceil(nBus * .4)], [10, Math.ceil(nBus * .35)], [11, Math.ceil(nBus * .15)], [12, Math.ceil(nBus * .1)], [13, Math.round(count * .035)], [14, Math.round(count * .025)], [15, Math.round(count * .03)], [16, Math.round(count * .008)], [2, nVan], [3, nSuv], [4, nEb], [7, Math.round(count * .035)], [8, Math.round(count * .035)], [9, Math.round(count * .06)]], near = { 0: 150, 3: 90, 7: 24 }, pal = ['#e9eaea', '#f4f4f2', '#1f2124', '#8d9296', '#b9bec2', '#9b1c1f', '#23456f', '#d9d9d6', '#5b4a3c', '#e8e8e8', '#33413a', '#70757a'], tk = ['#1f7f5c', '#e9eaea', '#c0392b', '#2f6fa8', '#1f7f5c'], ek = ['#d8351f', '#f2f2f0', '#e98fa6', '#67b7c9', '#f0c93a'], jk = ['#d9a53a', '#b3221b', '#2f4f7d', '#e4e2dc', '#2b2e31', '#5f8f6a', '#e2701d'];
+    const kinds = vehicleCounts(count), near = { 0: 150, 3: 90, 7: 24 }, pal = ['#e9eaea', '#f4f4f2', '#1f2124', '#8d9296', '#b9bec2', '#9b1c1f', '#23456f', '#d9d9d6', '#5b4a3c', '#e8e8e8', '#33413a', '#70757a'], tk = ['#1f7f5c', '#e9eaea', '#c0392b', '#2f6fa8', '#1f7f5c'], ek = ['#d8351f', '#f2f2f0', '#e98fa6', '#67b7c9', '#f0c93a'], jk = ['#d9a53a', '#b3221b', '#2f4f7d', '#e4e2dc', '#2b2e31', '#5f8f6a', '#e2701d'];
     let id = 0; this.all = []; this.sets = kinds.map(([k, n]) => {
       const m = new THREE.InstancedMesh(k === 1 ? bus() : k === 16 ? schoolbus() : k > 12 ? truck(k - 13) : k > 9 ? bus(k - 9) : k === 7 ? car(7) : k === 8 ? trike() : k === 9 ? car(9) : carGeo(k), facade, n), a = [], hi = near[k] && k !== 7 ? new THREE.InstancedMesh(car(k), facade, near[k]) : null, c = new THREE.Color(); m.frustumCulled = false; m.castShadow = true;
       for (let i = 0; i < n; i++) { const q = { k, id: id++, s: 0, v: 0, len: k === 12 ? 18.6 : k === 14 || k === 16 ? 10 : k > 12 ? 16.8 : k === 1 || k > 9 ? 12.4 : k === 2 ? 6.5 : k === 4 ? 2.4 : k === 7 || k === 8 ? 3.2 : 5.2, age: 9 }; a.push(q); this.all.push(q); this.place(q, null); const L = k > 12 && k < 16 ? ['#b8251c', '#1d4a94', '#e9e8e2', '#b8251c', '#2b7a55', '#d9a41c'] : k === 10 ? ['#1f86e0', '#2a55bd', '#7d1f22', '#1f86e0', '#2f9fc9'] : k === 4 ? jk : k === 7 ? ek : k === 8 ? tk : pal; c.set(k === 1 || k === 9 || k === 11 || k === 12 || k === 16 ? '#ffffff' : L[Math.floor(hash(i, 13 + k) * L.length)]); m.setColorAt(i, c); if (hi && i < hi.count) hi.setColorAt(i, c); q.col = c.clone(); }
       if (hi) { hi.frustumCulled = false; hi.castShadow = true; group.add(hi); }
-      group.add(m); return { m, a, k, hi };
+      group.add(m); return { m, a, k, hi, pool:a };
     });
     const N = this.all.length * 4; this.lp = new Float32Array(N * 3); const lc = new Float32Array(N * 3), g = new THREE.BufferGeometry(); for (let i = 0; i < N / 4; i++) for (const e of [0, 3]) { lc.set([.68, .65, .56], i * 12 + e); lc.set([.7, .063, .035], i * 12 + 6 + e); }      // a pair of head lamps, a pair of tail lamps
     g.setAttribute('position', new THREE.BufferAttribute(this.lp, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('color', new THREE.BufferAttribute(lc, 3)); this.lights = new THREE.Points(g, glowPoints(4.3)); this.lights.frustumCulled = false; group.add(this.lights);
     { const v = [], c = [], f = [], A = 7, B = 6; for (let i = 0; i <= A; i++) for (let k = 0; k <= B; k++) { const u = i / A, t = k / B * 2 - 1, q = Math.min(1, u * 5) * (1 - u) ** 1.4 * (1 - t * t) ** 1.5 * .21; v.push(u * 15, 0, t * (1.2 + 2.1 * u)); c.push(q, q * .92, q * .76); if (i < A && k < B) { const a = i * (B + 1) + k; f.push(a, a + 1, a + B + 1, a + 1, a + B + 2, a + B + 1); } }      // the light of the head lamps on the road
       const e = new THREE.BufferGeometry(); e.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); e.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); e.setIndex(f); this.beam = new THREE.InstancedMesh(e, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8, fog: false }), 260); this.beam.frustumCulled = false; this.beam.count = 0; group.add(this.beam); }
+  }
+  // Keep the first buses in service so that changing quality mid-ride
+  // never detaches the rider. Inactive vehicles must also leave their lanes.
+  setCount(count) {
+    if (count === this.count) return;
+    this.count = count;
+    const sizes = new Map(vehicleCounts(count));
+    this.all = [];
+    for (const set of this.sets) {
+      const n = sizes.get(set.k);
+      for (let i=n; i<set.a.length; i++) {
+        const c = set.a[i];
+        if (c.lane) {
+          const index = c.lane.indexOf(c);
+          if (index >= 0) c.lane.splice(index,1);
+        }
+        c.lane = c.p = null;
+        c.x = c.z = null;
+      }
+      const previous = set.a.length;
+      set.a = set.pool.slice(0,n);
+      set.m.count = n;
+      for (let i=previous; i<n; i++) this.place(set.a[i],null);
+      this.all.push(...set.a);
+    }
+    this.rr = 0;
+    this.lights.geometry.setDrawRange(0, this.all.length*4);
   }
   pool(F, R) { this.F.copy(F); this.R = R; this.near.length = 0; this.cum = []; let T = 0; const s2 = R * R * .3; for (const p of this.pieces) { const d2 = (p.x - F.x) ** 2 + (p.z - F.z) ** 2; if (d2 > R * R) continue; this.near.push(p); this.cum.push(T += p.w * Math.exp(-d2 / s2)); } this.sum = T; }
   place(c, cam) {                // put a car on a street near the viewer, clear of others and never right in front of the camera
@@ -189,6 +221,13 @@ export class People {
 // people on the pavements of whichever streets the viewer is near
 export class Walkers {
   constructor(group, traffic, mat, n, shut) { this.t = traffic; const c = crowd(group, mat, n); this.m = c.m; this.shut = shut; this.a = []; for (let i = 0; i < n; i++) { this.a.push({ off: 0, s: 0, v: 1 + .55 * hash(i, 5), d: hash(i, 2) < .5 ? 1 : -1, k: .92 + .16 * hash(i, 8), x: null }); c.aG.array[i] = .1 + hash(i, 12); } this.i = 0; this.list = []; this.at = 0; this.o = {}; }
+  setCount(n) {
+    this.pool ??= this.a;
+    this.a = this.pool.slice(0, n);
+    this.m.count = n;
+    this.i = 0;
+    this.at = 0;
+  }
   place(p) { const g = this.list[Math.floor(Math.random() * this.list.length)], q = this.t.paths[g.i], sw = { primary: 5, secondary: 4.5, trunk: 4 }[q.cls] || 3.5; if (q.cls === 'motorway' || q.nw) return; const side = q.one || Math.random() < .5 ? 1 : -1; p.p = q; p.s = Math.min(q.t.L - 1, g.s + Math.random() * 60); p.off = side * (q.w / 2 + sw * (.62 + .3 * Math.random())); const e = r => { const n = this.t.next(q, r)[0]; return n && n[3] ? n[0].w / 2 + 3 : 0; }; p.lo = Math.max(e(true), p.s - 90); p.hi = Math.max(p.lo + 1, Math.min(q.t.L - e(false), p.s + 90)); p.s = Math.max(p.lo, Math.min(p.hi, p.s)); }
   lane(q, x, z, o, off) { const e = Math.sign(off), nx = -o.dz * e, nz = o.dx * e; return this.t.along(x, z, o.dx, o.dz, .4) || this.t.along(x + nx * 5, z + nz * 5, o.dx, o.dz, 1.5, q) || this.t.along(x + nx * 10, z + nz * 10, o.dx, o.dz, 1.5, q); }
   update(dt, cam, on, range) {

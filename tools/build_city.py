@@ -1091,5 +1091,5 @@ if __name__ == '__main__':
     if try_: sys.exit()
     build(os.path.join(raw, 'binhai'), (37.075, 119.135, 37.145, 119.225), (37.108763, 119.179351), out, 11, False)
     p = os.path.join(out, 'meta.json'); meta = json.load(open(p))      # file sizes drive the loading bar
-    meta['bytes'] = {f[:-5]: os.path.getsize(os.path.join(out, f)) for f in sorted(os.listdir(out)) if f != 'meta.json'}
+    meta['bytes'] = {f[:-5]: os.path.getsize(os.path.join(out, f)) for f in sorted(os.listdir(out)) if f.endswith('.json') and f != 'meta.json'}
     json.dump(meta, open(p, 'w'))

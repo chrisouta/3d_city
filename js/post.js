@@ -37,11 +37,11 @@ export class Post {
     this.w = this.h = 0;
   }
   size(w, h) {
-    if (w === this.w && h === this.h) return; this.w = w; this.h = h; this.dispose(); const H = THREE.HalfFloatType, o = { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+    if (w === this.w && h === this.h) return; this.dispose(); this.w = w; this.h = h; const H = THREE.HalfFloatType, o = { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
     const depth = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); this.rt = new THREE.WebGLRenderTarget(w, h, { samples: 4, depthTexture: depth, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace }); this.rt.isXRRenderTarget = true; this.rt.texture.internalFormat = 'RGBA8';      // drawn exactly like the screen: tone mapping and colour space included
     this.half = new THREE.WebGLRenderTarget(Math.ceil(w / 2), Math.ceil(h / 2), { ...o, type: H, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.mips = []; for (let i = 1; i <= 5; i++) this.mips.push(new THREE.WebGLRenderTarget(Math.max(2, w >> i + 1), Math.max(2, h >> i + 1), { ...o, type: H }));
   }
-  dispose() { this.rt?.depthTexture.dispose(); for (const t of [this.rt, this.half, ...(this.mips || [])]) t?.dispose(); }
+  dispose() { this.rt?.depthTexture.dispose(); for (const t of [this.rt, this.half, ...(this.mips || [])]) t?.dispose(); this.rt = this.half = null; this.mips = []; this.w = this.h = 0; }
   pass(m, to, clear = false) { this.tri.material = m; this.R.setRenderTarget(to); this.R.render(this.sc, this.cam); }
   render(scene, cam, night, on) {
     const R = this.R; if (!on || !this.ok) { R.render(scene, cam); return; } const s = R.getDrawingBufferSize(this._s ||= new THREE.Vector2()); this.size(s.x, s.y);

@@ -5,6 +5,7 @@ Uses the English name from OpenStreetMap where there is one; otherwise pinyin pl
 """
 import json, os, re, sys
 from pypinyin import lazy_pinyin
+from pack import pack
 
 raw, out = sys.argv[1], sys.argv[2]
 END = [('服务中心', 'Service Centre'), ('实训中心', 'Training Centre'), ('门诊楼', 'Outpatient Building'), ('病房楼', 'Ward Building'), ('图书楼', 'Library'), ('产业园', 'Industrial Park'), ('工业园', 'Industrial Park'), ('科技园', 'Science Park'), ('开发区', 'Development Zone'), ('管理局', 'Bureau'), ('火车站', 'Railway Station'), ('车间', 'Workshop'), ('仓库', 'Warehouse'), ('厂房', 'Factory Hall'), ('工厂', 'Factory'), ('铁路桥', 'Railway Bridge'), ('东门', 'East Gate'), ('西门', 'West Gate'), ('南门', 'South Gate'), ('北门', 'North Gate'), ('中心校', 'Central School'), ('居委会', "Residents' Committee"), ('幼儿园', 'Kindergarten'), ('实验小学', 'Experimental Primary School'), ('实验学校', 'Experimental School'), ('小学', 'Primary School'), ('中学', 'Middle School'), ('大学', 'University'), ('学院', 'College'), ('学校', 'School'),
@@ -41,15 +42,28 @@ def latin(n):
 
 en = {}
 for f in ('roads', 'areas', 'buildings', 'extra', 'pois'):
-    for e in json.load(open(os.path.join(raw, 'city', f + '.json'))).get('elements', []) if isinstance(json.load(open(os.path.join(raw, 'city', f + '.json'))), dict) else json.load(open(os.path.join(raw, 'city', f + '.json'))):
+    with open(os.path.join(raw, 'city', f + '.json')) as src:
+        items = json.load(src)
+    for e in items.get('elements', []) if isinstance(items, dict) else items:
         t = e.get('tags', {}); a, b = t.get('name'), t.get('name:en')
         if a and b and a not in en and not re.search(r'[\u4e00-\u9fff]', b): en[a] = b
-names = json.load(open(os.path.join(out, 'city-street.json')))[0][1:] + [r[1] for r in json.load(open(os.path.join(out, 'city-street.json'))) if r[0] == 'biz'] + [b[3] for b in json.load(open(os.path.join(out, 'city-buildings.json'))) if b[3]]
+with open(os.path.join(out, 'city-street.json')) as f:
+    street = json.load(f)
+with open(os.path.join(out, 'city-buildings.json')) as f:
+    buildings = json.load(f)
+names = street[0][1:] + [r[1] for r in street if r[0] == 'biz'] + [b[3] for b in buildings if b[3]]
 o = {n: en.get(n) or latin(n) for n in dict.fromkeys(names)}
 for n in re.findall(r"zh: '([^']+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'js', 'places.js')).read()): o[n] = ''.join(lazy_pinyin(n))      # cards already carry an English name
 json.dump(o, open(os.path.join(out, 'city-names.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+# English translations such as "Shengli East Street" also need a full pinyin search key.
+py = {n: ''.join(lazy_pinyin(n)) for n in o}
+with open(os.path.join(out, 'city-pinyin.json'), 'w') as f:
+    json.dump({n: v for n, v in py.items() if v.lower() != o[n].lower()}, f,
+              ensure_ascii=False, separators=(',', ':'))
 print(len(o), 'names,', sum(n in en for n in o), 'from the map', os.path.getsize(os.path.join(out, 'city-names.json')) // 1024, 'KB')
 print(list(o.items())[:9], list(o.items())[300:330])
 p = os.path.join(out, 'meta.json'); meta = json.load(open(p))      # last step of a rebuild: file sizes drive the loading bar
 meta['bytes'] = {f[:-5]: os.path.getsize(os.path.join(out, f)) for f in sorted(os.listdir(out)) if f.endswith('.json') and f != 'meta.json'}
 json.dump(meta, open(p, 'w'))
+
+pack(out)

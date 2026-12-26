@@ -10,18 +10,53 @@ Or run it on your own computer, from this folder:
 
     python3 -m http.server 8000
 
-Then open http://localhost:8000. The page needs WebGL 2 and an internet connection,
-because three.js loads from a public CDN. The fonts are part of the site (`fonts/`, made by `tools/fonts.py`).
+Then open http://localhost:8000. The page needs WebGL 2. Three.js r170, OrbitControls and
+their MIT licence are in `vendor/`. The fonts are part of the site (`fonts/`, made by `tools/fonts.py`).
+The local server works offline. Serve the full folder over HTTP so that module workers can load.
 
 The interface is in Chinese by default. The English/中文 button at the top right switches it and remembers the
 choice. Add `?lang=en` to a link to open it in English: https://chrisouta.github.io/3d_city/?lang=en
 
 Add a landmark id to open it directly, for example `http://localhost:8000/#towers`. The ids are in
-`js/places.js`. When running locally, `#place=towers&t=19.3&q=high` also sets the hour and detail level.
+`js/places.js`. `#place=towers&t=19.3&q=high` also sets the hour and detail level.
 
 The page can orbit, fly at street level, ride along (bus, train, airliner, kite and more) and run a
 tour. "Places" has a search box that takes Chinese, pinyin or English. "Layers" holds weather, sound,
 fireworks, detail level and a button that copies a link to the current view.
+
+## How loading works
+
+The city and coast load separately. A module worker builds one kilometre of buildings at a time,
+starting around the selected place. The main thread receives typed arrays by transfer. Nearby
+blocks include roof details and industrial yards. Distant blocks use simpler geometry. The
+quality setting controls the distance, traffic, walkers, shadows and post-processing.
+
+Tree data loads in four-kilometre regions as the camera moves. The building index stays available
+for picking and flight collisions while the meshes are generated. After a WebGL context interruption
+the map rebuilds the visible meshes from the same data and retains the camera and settings.
+
+## Tests
+
+Use Node.js 20 or newer. The browser test launches Chrome with WebGL 2 and runs a temporary
+HTTP server on the loopback interface. Set `CHROME` to a Chromium executable if needed.
+
+    npm ci
+    npm test
+    npm run test:browser
+
+The first test compares all unpacked records with their JSON sources and checks translations and
+tour references. The browser suite covers both maps, search, rides, streaming, layer and quality
+changes, repeated WebGL recovery, mobile layout, fallbacks and retry screens.
+
+Run `npm run benchmark` for three high-quality launches in isolated browser contexts.
+The measurements cover time to `weifang.ready`, compressed map requests and CPU geometry
+arrays 500 ms after startup and again after the queue drains. These counts exclude GPU memory.
+Use the same hardware and Chrome configuration for comparisons.
+
+On the development machine (RTX 5090, Chrome, 1440 × 900, loopback HTTP) the median time
+to readiness dropped from 6.96 s to about 3.9 s. With all 406 city blocks present,
+about 330 MB remained in CPU geometry arrays. The original build used 818 MB at startup.
+Distant blocks can still be building when the camera becomes available.
 
 ## What is real
 
@@ -62,18 +97,27 @@ fireworks, detail level and a button that copies a link to the current view.
 - Trees: canopy height maps by Meta and the World Resources Institute, CC BY 4.0.
 - Colours and shadows contain modified Copernicus Sentinel data 2026.
 
-Details are in `raw/atlas/LICENCE.txt`.
+Details are in `raw/atlas/LICENCE.txt`. The same data licences cover the corresponding compressed
+copies in `data/packed/`.
 
 ## Rebuild the map data
 
     tools/fetch_osm.sh raw                     # optional: download fresh extracts
-    pip install numpy scipy shapely mapbox_earcut opencv-python-headless
-    python3 tools/build_city.py raw data       # a few minutes; run the five in this order
-    python3 tools/build_fronts.py raw data     # which walls face a public street and so carry shop fronts; again with the word binhai at the end
+    pip install numpy scipy shapely mapbox_earcut opencv-python-headless Pillow pypinyin
+    python3 tools/build_city.py raw data       # a few minutes. Run in this order
+    python3 tools/build_fronts.py raw data     # which walls face a street
+    python3 tools/build_fronts.py raw data binhai
     python3 tools/build_street.py raw data
     python3 tools/build_parking.py data      # rows of parked cars; needs numpy and Pillow
     python3 tools/build_coast.py raw data
-    python3 tools/build_names.py raw data      # needs: pip install pypinyin
+    python3 tools/build_names.py raw data      # also refreshes data/packed/ and data/meta.json
+
+To repack existing JSON after edits, run `python3 tools/pack.py data` and `npm test`.
+The packer uses the Python standard library. Its gzip-compressed files store regular buildings
+and trees as little-endian binary records. Variable-length polygons and other layers retain their
+JSON structure. Keep the original JSON for browsers without streaming decompression and for
+recovery if a pack cannot be loaded. GitHub Pages excludes raw inputs, development tools and
+tests through `_config.yml`.
 
 The satellite data in `raw/atlas/` is made by the scripts in `tools/satellite/`, run in this order:
 `fetch_images.py`, `fetch_buildings.py`, `fetch_outlines.py`, `buildings.py`, `trees.py`, `tracks.py`, `water.py` (river banks the map draws too coarsely), then `build_city.py`, then
@@ -85,7 +129,10 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | Path | Holds |
 | --- | --- |
 | `index.html`, `css/` | page and styling |
-| `js/main.js` | camera, modes, interface, frame loop |
+| `js/main.js` | camera, modes, interface, WebGL recovery and frame loop |
+| `js/world.js`, `js/data.js`, `js/packed.js` | scene construction, regional requests and decoding |
+| `js/tiles.js`, `js/tile-worker.js`, `js/tile-geometry.js` | mesh scheduling, level of detail, generation and disposal |
+| `js/search.js` | search index for Chinese, pinyin and English |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
 | `js/mural.js` | the two reliefs on the kite museum, redrawn from photographs |
 | `js/palace.js` | People's Square: Workers' Palace, observation towers, city hall, the mosaics in the paving |

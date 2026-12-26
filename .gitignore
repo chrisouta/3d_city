@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 raw/sat/
 raw/city/carriage.json
+
+.dev/
+node_modules/

@@ -215,7 +215,7 @@ export class Detail {
   }
   *make(k) {
     const m = new Mesher(6000), q = new Quads(); q.names = new Quads(); let n = 0;
-    for (const id of this.home.get(k) || []) { dress(m, q, id >= 0 ? this.B[id] : this.I[-1 - id], id >= 0, this.bg); if (++n % 2 === 0) yield; }
+    for (const id of this.home.get(k) || []) { if (!this.inferred && id < 0 && this.I[-1-id][7] == null) continue; dress(m, q, id >= 0 ? this.B[id] : this.I[-1 - id], id >= 0, this.bg); if (++n % 2 === 0) yield; }
     for (const r of this.props.get(k) || []) { const x = r[1] / 10, z = r[2] / 10, a = r[3], s = hash(x, z), t = KINDS[r[0]]; if (t === 'shelter') shelter(m, q, x, z, a, this.text, r[4], s); else if (t === 'street') street(m, q, x, z, a, this.text, r[4]); else if (t === 'gantry') gantry(m, q, x, z, a, this.text, r[4], r[5]); else PROP[t](m, q, x, z, a, s); if (++n % 6 === 0) yield; }
     for (const [w, sd, r2, hid] of this.base.get(k) || []) { shopsOn(w, m, q, 6, sd, this.bg, r2, hid); if (++n % 3 === 0) yield; }
     for (const f of this.fence.get(k) || []) { fence(m, f); if (++n % 12 === 0) yield; } for (const r of this.gate.get(k) || []) gate(m, q, r, this.text);
@@ -225,7 +225,21 @@ export class Detail {
   }
   // build the nearest missing cell, a few milliseconds at a time
   update(cam, range, inferred, ms = 4, look = null) {
-    this.sign.emissiveIntensity = U.uNight.value * .95; const on = range > 0 && inferred && cam.y < range * 1.6; if (on !== this.on) { this.on = on; for (const c of this.cells.values()) for (const o of c.o) o.visible = on; } if (!on) return;
+    this.sign.emissiveIntensity = U.uNight.value * .95;
+    const on = range > 0 && cam.y < range * 1.6;
+    if (this.inferred !== inferred || !on && this.on) {
+      // Rebuild mixed cells with the new selection. Street furniture, mapped
+      // and traced buildings remain independent of inferred building visibility.
+      this.job = null;
+      for (const cell of this.cells.values()) for (const o of cell.o) {
+        this.g.remove(o);
+        o.geometry.dispose();
+      }
+      this.cells.clear();
+      this.inferred = inferred;
+    }
+    this.on = on;
+    if (!on) return;
     const a = Math.floor(cam.x / 100), b = Math.floor(cam.z / 100), R = Math.ceil(range / 100), dist = (i, j) => Math.hypot(Math.max(0, Math.abs(cam.x - i * 100 - 50) - 50), Math.max(0, Math.abs(cam.z - j * 100 - 50) - 50), cam.y * .6);
     for (const [k, c] of this.cells) if (dist(c.a, c.b) > range * 1.3) { for (const o of c.o) { this.g.remove(o); o.geometry.dispose(); } this.cells.delete(k); }
     const t0 = performance.now();

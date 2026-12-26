@@ -1,6 +1,6 @@
 // Mesher: collects triangles for everything built from walls, roofs, tubes and shells.
 // Every vertex carries facade data so one material can draw brick, glass, tiles and steel.
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 
 // surface styles understood by the shader in facade.js
 export const S = {

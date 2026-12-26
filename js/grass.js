@@ -4,7 +4,6 @@
 import * as THREE from 'three';
 import { U } from './facade.js';
 import { groundMaterial } from './ground.js';
-import { skirtMat } from './buildings.js';
 import { hash } from './mesher.js';
 
 const SPAN = 256, PX = 1024;
@@ -81,10 +80,10 @@ export class Meadow {
     this.bush = new THREE.Mesh(field(shrub(), 2100, P2, 7), plantMaterial(this.shared, { uP: { value: P2 }, uBrush: { value: 1 } }, BUSH));
     for (const m of [this.grass, this.bush]) { m.frustumCulled = false; m.receiveShadow = true; m.visible = false; scene.add(m); }
   }
-  setWorld(name, tiles, skirts, coast, solid) {
+  setWorld(name, tiles, mask, coast, solid) {
     if (!this.worlds.has(name)) {
-      const s = new THREE.Scene(), gm = groundMaterial(coast, true), sm = skirtMat(true), copy = (o, m, r) => { const c = new THREE.Mesh(o.geometry, m); c.position.copy(o.position); c.renderOrder = r; s.add(c); };
-      for (const t of tiles) copy(t, gm, t.renderOrder); for (const k of skirts) copy(k, sm, 9);
+      const s = new THREE.Scene(), gm = groundMaterial(coast, true), copy = (o, m, r) => { const c = new THREE.Mesh(o.geometry, m); c.position.copy(o.position); c.renderOrder = r; s.add(c); };
+      for (const t of tiles) copy(t, gm, t.renderOrder); s.add(mask);
       const bare = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'void main(){ gl_FragColor=vec4(0.); }' });       // nothing grows under or inside the hand-built places
       solid.updateMatrixWorld(true); solid.traverse(o => { if (!o.isMesh || o.userData.sign || o.isInstancedMesh) return; const c = new THREE.Mesh(o.geometry, bare); c.matrixAutoUpdate = false; c.matrix.copy(o.matrixWorld); c.renderOrder = 20; s.add(c); });
       this.worlds.set(name, s);

@@ -3,7 +3,8 @@
 const G = 120, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export class Near {                    // how many points of a set lie around a place, on a coarse grid
-  constructor(pts) { this.m = new Map(); for (const p of pts) { const k = this.key(p[0], p[1]); this.m.set(k, (this.m.get(k) || 0) + 1); } }
+  constructor(pts) { this.m = new Map(); for (const p of pts) this.add(p[0],p[1]); }
+  add(x,z) { const k = this.key(x,z); this.m.set(k,(this.m.get(k)||0)+1); }
   key(x, z) { return Math.floor(x / G) * 8192 + Math.floor(z / G); }
   at(x, z) { let n = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) n += (this.m.get(this.key(x + i * G, z + j * G)) || 0) * (i || j ? .5 : 1); return n; }
 }

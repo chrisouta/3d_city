@@ -1,6 +1,5 @@
 // Works yards: containers, lorries at loading doors, pipe and coil stacks, pallets, heaps and silos
 // beside the sheds. Placed by rule in tools/build_street.py, merged per square kilometre here.
-import * as THREE from 'three';
 import { Mesher, S, lin, hash } from './mesher.js';
 
 const BOX = ['#b5432f', '#2f5f93', '#2d7a5c', '#d08a2c', '#8b9298', '#7b3b32', '#e3e0d6', '#355a7a'].map(c => lin(c)), RUST = lin('#8a5a3c'), STEEL = lin('#a9b2b8'), WOODY = lin('#b08a5a'), DARK = lin('#23272a'), WHITE = lin('#e6e8e6');
@@ -25,12 +24,8 @@ const DRAW = [
     B(0, 0, -8.5, 17, 3.7, 6.5, S.retail, WHITE, { seed: h }); B(0, 3.7, -8.5, 17.4, .8, 6.9, S.paint, c1); B(0, 3.9, -8.5, 17.5, .25, 7, S.paint, c2); B(14.5, 0, 9.5, 2, 6.6, .4, S.paint, c1); B(14.5, 1.4, 9.5, 1.7, 3.2, .46, S.glow, lin('#dfe6ea')); B(14.5, 4.9, 9.5, 1.7, 1.2, .46, S.paint, c2); for (let k = 0; k < 4; k++) B(14.5, 1.7 + k * .72, 9.5, 1.3, .34, .5, S.matte, DARK);
   }];
 
-export function yards(group, rec, facade) {
-  const T = new Map(), out = []; for (const r of rec) { const k = Math.floor(r[2] / 1e4) + ',' + Math.floor(r[3] / 1e4); (T.get(k) || T.set(k, []).get(k)).push(r); }
-  for (const [k, l] of T) {
-    const m = new Mesher(6000), [a, b] = k.split(',').map(Number);
-    for (const [, kind, X, Z, ang, n] of l) { const x = X / 10, z = Z / 10, c = Math.cos(ang), s = Math.sin(ang); DRAW[kind](m, (u, y, v) => [x + u * c - v * s, y, z + u * s + v * c], x, z, ang, n, hash(z, x)); }
-    const o = new THREE.Mesh(m.geometry(), facade); o.castShadow = o.receiveShadow = true; o.userData = { cx: a * 1000 + 500, cz: b * 1000 + 500 }; group.add(o); out.push(o);
-  }
-  return out;
+export function yardGeometry(l) {
+  const m = new Mesher(4096);
+  for (const [, kind, X, Z, ang, n] of l) { const x = X / 10, z = Z / 10, c = Math.cos(ang), s = Math.sin(ang); DRAW[kind](m, (u, y, v) => [x + u * c - v * s, y, z + u * s + v * c], x, z, ang, n, hash(z, x)); }
+  return m.geometry();
 }

@@ -1,7 +1,7 @@
 // One physically based material that draws every wall and roof in the city.
 // Windows, balconies, shop signs, tiles and lattices are computed in the shader from
 // metres along the wall, so they stay sharp close up and average out far away.
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.min.js';
 
 export const U = { uNight: { value: 0 }, uTime: { value: 0 }, uLate: { value: 0 }, uTint: { value: 0 }, uWet: { value: 0 }, uSnow: { value: 0 } };  // uTint: 0..1, colour buildings by data source
 
