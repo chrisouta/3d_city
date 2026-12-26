@@ -207,6 +207,12 @@ def main(raw, data):
     N_ = json.load(open(os.path.join(data, 'city-network.json')))
     for r in N_:
         if r[0] == 'pond': hedges.append(['fence', 7] + r[1:])
+        if r[0] == 'bank':       # reeds along the sloping banks outside the centre
+            k_ = {50: 10, 25: 11}.get(r[1], 12); P_ = [(r[i], r[i + 1]) for i in range(2, len(r) - 1, 2)]; run = []
+            for p_ in P_ + [None]:
+                if p_ and math.hypot(p_[0] / 10 + 700, p_[1] / 10) >= 4300: run.append(p_); continue
+                if len(run) > 1: hedges.append(['fence', k_] + [v for q_ in run for v in q_])
+                run = []
     mw = [w for w in ways if w['h'] == 'motorway' and not w['br']]; mu = [w['ls'].buffer(w['w'] / 2, cap_style=2) for w in mw]; mt_ = STRtree(mu) if mu else None; gr = 0; done_ = set()
     lk = STRtree([w['ls'] for w in ways if w['h'].endswith('_link')]); lkw = [w['ls'] for w in ways if w['h'].endswith('_link')]
     for w in mw:

@@ -186,11 +186,17 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
     const P = pairs(r, 1); P.pop(); const n = P.length, N = P.map((p, i) => { const a = P[(i + n - 1) % n], b = P[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dz / l, -dx / l]; });
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, [ax, az] = P[i], [bx, bz] = P[j], k = 1.5, L = Math.hypot(bx - ax, bz - az); if (L < .05) continue; const c = [ax + N[i][0] * k, POND_Y - .35, az + N[i][1] * k], d = [bx + N[j][0] * k, POND_Y - .35, bz + N[j][1] * k], o = [-N[i][0] * .5, -N[i][1] * .5], o2 = [-N[j][0] * .5, -N[j][1] * .5]; low.quad([bx + o2[0], .06, bz + o2[1]], [ax + o[0], .06, az + o[1]], c, d, mud, S.rock, .4, [0, 0, L, 0, L, 2, 0, 2]); }
   }
+  // rivers outside the centre lie between sloping banks: scrub above, earth at the waterline
+  const scrub = lin('#5f7038');
+  const slope = (P, S0) => {
+    const n = P.length - 1, N = P.map((p, i) => { const a = P[(i + n - 1) % n], b = P[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dz / l, -dx / l]; });
+    for (let i = 0; i < n; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], j = i + 1, L = Math.hypot(bx - ax, bz - az); if (L < .05 || core(ax, az) || edge(ax, az) && edge(bx, bz)) continue; const at = (p, m, k, y) => [p[0] + m[0] * k, y, p[1] + m[1] * k]; const rows = [[-.5, .06], [S0 * .42, -1.25], [S0, WATER_Y - .55]]; for (let q = 0; q < 2; q++) { const [k0, y0] = rows[q], [k1, y1] = rows[q + 1], w = Math.hypot(k1 - k0, y1 - y0); low.quad(at(P[j], N[j], k0, y0), at(P[i], N[i], k0, y0), at(P[i], N[i], k1, y1), at(P[j], N[j], k1, y1), q ? mud : scrub, q ? S.rock : S.hedge, .4, [0, 0, L, 0, L, w, 0, w]); } }
+  };
   for (const r of net) if (r[0] === 'bank') {
-    const P = pairs(r, 1); let u = 0;
+    const P = pairs(r, 2); let u = 0; slope(P, r[1] / 10);
     for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1]; if (edge(ax, az) && edge(bx, bz)) continue; const L = Math.hypot(bx - ax, bz - az);
-      low.wall(ax, az, bx, bz, WATER_Y - .5, 0, u, S.stone, stone);
+      if (core(ax, az)) low.wall(ax, az, bx, bz, WATER_Y - .5, 0, u, S.stone, stone);
       if (core(ax, az) && L > .5) { const n = Math.ceil(L / 24); for (let j = 0; j < n; j++) { const f = j / n, g = (j + 1) / n, X = ax + (bx - ax) * f, Z = az + (bz - az) * f, X2 = ax + (bx - ax) * g, Z2 = az + (bz - az) * g; if (nearBridge((X + X2) / 2, (Z + Z2) / 2)) continue; up.wall(X, Z, X2, Z2, 0, 1.05, u + L * f, S.rail, marble); } }
       u += L;
     }

@@ -57,6 +57,7 @@ DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 440
          (852, -741, 44, 30, 0), (937.5, -680, 50, 24, 0), (1003, -690, 34, 40, .1), (1023, -848, 52, 22, 0), (973, -627, 18, 16, 0), (983, -776, 12, 12, 0),      # Vocational College and the newspaper
          (2106, -463, 42, 32, -.4), (2090, -506, 30, 12, 0), (2110, -335, 40, 18, 0), (2064, -335.5, 44, 16, 0),      # College of Information Technology
          (-2464, -1088, 32, 25, 0), (-2536, -1088, 30, 26, 0), (-2527, -1074.5, 18, 9, 0), (-1036, 162, 20, 11, 0), (-1066, 284, 10, 10, 0), (-968, 258, 7, 7, .4),      # north wall, Dongyuan Park
+         (104.3, 633.2, 34.5, 7, .264), (109.6, 621.7, 38, 7.6, .433), (103.6, 644.6, 42, 12.4, .22), (133.5, 640.5, 8, 8, 0), (173.5, 659.3, 20, 20, 0), (191.5, 653, 2, 8.4, -.35), (148, 627, 3, 2, 0),      # Ledaoyuan: js/camp.js
          (3304, 751, 44, 10, -.26), (3307.5, 765, 28, 28, -.26), (3298, 730, 13, 46, -.26), (3168, 471, 66, 28, .04), (3167, 543.5, 64, 26, 0), (3167, 624, 64, 26, 0), (3795, -657, 52, 30, 0), (3853, -621.5, 20, 4, 0),      # animal science college and the towers behind it, Beihai School: js/spots.js
          (5418, -1140, 14, 10, 0), (5423, -1133, 8, 5, 0), (5439, -1134, 13, 3, 0), (5431, -1134, 16, 20, 0), (5370, -1165, 40, 23, 0), (-2105.5, 1015.5, 19, 9, 1.27), (-1731.5, 918.2, 6, 6, .75),      # Zhiyuan school, waterfall in the People's Park
          (-2190.5, 410, 54, 53.5, .04), (-2100, 300.5, 25, 44, .29), (-2068, 300, 32, 46, .19), (-2080, 281, 20, 11, .19), (1351, 2282, 41, 44, 0),      # domed corner house, cultural palace, Ledao church: js/center.js
@@ -67,7 +68,7 @@ DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 440
          (-1665.8, 865.0, 68, 7, -0.44), (-1594.4, 818.5, 44, 5, -0.913), (-1615.5, 768.1, 30, 16, -0.913), (-1559.9, 701.1, 34, 15, -0.913), (-1536.9, 713.8, 8, 8, 0), (-1528.1, 687.7, 14, 8, -0.613), (-1511, 455, 6, 6, 0),
          (-122, -655, 19, 17, -.08), (-111, -616, 5, 3, 0), (-137.6, -742, 45, 28, -.088), (-165.5, -652.5, 7, 8, 0), (-86, -762, 7, 8, 0), (-164.5, -632, 30, 10, -.055), (-156, -607, 19, 9, -.5), (-181, -762, 13, 24, -.08), (-86, -600.5, 13, 3, -.08),
          (-1531.8, -1267.2, 39, 5, -1.214), (-1518, -1283, 16, 5, .343), (-1525.6, -1286.3, 8, 8, .35), (-1667, -1302, 26, 36, 0), (-1670, -1273, 9, 9, 0)]      # old town;      # river garden;      # coach station with the shadow traced beside it, maternity hospital
-SKIP = {486388578, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
+SKIP = {486388578, 1064554563, 1064554564, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
         998772727, 998772731, 807295589, 803044635, 342316535, 554924841, 1237990856, 801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
         427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
@@ -254,6 +255,11 @@ def build(raw, bbox, origin, out, seed, city):
 
     def U(k): return make(unary_union([r[0] for r in area[k]])) if area[k] else Polygon()
     wpoly = U('water')
+    fw_ = os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'water.json')      # shorelines from the satellite where the map has only the line of a river
+    if city and os.path.exists(fw_):
+        seen_ = make(unary_union([make(Polygon([(r_[0][i] / 10, r_[0][i + 1] / 10) for i in range(0, len(r_[0]), 2)], [[(h[i] / 10, h[i + 1] / 10) for i in range(0, len(h), 2)] for h in r_[1:]])) for r_ in json.load(open(fw_))])).intersection(C.ext).difference(wpoly.buffer(12))
+        seen_ = make(unary_union([seen_, Polygon([(9050, -1722), (9000, -1722), (8955, -1722), (8922, -1708), (8903, -1680), (8890, -1655), (8872, -1640), (8880, -1615), (8900, -1640), (8922, -1655), (8940, -1680), (8965, -1688), (9005, -1690), (9050, -1692)]).buffer(2)]))      # side channel under the red bridge
+        seen_ = make(seen_.buffer(-3).buffer(3)); seen_ = [p for p in polys(seen_) if p.area > 500]; print('water seen from space', len(seen_), round(sum(p.area for p in seen_) / 1e6, 2), 'km2'); wpoly = make(unary_union([wpoly] + seen_))
     wl = [l.buffer(w, cap_style=2) for l, w in wlines]
     # keep line-buffer water only where no polygon already covers the river
     water = make(unary_union([wpoly] + [b.difference(wpoly.buffer(25)) for b in wl])).intersection(C.ext)
@@ -959,7 +965,8 @@ def build(raw, bbox, origin, out, seed, city):
     banks = []; wtiles = []; kp = 0
     for p in polys(water):
         f_ = pond(p); kp += f_
-        for rg in [p.exterior] + list(p.interiors): banks.append(['pond' if f_ else 'bank'] + [q(v) for c in rg.coords for v in c])
+        slope = 50 if p.buffer(-7).area > .25 * p.area else 25 if p.buffer(-3.5).area > .25 * p.area else 12
+        for rg in [p.exterior] + list(p.interiors): banks.append((['pond'] if f_ else ['bank', slope]) + [q(v) for c in rg.coords for v in c])
         v, i = tri(p); wtiles.append([[q(k) for a in v for k in a], [int(k) for k in i], f_])
     print('ponds', kp, 'of', len(wtiles), 'waters')
     power = [[q(v) for p in C.line(e['geometry']) for v in p] for e in X if e['type'] == 'way' and e['tags'].get('power') == 'line']

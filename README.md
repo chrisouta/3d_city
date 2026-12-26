@@ -75,7 +75,7 @@ Details are in `raw/atlas/LICENCE.txt`.
     python3 tools/build_names.py raw data      # needs: pip install pypinyin
 
 The satellite data in `raw/atlas/` is made by the scripts in `tools/satellite/`, run in this order:
-`fetch_images.py`, `fetch_buildings.py`, `fetch_outlines.py`, `buildings.py`, `trees.py`, `tracks.py`, then `build_city.py`, then
+`fetch_images.py`, `fetch_buildings.py`, `fetch_outlines.py`, `buildings.py`, `trees.py`, `tracks.py`, `water.py` (river banks the map draws too coarsely), then `build_city.py`, then
 `land.py city` and `land.py binhai`.
 They also need `pip install rasterio pyproj scikit-learn` and download about 900 MB into `raw/sat/`.
 
@@ -86,7 +86,7 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
-| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge |
+| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square |
 | `js/cars.js` | cars, four kinds of city bus, lorries, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |
 | `js/i18n.js` | language switch; Chinese is in `index.html`, English in its `data-en` attributes |

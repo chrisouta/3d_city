@@ -58,6 +58,18 @@ export function spots({ add, sign }) {
     for (let i = 0; i < 16; i++) { const [x, z] = P(f, -8 + hash(i, 1) * 16, -5 - hash(i, 2) * 3); m.ball(x, 1.8 + 1.4 * hash(i, 4), z, 1.3 + hash(i, 3), lin(i % 3 ? '#4f6d33' : '#64803d'), S.hedge, 8, 6, .8); }
   }, { cap: 9000 });
 
+  // ---------------------------------------------------------------- Zhuoshui Cultural Park: red arched footbridge, pavilion with benches, raft
+  add('zhuohe', m => {
+    const A = [8905, -1698], B = [8936, -1662], L = Math.hypot(B[0] - A[0], B[1] - A[1]), f = frame((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, Math.atan2(B[1] - A[1], B[0] - A[0])), rd = lin('#7d2420'), dk = lin('#5c1a18'), wd = lin('#a08a7a'), con = lin('#b9b5ab'), W = 1.3;
+    const Y = u => .25 + 2.7 * Math.pow(Math.max(0, Math.cos(Math.min(1, Math.abs(u) / 11.5) * Math.PI / 2)), 2), n = 34, U = i => -L / 2 + L * i / n;
+    for (let i = 0; i < n; i++) { const a = U(i), b = U(i + 1), ya = Y(a), yb = Y(b), und = u => Math.abs(u) < 7.2 ? Y(u) - .35 - .5 * (Math.abs(u) / 7.2) ** 2 : Y(u) - .5; m.quad(f(a, ya, W), f(b, yb, W), f(b, yb, -W), f(a, ya, -W), wd, S.wood, .95, [0, a, 0, b, 2 * W, b, 2 * W, a]); m.quad(f(a, und(a), -W), f(b, und(b), -W), f(b, und(b), W), f(a, und(a), W), dk, S.matte);
+      for (const e of [1, -1]) { const v = e * W, q = [f(a, und(a), v), f(b, und(b), v), f(b, yb, v), f(a, ya, v)]; m.quad(...(e > 0 ? q : q.reverse()), rd, S.paint); const T = h => [f(a, ya + h, v), f(b, yb + h, v)]; m.tube(...T(1.12), .05, rd, S.paint, 5); m.tube(...T(.78), .035, rd, S.paint, 4); m.tube(...T(.12), .035, rd, S.paint, 4); m.tube(f(a, ya + .12, v), f(b, yb + .78, v), .028, rd, S.paint, 4); m.tube(f(a, ya + .78, v), f(b, yb + .12, v), .028, rd, S.paint, 4); box(m, f, a, ya - .1, v, .13, 1.4, .13, rd, S.paint); } }
+    for (const u of [-4.2, 4.2]) for (const v of [-.9, .9]) { const [x, z] = P(f, u, v); m.cyl(x, -3.2, z, .2, .2, Y(u) + 2.7, 10, S.matte, con); } for (const u of [-19, -13, 13, 19]) for (const v of [-.9, .9]) { const [x, z] = P(f, u, v); m.cyl(x, -3.2, z, .17, .17, 3.1, 8, S.matte, con); }
+    kiosk(m, 8951, -1658, 6.2, .4, { post: lin('#4a2e27'), tile: lin('#6b4a3d'), eave: 3.4, rise: 2.1 }); const g = frame(8951, -1658, .4), br = lin('#4a2c25'); for (let k = 0; k < 3; k++) { const h = frame(8951, -1658, .4 + k * Math.PI / 2); box(m, h, 0, .85, 1.75, 3.6, .07, .42, br, S.wood); for (const u of [-1.4, -.5, .5, 1.4]) box(m, h, u, .45, 1.75, .1, .4, .34, br, S.wood); box(m, h, 0, 1.28, 2.02, 3.7, .07, .06, br, S.wood); for (let i = 0; i < 12; i++) box(m, h, -1.7 + i * .31, .92, 1.98, .05, .36, .05, br, S.wood); for (let i = 0; i < 8; i++) box(m, h, -1.6 + i * .46, 2.62, 1.92, .05, .34, .05, br, S.wood); box(m, h, 0, 2.56, 1.92, 3.7, .07, .07, br, S.wood); }
+    const q = frame(9016, -1768, .7); for (let i = 0; i < 9; i++) { const v = -.8 + i * .2; m.tube(q(-3.2, -2.52, v), q(3.2, -2.52, v), .1, lin(i % 2 ? '#b89b6e' : '#a5875c'), S.paint, 6); } for (const u of [-2.6, 0, 2.6]) m.tube(q(u, -2.4, -.95), q(u, -2.4, .95), .05, lin('#8a6d48'), S.paint, 5);
+    for (let i = 0; i < 14; i++) { const e = i < 7 ? [9009, -1764] : [8970, -1727], x = e[0] + 9 * (hash(i, 1) - .3), z = e[1] + 5 * (hash(i, 2) - .5); m.ball(x, -.6 - .9 * hash(i, 4), z, .5 + .6 * hash(i, 3), lin(i % 2 ? '#a39c8c' : '#8b8577'), S.rock, 7, 5, .7); }
+  }, { cap: 16000 });
+
   // ---------------------------------------------------------------- pavilion at the east end of the plank bridge, bamboo walk
   add('zhuqiao', m => { kiosk(m, -1731.5, 918.2, 5.4, .75, { post: lin('#5d4433') }); }, { cap: 1500 });
   add('muqiao', m => {       // boards across the lake of the Bailang river, panels with a square knot and chains by turns
