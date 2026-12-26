@@ -7,12 +7,12 @@ const W = 'https://en.wikipedia.org/wiki/', HIGH = ['Weifang high-rise list (soh
 export const GROUPS = [['kite', 'Kites', '风筝'], ['old', 'Old walled town', '老城'], ['river', 'Riverside towers', '白浪河畔'], ['east', 'New centre', '新城中心'], ['park', 'Fuhua district', '富华片区'], ['works', 'Works and airport', '工厂与机场'], ['out', 'Edges of the city', '城区周边'], ['sea', 'Binhai coast', '滨海']];
 
 export const PLACES = [
-  { id: 'museum', g: 'kite', zh: '潍坊世界风筝博物馆', en: 'World Kite Museum', pos: [-1407, 26, 420], view: { d: 64, az: 283, el: 13, ty: 8 }, t: 15.6, r: 1,
+  { id: 'museum', g: 'kite', zh: '潍坊世界风筝博物馆', en: 'World Kite Museum', pos: [-1407, 30, 420], view: { d: 72, az: 283, el: 12, ty: 10 }, t: 15.6, r: 1,
     text: 'A dragon-headed centipede kite lies along the roof ridge, over tiles glazed the blue-green of a peacock. The front faces west, with two painted reliefs of kites beside the tiled porch.',
     facts: [['Opened', '1 April 1989', 'src'], ['Site area', '8,100 m²', 'src'], ['Footprint', 'about 117 × 56 m', 'map']], src: [['Wikipedia', W + 'Weifang_World_Kite_Museum']] },
-  { id: 'square', g: 'kite', zh: '鸢都湖风筝广场', en: 'Kite Square', pos: [-1455, 38, 222], view: { d: 190, az: 208, el: 17, ty: 24 }, t: 16.6, r: 1,
-    text: 'Four white lattice fins stand back to back and open like a butterfly kite. On festival days the sky above fills with swallows, eagles, goldfish and long dragon trains.',
-    facts: [['First international kite festival', '1 April 1984', 'src'], ['Festival dates', '20–25 April', 'src'], ['Sculpture height', '18 m in the press, 30 m on travel sites; built here at 30 m', 'rep']], src: [['Weifang International Kite Festival', W + 'Weifang_International_Kite_Festival']] },
+  { id: 'square', g: 'kite', zh: '鸢都湖风筝广场', en: 'Kite Square', pos: [-1452, 27, 245], view: { d: 120, az: 200, el: 12, ty: 14 }, t: 16.6, r: 1,
+    text: 'Three white lattice slabs stand back to back; the open rings between them draw a butterfly on every side. On festival days the sky above fills with swallows, eagles, goldfish and long dragon trains.',
+    facts: [['First international kite festival', '1 April 1984', 'src'], ['Festival dates', '20–25 April', 'src'], ['Sculpture height', '18 m in the press, 30 m on travel sites; two photographs give about 21 m, used here', 'est']], src: [['Weifang International Kite Festival', W + 'Weifang_International_Kite_Festival']] },
   { id: 'kuiwen', g: 'old', zh: '奎文门', en: 'Kuiwen Gate', pos: [-1704, 24, -65], view: { d: 62, az: 262, el: 13, ty: 8 }, t: 17.2, r: 1,
     text: 'The rebuilt east gate looks over the Bailang River. The upper plaque reads 鸢飞鱼跃, “kites fly, fish leap”. A stretch of wall and a small pavilion garden adjoin it.',
     facts: [['Rebuilt', '1988, three storeys', 'src'], ['Height', '18 m', 'rep'], ['Archway', '3.5 m wide, 5 m high', 'rep']], src: [GATE] },
@@ -51,7 +51,7 @@ export const PLACES = [
     text: 'Twin red arches carry Shengli Street over the Bailang River, between Kite Square and the west bank.',
     facts: [['Length', '145 m', 'rep'], ['Arch rise', 'about 18 m', 'est']], src: [OSM] },
   { id: 'finance', g: 'river', zh: '潍坊国际金融大厦', en: 'International Financial Building', pos: [-1385, 150, 18], view: { d: 330, az: 215, el: 16, ty: 66 }, t: 17.4, r: 2,
-    text: 'Steel-clad corners and small stone-framed windows on both sides of a smooth blue glass centre, ending in a pitched crown and a mast. The Bank of China has the dark podium.', facts: [['Height', '144 m', 'map'], ['Tower width', '50 m, from photographs', 'est']], src: [OSM] },
+    text: 'Steel-clad corners and small stone-framed windows on both sides of a smooth blue glass centre, ending in a low pyramid. The Bank of China has the dark podium.', facts: [['Height', '144 m on the map; a photograph gives 112 m to the column tops and 125 m to the roof tip, used here', 'est'], ['Tower width', '39 m, from a photograph', 'est']], src: [OSM] },
   { id: 'yuanfei', g: 'river', zh: '鸢飞大酒店', en: 'Yuanfei Hotel', pos: [-1252, 78, 35], view: { d: 200, az: 190, el: 18, ty: 32 }, t: 16, r: 2,
     text: 'Finished in the winter of 1988 and described in local reports as Weifang’s first high-rise. Its name means “kites fly”.', facts: [['Completed', '1988', 'src'], ['Height', '70.4 m, 21 floors', 'src']], src: [HIGH] },
   { id: 'taihua', g: 'river', zh: '泰华城', en: 'Taihua City', pos: [-1772, 142, -330], view: { d: 390, az: 262, el: 13, ty: 60 }, t: 19.1, r: 1,

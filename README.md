@@ -87,6 +87,7 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
+| `js/mural.js` | the two reliefs on the kite museum, redrawn from photographs |
 | `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js`, `town.js`, `taihua.js`, `clinics.js`, `corners.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square; the corners known from single photographs (station hotels, Peace Square, old houses, offices); the Taihua towers; two hospitals; schools, offices and gates |
 | `js/cars.js` | cars, four kinds of city bus, the yellow school bus, lorries, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |

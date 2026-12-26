@@ -37,6 +37,8 @@ export class Mesher {
     if (this.ni + 3 > this.idx.length) { const o = this.idx; this.idx = new Uint32Array(o.length * 2); this.idx.set(o); }
     this.idx[this.ni++] = a; this.idx[this.ni++] = b; this.idx[this.ni++] = c;
   }
+  scaleY(k, from = 0) { for (let i = from; i < this.n; i++) this.pos[i * 3 + 1] *= k; }      // corrects a finished building to its measured height
+  turn(from, cx, cz, a) { const C = Math.cos(a), Q = Math.sin(a); for (let i = from; i < this.n; i++) { const k = i * 3, j = i * 4, x = this.pos[k] - cx, z = this.pos[k + 2] - cz, u = this.nor[j], w = this.nor[j + 2]; this.pos[k] = cx + x * C - z * Q; this.pos[k + 2] = cz + x * Q + z * C; this.nor[j] = u * C - w * Q; this.nor[j + 2] = u * Q + w * C; } }      // turns what was added since vertex `from` about a point
   // vertical wall from p0 to p1 of a positively wound ring
   wall(x0, z0, x1, z1, y0, y1, u0, s, c, seed = .5, H = y1 - y0, y1b = y1, v0 = 0) {
     const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz); if (L < 1e-4) return u0;
