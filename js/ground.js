@@ -188,6 +188,15 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   const rb = net.filter(r => r[0] === 'rbridge').map(r => ({ w: r[1] / 10, major: r[2], one: r[3], P: pairs(r, 4) })), plank = b => Math.hypot(b.P[0][0] + 1810.7, b.P[0][1] - 845.3) < 4;      // the boarded footbridge is drawn in js/spots.js
   const OPEN = [[-1811, 845, 15], [-1736.5, 914, 15], [-1620.2, 764.3, 13], [-1578, 709.8, 5]];      // balustrade left out where the boarded decks meet the bank
   const nearBridge = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || rb.some(b => b.P.some((p, i) => i && segDist(x, z, b.P[i - 1], p) < b.w / 2 + 1.2));
+  // where railway tracks cross water: pieces between two bank lines whose middle lies in the water
+  const shores = net.filter(r => r[0] === 'bank').map(r => { const P = pairs(r, 2); return { P, b: P.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [1e9, 1e9, -1e9, -1e9]) }; }), spans = [];
+  const wet = (x, z) => { let o = false; for (const { P, b } of shores) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1]; if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) o = !o; } return o; };
+  for (const r of net) if (r[0] === 'rail') { const P = pairs(r, 3); for (let i = 0; i + 1 < P.length; i++) {
+    const [ax, az] = P[i], [bx, bz] = P[i + 1], dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), T = [0, 1]; if (L < .5) continue;
+    for (const { P: Q, b } of shores) { if (Math.max(ax, bx) < b[0] || Math.min(ax, bx) > b[2] || Math.max(az, bz) < b[1] || Math.min(az, bz) > b[3]) continue; for (let k = 0; k + 1 < Q.length; k++) { const ex = Q[k + 1][0] - Q[k][0], ez = Q[k + 1][1] - Q[k][1], D = dx * ez - dz * ex; if (Math.abs(D) < 1e-6) continue; const t = ((Q[k][0] - ax) * ez - (Q[k][1] - az) * ex) / D, u = ((Q[k][0] - ax) * dz - (Q[k][1] - az) * dx) / D; if (t > 0 && t < 1 && u >= 0 && u <= 1) T.push(t); } }
+    T.sort((a, b) => a - b); for (let k = 0; k + 1 < T.length; k++) { const t = (T[k] + T[k + 1]) / 2; if ((T[k + 1] - T[k]) * L > .4 && wet(ax + dx * t, az + dz * t)) spans.push({ a: [ax + dx * T[k], az + dz * T[k]], b: [ax + dx * T[k + 1], az + dz * T[k + 1]], L: (T[k + 1] - T[k]) * L, u: [dx / L, dz / L] }); }
+  } }
+  const nearRail = (x, z, d) => spans.some(q => segDist(x, z, q.a, q.b) < d);
   const sand = lin('#b9a88e'), lowKerb = (x, z) => x > -1965 && x < -1640 && z > -505 && z < 112;      // photographs show a low kerb here, no balustrade
   // ponds: an earth and stone slope from the lawn into the water; boulders and reeds come with the street detail
   const mud = lin('#7c7259');
@@ -206,7 +215,7 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
     for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1]; if (edge(ax, az) && edge(bx, bz)) continue; const L = Math.hypot(bx - ax, bz - az);
       if (core(ax, az)) low.wall(ax, az, bx, bz, WATER_Y - .5, 0, u, S.stone, stone);
-      if (core(ax, az) && L > .5) { const n = Math.ceil(L / 24); for (let j = 0; j < n; j++) { const f = j / n, g = (j + 1) / n, X = ax + (bx - ax) * f, Z = az + (bz - az) * f, X2 = ax + (bx - ax) * g, Z2 = az + (bz - az) * g; if (nearBridge((X + X2) / 2, (Z + Z2) / 2)) continue; if (lowKerb((X + X2) / 2, (Z + Z2) / 2)) { up.box((X + X2) / 2, 0, (Z + Z2) / 2, Math.hypot(X2 - X, Z2 - Z) + .1, .32, .7, Math.atan2(Z2 - Z, X2 - X), S.stone, sand, { roof: S.stone, roofCol: sand }); continue; } up.wall(X, Z, X2, Z2, 0, 1.05, u + L * f, S.rail, marble); } }
+      if (core(ax, az) && L > .5) { const n = Math.ceil(L / (spans.some(q => segDist((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, [ax, az], [bx, bz]) < q.L / 2 + 6) ? 2 : 24)); for (let j = 0; j < n; j++) { const f = j / n, g = (j + 1) / n, X = ax + (bx - ax) * f, Z = az + (bz - az) * f, X2 = ax + (bx - ax) * g, Z2 = az + (bz - az) * g; if (nearBridge((X + X2) / 2, (Z + Z2) / 2) || nearRail((X + X2) / 2, (Z + Z2) / 2, 3.6)) continue; if (lowKerb((X + X2) / 2, (Z + Z2) / 2)) { up.box((X + X2) / 2, 0, (Z + Z2) / 2, Math.hypot(X2 - X, Z2 - Z) + .1, .32, .7, Math.atan2(Z2 - Z, X2 - X), S.stone, sand, { roof: S.stone, roofCol: sand }); continue; } up.wall(X, Z, X2, Z2, 0, 1.05, u + L * f, S.rail, marble); } }
       u += L;
     }
   }
@@ -216,11 +225,17 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
     if (plank(b) || b.major && Math.hypot((b.P[0][0] + b.P[1][0]) / 2 + 1692, (b.P[0][1] + b.P[1][1]) / 2 - 132) < 14) continue; const P = b.P; let u = 0;      // the arched bridge is drawn in js/rainbow.js
     for (const s of [-1, 1]) for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L * s * b.w / 2, nz = (bx - ax) / L * s * b.w / 2;
-      low.wall(ax + nx, az + nz, bx + nx, bz + nz, -1.25, 0, u, S.matte, conc); if (!(b.one & (s < 0 ? 10 : 4))) up.wall(ax + nx, az + nz, bx + nx, bz + nz, 0, b.major ? 1.15 : 1, u, S.rail, b.major || b.w > 4.6 ? marble : wood); u += L;
+      low.wall(ax + nx, az + nz, bx + nx, bz + nz, -1.25, 0, u, S.matte, conc); if (!(b.one & (s < 0 ? 10 : 4))) { const N = !b.major && spans.some(q => segDist((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, P[i], P[i + 1]) < q.L / 2 + 6) ? Math.ceil(L / 1.6) : 1; for (let j = 0; j < N; j++) { const X = ax + nx + (bx - ax) * j / N, Z = az + nz + (bz - az) * j / N, X2 = ax + nx + (bx - ax) * (j + 1) / N, Z2 = az + nz + (bz - az) * (j + 1) / N; if (N > 1 && nearRail((X + X2) / 2, (Z + Z2) / 2, 3.4)) continue; up.wall(X, Z, X2, Z2, 0, b.major ? 1.15 : 1, u + L * j / N, S.rail, b.major || b.w > 4.6 ? marble : wood); } } u += L;
     }
     const n = P.length - 1, T = P.reduce((s, p, i) => i ? s + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0), a = Math.atan2(P[n][1] - P[0][1], P[n][0] - P[0][0]), k = Math.floor(T / 22);
     for (let i = 1; i <= k; i++) { const f = i / (k + 1); low.box(P[0][0] + (P[n][0] - P[0][0]) * f, WATER_Y - .5, P[0][1] + (P[n][1] - P[0][1]) * f, 1.6, 1.9, b.w * .92, a, S.matte, dark); }
     if (T > 6) low.quad([P[0][0], -1.25, P[0][1]], [P[0][0], -1.25, P[0][1]], [P[n][0], -1.25, P[n][1]], [P[n][0], -1.25, P[n][1]], dark);
+  }
+  // railway bridges: a concrete girder and piers under each track, a plain steel railing outside the outer tracks
+  const steel = lin('#8f979b'); for (const q of spans) {
+    const [ux, uz] = q.u, a = Math.atan2(uz, ux), x = (q.a[0] + q.b[0]) / 2, z = (q.a[1] + q.b[1]) / 2; low.box(x, -1.5, z, q.L + .1, 1.46, 4.3, a, S.matte, conc, { roof: null });
+    const k = Math.floor(q.L / 14); for (let i = 1; i <= k; i++) { const f = i / (k + 1); low.box(q.a[0] + (q.b[0] - q.a[0]) * f, WATER_Y - .5, q.a[1] + (q.b[1] - q.a[1]) * f, 1.5, 1.7, 3.5, a, S.matte, dark); }
+    for (const s of [-1, 1]) { const o = s * 2.75; if (nearRail(x - uz * s * 5.2, z + ux * s * 5.2, 2.7)) continue; up.wall(q.a[0] - uz * o, q.a[1] + ux * o, q.b[0] - uz * o, q.b[1] + ux * o, 0, 1.1, 0, S.rail, steel); }
   }
   // white railings along the middle of wide two-way streets in the centre
   for (const r of net) if (r[0] === 'mark' && !(r[3] & 1) && r[1] >= 165) { const P = pairs(r, 4); if (!P.length || !core(...P[0])) continue; let u = 0; for (let i = 0; i + 1 < P.length; i++) { const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (L > .5) up.quad([P[i][0], .08, P[i][1]], [P[i + 1][0], .08, P[i + 1][1]], [P[i + 1][0], 1.08, P[i + 1][1]], [P[i][0], 1.08, P[i][1]], lin('#eef0ee'), S.rail, .97, [u, 0, u + L, 0, u + L, 1, u, 1]); u += L; } }
