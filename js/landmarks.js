@@ -12,6 +12,7 @@ import { planning } from './planning.js';
 import { library } from './library.js';
 import { parkGate } from './parkgate.js';
 import { yangjiabu } from './yangjiabu.js';
+import { rainbow } from './rainbow.js';
 import { cityMuseum, museumNeighbours } from './citymuseum.js';
 import { moreLandmarks } from './landmarks2.js';
 import { evenMoreLandmarks } from './landmarks3.js';
@@ -196,7 +197,7 @@ export function buildLandmarks(group, facade, net = []) {
 
   // ---------------------------------------------------------------- International Financial Building, 144 m
   add('finance', m => {      // solved from the photograph taken on Kite Square: 39 m wide, white corner columns to 112 m, a low pyramid to 125 m; khaki stone, a teal glass strip that widens into a curved panel
-    const X = -1394.6, Z = 17.5, w = 33.4, d = 27, F0 = 24, H = 110, f = lin('#8b7f66'), g = lin('#1f7488'), wh = lin('#e2e6e7'), dk = lin('#2d2f32'), wn = lin('#2a7f92');
+    const X = -1394.6, Z = 17.5, w = 33.4, d = 21.4, F0 = 24, H = 110, f = lin('#8b7f66'), g = lin('#1f7488'), wh = lin('#e2e6e7'), dk = lin('#2d2f32'), wn = lin('#2a7f92');
     // the bank's dark stone podium on its mapped outline: window band under the name, glass hall set back behind columns
     const boc = (x, y, z, r) => { m.path([...Array(29)].map((_, i) => [x + Math.cos(i / 28 * 6.2832) * r, y + Math.sin(i / 28 * 6.2832) * r, z]), r * .13, lin('#c22a34'), S.paint, 5); for (const q of [-.36, .36]) { m.box(x + q * r, y - r * .36, z, r * .16, r * .72, .12, 0, S.paint, lin('#c22a34')); m.box(x, y + q * r - r * .08, z, r * .88, r * .16, .12, 0, S.paint, lin('#c22a34')); } m.box(x, y - r, z, r * .14, r * 2, .1, 0, S.paint, lin('#c22a34')); };      // the bank's coin
     const out = [[-1422, -4], [-1402, -4], [-1380.2, -30], [-1360.5, -30], [-1360, 68], [-1421.5, 68]], inn = [[-1418, 0], [-1400, 0], [-1379, -26], [-1364, -26], [-1364, 63.5], [-1417.5, 63.5]];
@@ -208,8 +209,8 @@ export function buildLandmarks(group, facade, net = []) {
     for (const a of [-1, 1]) for (const b of [-1, 1]) { const x = X + a * (w / 2 - .1), z = Z + b * (d / 2 - .1); m.cyl(x, F0, z, 2.85, 2.85, 112.3 - F0, 24, S.paint, wh, { capCol: wh }); for (let y = 27; y < 112; y += 3) m.cyl(x, y, z, 2.875, 2.875, .07, 24, S.matte, lin('#b6bcbe'), { cap: false }); for (const q of [-.55, .5]) m.box(x + a * 2.02 * (q > 0 ? 1 : .3), F0, z + b * 2.02 * (q > 0 ? .3 : 1), .05, 88, .05, 0, S.matte, lin('#b6bcbe')); m.tube([x, 112.3, z], [x, 114.6, z], .06, c.steel, S.paint, 4); }
     for (const [len, dep, side] of [[w, d, 0], [d, w, 1]]) for (const s of [-1, 1]) {
       const at = (u, o, y, W, h, t, sty, col, q) => side ? m.box(X + s * (dep / 2 + o), y, Z + u, t, h, W, 0, sty, col, q) : m.box(X + u, y, Z + s * (dep / 2 + o), W, h, t, 0, sty, col, q), G = len * .222, k = len / 33.4;
-      at(0, .1, F0, G * 2, 70.5, .5, S.curtain, g, { seed: .95, H: 200 }); for (const e of [-1, 1]) at(e * (G + .15), .2, F0, .35, 70.5, .6, S.stone, f);
-      for (let y = 30; y < 92; y += 3) for (const e of [-1, 1]) { at(e * 9.2 * k, .03, y, 2.7 * k, 1.5, .12, S.pane, wn, { seed: hash(y, e + s * 3) }); at(e * 12.1 * k, .03, y, 1.1 * k, 1.6, .12, S.pane, wn, { seed: hash(y, e + s * 5) }); at(e * 9.2 * k, .1, y - .16, 3 * k, .16, .3, S.matte, lin('#a2977d')); }
+      if (!side) { at(0, .1, F0, G * 2, 70.5, .5, S.curtain, g, { seed: .95, H: 200 }); for (const e of [-1, 1]) at(e * (G + .15), .2, F0, .35, 70.5, .6, S.stone, f); } else for (let y = 27; y < 92; y += 3) for (const e of [-1, 1]) at(e * 2.7, .03, y, 2.7, 1.5, .12, S.pane, wn, { seed: hash(y, e + s * 7) });
+      for (let y = 30; y < 92; y += 3) for (const e of [-1, 1]) { if (side) { at(e * 7.3, .03, y, 1.2, 1.6, .12, S.pane, wn, { seed: hash(y, e + s * 5) }); continue; } at(e * 9.2 * k, .03, y, 2.7 * k, 1.5, .12, S.pane, wn, { seed: hash(y, e + s * 3) }); at(e * 12.1 * k, .03, y, 1.1 * k, 1.6, .12, S.pane, wn, { seed: hash(y, e + s * 5) }); at(e * 9.2 * k, .1, y - .16, 3 * k, .16, .3, S.matte, lin('#a2977d')); }
       // curved glass panel near the top
       const n = 10, L = len * .67; m.grid(n, 1, (u, v) => { const q = (u - .5) * (side ? (s > 0 ? -1 : 1) : (s > 0 ? 1 : -1)) * L, o = dep / 2 + .9 + 1.5 * (1 - Math.pow(u * 2 - 1, 2)), y = 94.5 + v * 11.2; return side ? [X + s * o, y, Z + q] : [X + q, y, Z + s * o]; }, g, S.curtain, { us: L, vs: 11.2, seed: .95 }); for (const y of [94.3, 105.6]) for (let i = 0; i < n; i++) { const u = (i + .5) / n, o = 1.2 * (1 - Math.pow(u * 2 - 1, 2)); at((u - .5) * L, o * .75 + .4, y, L / n + .05, .22, 2.2 + o * .6, S.matte, lin('#4a4f52')); }
       at(0, .5, 110.2, len * .88, 1.4, 1.6, S.paint, wh); }
@@ -509,7 +510,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
   add('pullman', m => { m.extrude([[-12, -1234], [21, -1235], [20, -1206], [-12, -1205]], 22, 77, S.glass, lin('#b8a98f'), { seed: .7, H: 200, parapet: 1.5 }); sign('PULLMAN', 5, 72, -1204.2, 3.4, 0, '#f3ead2'); });
 
   // ---------------------------------------------------------------- Rainbow Bridge, twin red arches over the Bailang River
-  add('rainbow', m => { const X = -1690, Z = 133, a = Math.atan2(-133.2 + 133, 1) + .02, L = 74; for (const s of [-1, 1]) { const P = [], c0 = Math.cos(a), s0 = Math.sin(a), v = s * 19; for (let i = 0; i <= 30; i++) { const u = (i / 30 - .5) * L, y = 18.5 * (1 - Math.pow(u / (L / 2), 2)); P.push([X + u * c0 - v * s0, y - 1, Z + u * s0 + v * c0]); } m.path(P, .95, lin('#b3261c'), S.paint, 8); for (let i = 3; i < 28; i += 2) m.tube(P[i], [P[i][0], .4, P[i][2]], .09, c.white, S.paint, 4); m.path(P.map(p => [p[0], p[1] + 1, p[2]]), .13, lin('#ff7a4a'), S.glow, 4); } });
+  add('rainbow', m => rainbow(m), { cap: 30000 });
 
   // ---------------------------------------------------------------- railway station: two butterfly-kite halls, 24.8 m, platforms and footbridge
   const stationRoof = (m, C, a, len, dep, flip) => {
@@ -648,8 +649,8 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
   });
   // two-level arcade on the west bank: shops behind a colonnade at the water, a promenade on its roof
   add('westbank', m => {
-    const slab = lin('#aaa69d'), post = lin('#5c5955'), wall = lin('#6d6862'), glassC = lin('#27333a'), W = 10.5, H = 4.7; let run = 0;
-    for (const P of [[[-1904, -494], [-1917, -440], [-1928, -382], [-1939, -326], [-1919, -282], [-1924, -234], [-1934, -222], [-1901, -136], [-1869, -69]], [[-1840, -8], [-1803, 41]]]) for (let i = 0; i + 1 < P.length; i++) {
+    const slab = lin('#8f8c86'), post = lin('#565452'), wall = lin('#5d5955'), glassC = lin('#27333a'), W = 10.5, H = 4.7; let run = 0;
+    for (const P of [[[-1904, -494], [-1917, -440], [-1928, -382], [-1939, -326], [-1919, -282], [-1924, -234], [-1934, -222], [-1901, -136], [-1869, -69]]]) for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), tx = (bx - ax) / L, tz = (bz - az) / L, a = Math.atan2(tz, tx), nx = tz, nz = -tx, at = (u, v) => [ax + tx * u - nx * v, az + tz * u - nz * v];      // v: metres inland
       const mid = v => at(L / 2, v), B = (v, y, d, h, st, col, o) => { const p = mid(v); m.box(p[0], y, p[1], L + .6, h, d, a, st, col, o); };
       B(.4 + W / 2, H, W + .8, .75, S.stone, slab); B(W - .4, 0, 6, H, S.curtain, lin('#343a3e'), { seed: .3 }); for (let u = 8, k = 0; u < L - 6; u += 10.8, k++) { const p = at(u, W - 3.5), sc = ['#7d2a24', '#d8d2c4', '#3b3a38', '#8a5f34', '#2f4a5c', '#c9c4b8', '#a33a2c'][(k * 3 + i) % 7]; m.box(p[0], 3, p[1], 6.4, 1.1, .3, a, S.paint, lin(sc)); } B(1.6, 0, 3.4, .3, S.stone, lin('#b4aea2')); B(.1, H + .75, .12, 1.05, S.paint, lin('#8fa3a8')); B(.1, H + 1.8, .16, .08, S.paint, lin('#d6d8d8')); B(.05, H - .3, .3, .35, S.glow, lin('#6e5a3c'));
@@ -657,6 +658,10 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
       run += L;
     }
     for (const [x, z, a] of [[-1912, -503, 1.36], [-1867, -57, 1.16]]) for (let k = 0; k < 14; k++) { const s = z < -400 ? -1 : 1, d = k * .42; m.box(x - 4 + Math.cos(a) * d * s, 0, z + Math.sin(a) * d * s, .44, (H + .7) * (1 - k / 14), 5, a, S.stone, slab); }
+    // glass pavilion beside the walk: leaning glazed front to the river, a teal ribbed wall towards the bridge
+    { const a = Math.atan2(80.1, 61.3), t = [Math.cos(a), Math.sin(a)], n = [-t[1], t[0]], at = (u, y, v) => [-1807 + t[0] * u + n[0] * v, y, 57 + t[1] * u + n[1] * v], gl = lin('#33454f'), fr = lin('#51575a'); m.extrude([[-12, 0], [12, 0], [12, 15], [-12, 15]].map(([u, v]) => { const p = at(u, 0, v); return [p[0], p[2]]; }), 0, 9.4, S.curtain, gl, { seed: .3, roof: S.flat, roofCol: c.grey }); m.quad(at(12, .3, -.6), at(-12, .3, -.6), at(-12, 10.6, -3.4), at(12, 10.6, -3.4), gl, S.curtain, .3, [0, 0, 24, 0, 24, 10, 0, 10]); m.quad(at(-12, 10.6, -3.4), at(12, 10.6, -3.4), at(12, 9.4, 1), at(-12, 9.4, 1), fr, S.metal); m.quad(at(-12, 10.6, -3.4), at(-12, 9.4, 1), at(12, 9.4, 1), at(12, 10.6, -3.4), fr, S.metal); for (const u of [-12, 12]) { const A = at(u, .3, -.6), B = at(u, 10.6, -3.4), C = at(u, 9.4, .4), D = at(u, .3, .4); m.quad(A, B, C, D, gl, S.curtain, .3); m.quad(D, C, B, A, gl, S.curtain, .3); } for (let i = 0; i <= 8; i++) m.tube(at(-12 + i * 3, .3, -.7), at(-12 + i * 3, 10.7, -3.5), .09, fr, S.paint, 4); for (const y of [.33, .66, 1]) m.tube(at(-12, .3 + 10.3 * y, -.7 - 2.8 * y), at(12, .3 + 10.3 * y, -.7 - 2.8 * y), .08, fr, S.paint, 4); const q = at(15.6, 0, 7); m.box(q[0], 0, q[2], 7, 7.4, 13, a, S.metal, lin('#4c7f86'), { roof: S.flat, roofCol: c.grey }); }
+    // boarded walk with a red-brown steel railing between the arcade and the arched bridge
+    { const P = [[-1866, -62], [-1842.6, -13.4], [-1812, 27], [-1781.2, 67], [-1757, 98]], rb = lin('#6b322d'), wd = lin('#7b6a5b'); for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax), nx = -(bz - az) / L, nz = (bx - ax) / L, mx = (ax + bx) / 2, mz = (az + bz) / 2; m.box(mx + nx * 1.6, .02, mz + nz * 1.6, L + 1, .12, 3.4, a, S.wood, wd, { roof: S.wood, roofCol: wd }); for (const y of [.35, .62, .89]) m.tube([ax, y, az], [bx, y, bz], .035, rb, S.paint, 4); m.tube([ax, 1.14, az], [bx, 1.14, bz], .07, rb, S.paint, 5); const n = Math.round(L / 2.2); for (let k = 0; k < n; k++) m.box(ax + (bx - ax) * k / n, .1, az + (bz - az) * k / n, .12, 1.08, .12, a, S.paint, rb); } }
   });
   add('church', m => { const X = -1472, Z = -239, w = lin('#dcd5c8'), r = lin('#8f3a2c'); m.box(X + 1, 0, Z, 15, 9, 15, 0, S.brick, lin('#9a5a45')); gable(m, X + 1, Z, 15, 15, 0, 9, 5.6, .5, r, w); m.box(X - 7, 0, Z, 5, 17, 5, 0, S.brick, lin('#9a5a45')); m.cyl(X - 7, 17, Z, 3.6, .1, 9, 4, S.tile, r, { rot: .785, cap: false }); m.tube([X - 7, 26, Z], [X - 7, 29.4, Z], .16, c.bright, S.glow, 4); m.tube([X - 7, 28.2, Z - 1], [X - 7, 28.2, Z + 1], .16, c.bright, S.glow, 4); });
   add('yangjiabu', m => { yangjiabu(m, sign);
