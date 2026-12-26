@@ -49,7 +49,7 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
         else if(k==1||k==11){ b*=.88+.2*fb(p*.05); b*=1.-.12*max(ln(p.x,5.,.09),ln(p.y,5.,.09)); }
         else if(k==16){ b*=.7+.55*fb(p*.09); b=mix(b,vec3(.15,.2,.08),smoothstep(.62,.72,fb(p*.06+40.))*.7); }
         else if(k==3){ b*=.92+.12*ns(p*.4); b*=1.-.16*max(ln(p.x,1.8,.07),ln(p.y,1.8,.07))*near; b=slab(b,p,d); }
-        else if(k==4||k==14){ b*=vec3(1.52,1.47,1.42)*(.80+.40*fb(p*.11)); b*=.9+.2*ns(p*7.)*near;      // tones measured in street photos; repairs, cracks, manholes and grit show close by
+        else if(k==4||k==14){ b*=vec3(1.0,.965,.95)*(k==14?1.22:1.)*(.72+.56*smoothstep(.25,.75,ns(p*.0023+5.)))*(.82+.36*fb(p*.11)); b*=.9+.2*ns(p*7.)*near;      // tones measured in street photos; repairs, cracks, manholes and grit show close by
           float nr=1.-smoothstep(30.,160.,d); if(nr>0.){ vec2 c=vec2(p.x/27.,p.y/19.), id=floor(c), f=(c-id)*vec2(27.,19.); float h=h1(id+3.), h2=h1(id+17.); vec2 z=h2>.5?vec2(3.+6.*h2,1.3+h):vec2(1.2+h,2.5+7.*h2), o=vec2(4.+12.*h1(id+5.),4.+8.*h1(id+8.)), e=abs(f-o)-z*.5;
             float in1=step(.45,h)*(1.-smoothstep(-.03,.03,max(e.x,e.y))), rim=step(.45,h)*(1.-smoothstep(.02,.07,abs(max(e.x,e.y)))); b*=mix(1.,h2>.3?.76:1.12,in1*nr); b*=1.-.42*rim*nr;
             vec2 jg=(vec2(ns(p*1.7+3.),ns(p*1.7+29.))-.5)*.5+(vec2(ns(p*7.),ns(p*7.+13.))-.5)*.14, cq=abs(fract((p+jg)/vec2(23.,14.))-.5)*vec2(23.,14.); vec2 cs=step(.52,vec2(h1(floor(p/vec2(23.,9.)+vec2(.0,.3))+41.),h1(floor(p/vec2(7.,14.)+vec2(.3,.0))+53.))); float fw=max(.012,fwidth(p.x)+fwidth(p.y)); vec2 cl=(1.-smoothstep(fw*.4,fw*1.1,cq))*cs; b*=1.-.38*max(cl.x,cl.y)*nr*(1.-smoothstep(14.,48.,d));
@@ -243,7 +243,7 @@ function segDist(x, z, a, b) { const dx = b[0] - a[0], dz = b[1] - a[1], t = Mat
 
 // raised carriageways: deck, parapets and piers, or solid ramp walls near the ground
 function decks(m, net) {
-  const asp = lin('#55575b'), con = lin('#b9b6ae'), rail = lin('#c9c7c1'), under = lin('#86837c'), W = 3.6;
+  const asp = lin('#4a4b4d'), con = lin('#b9b6ae'), rail = lin('#c9c7c1'), under = lin('#86837c'), W = 3.6;
   for (const r of net) if (r[0] === 'deck') {
     const w = r[1] / 10, P = []; for (let i = 3; i + 2 < r.length; i += 3) P.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); if (P.length < 2) continue;
     const N = P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; });

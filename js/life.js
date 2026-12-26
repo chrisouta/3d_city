@@ -85,15 +85,29 @@ export class Traffic {
   }
 }
 
-// rows of cars in yards and forecourts (tools/build_parking.py): first car, direction, number of places, how full in percent
-export const parkedRows = rows => { const o = []; for (const [x, z, a, n, f] of rows || []) { const t = a / 1000, c = Math.cos(t), s = Math.sin(t); for (let i = 0; i < n; i++) if (hash(x + i * 17, z - i * 5) * 100 < f) o.push(['pcar', x + c * 26.5 * i, z + s * 26.5 * i, t + Math.PI * (hash(z + i, x) < .72 ? .5 : 1.5)]); } return o; };
-// cars standing in mapped car parks
-const CS = 300;                 // tile size for parked cars
+// rows of cars in yards and forecourts (tools/build_parking.py): first car, direction, number of places, how full in percent; the sixth value marks a row along the kerb
+export const parkedRows = rows => { const o = []; for (const [x, z, a, n, f, along] of rows || []) { const t = a / 1000, c = Math.cos(t), s = Math.sin(t), p = along ? 59 : 26.5; for (let i = 0; i < n; i++) if (hash(x + i * 17, z - i * 5) * 100 < f) o.push(['pcar', x + c * p * i, z + s * p * i, t + (along ? 0 : Math.PI * (hash(z + i, x) < .72 ? .5 : 1.5)), along]); } return o; };
+// parked cars: one simple shape per tile; round the camera the four real models take over
+const CS = 300, PAL = ['#e9eaea', '#f4f4f2', '#ecedec', '#e4e5e3', '#f1f1ee', '#e9eaea', '#1f2124', '#17191b', '#2a2d31', '#1f2124', '#8d9296', '#6d7276', '#b9bec2', '#a7acb0', '#d9d9d6', '#7e1a1d', '#23456f', '#5b4a3c'], EV = ['#d8351f', '#f2f2f0', '#e98fa6', '#67b7c9', '#f0c93a'];
 export function parked(group, net, facade) {
-  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), pal = ['#e9eaea', '#f4f4f2', '#ecedec', '#e4e5e3', '#f1f1ee', '#e9eaea', '#1f2124', '#17191b', '#2a2d31', '#1f2124', '#8d9296', '#6d7276', '#b9bec2', '#a7acb0', '#d9d9d6', '#7e1a1d', '#23456f', '#5b4a3c'], hi = car(0), lo = carGeo(5), far = carGeo(6), out = [], c = new THREE.Color();
+  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), lo = carGeo(5), far = carGeo(6), out = [], c = new THREE.Color();
   for (const r of R) { const k = Math.floor(r[1] / CS / 10) + ',' + Math.floor(r[2] / CS / 10); (T.get(k) || T.set(k, []).get(k)).push(r); }
-  for (const [k, l] of T) { const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length); m.userData = { hi, lo, far }; l.forEach((r, i) => { E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * .5); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(pal[Math.floor(hash(r[1], r[2]) * pal.length)])); }); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; Object.assign(m.userData, { cx: (a + .5) * CS, cz: (b + .5) * CS }); group.add(m); out.push(m); }
-  return out;
+  for (const [k, l] of T) {
+    const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length), kind = new Uint8Array(l.length); m.userData = { lo, far, kind, cx: (a + .5) * CS, cz: (b + .5) * CS };
+    l.forEach((r, i) => { const h = hash(r[1] + 3, r[2] - 7), t = kind[i] = h < .53 ? 0 : h < .9 ? 1 : h < (r[4] ? .945 : .98) ? 2 : r[4] ? 3 : 0, p = t === 2 ? EV : t === 3 ? ['#1f7f5c', '#1f7f5c', '#2f6fa8', '#c0392b'] : PAL;
+      E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * (r[4] ? .2 : .5)); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(p[Math.floor(hash(r[1], r[2]) * p.length)])); });
+    m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; group.add(m); out.push(m);
+  }
+  const mk = (g, n) => { const m = new THREE.InstancedMesh(g, facade, n); m.setColorAt(0, c); m.count = 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; group.add(m); return m; };
+  out.near = { hi: [mk(car(0), 300), mk(car(3), 220), mk(car(7), 50), mk(trike(), 50)], lo: mk(lo, 5000), x: 1e9, z: 0, R: 0 }; return out;
+}
+export function parkedNear(tiles, cam, on, R) {
+  const N = tiles.near, r = on && cam.y < R ? R : 0; if (r === N.R && (!r || Math.hypot(cam.x - N.x, cam.z - N.z) < 6)) return; N.x = cam.x; N.z = cam.z; N.R = r; const all = [...N.hi, N.lo], c = new THREE.Color(), k = [0, 0, 0, 0]; let nl = 0;
+  for (const t of tiles) {
+    const u = t.userData, near = r > 0 && Math.hypot(u.cx - cam.x, u.cz - cam.z) < CS * .71 + r; if (!near) { if (u.near) { u.near = false; t.visible = on; } continue; } u.near = true; t.visible = false; const a = t.instanceMatrix.array;
+    for (let i = 0; i < t.count; i++) { t.getMatrixAt(i, M); t.getColorAt(i, c); const q = u.kind[i], h = N.hi[q]; if (Math.hypot(a[i * 16 + 12] - cam.x, a[i * 16 + 14] - cam.z) < r && k[q] < h.instanceMatrix.count) { h.setMatrixAt(k[q], M); h.setColorAt(k[q]++, c); } else if (nl < N.lo.instanceMatrix.count) { N.lo.setMatrixAt(nl, M); N.lo.setColorAt(nl++, c); } }
+  }
+  N.hi.forEach((m, i) => { m.count = k[i]; }); N.lo.count = nl; for (const m of all) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; }
 }
 
 // globe lamps on squares and lanes; returns [x, z, angle] for the light pools

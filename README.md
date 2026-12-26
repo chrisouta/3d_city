@@ -85,7 +85,7 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
-| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque |
+| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church |
 | `js/cars.js` | cars, city bus, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |
 | `js/i18n.js` | language switch; Chinese is in `index.html`, English in its `data-en` attributes |

@@ -6,6 +6,7 @@ Writes DATA_DIR/city-street.json: a list of strings first, then one record per o
 Bus stops, road names and compound names come from OpenStreetMap. Everything else is placed by rule.
 """
 import json, math, os, re, sys, random, collections
+import numpy as np
 import shapely, shapely.ops
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union
@@ -251,16 +252,34 @@ def main(raw, data):
                 if k not in busy and not solid.hit(pt.buffer(2.2, quad_segs=2)): busy.add(k); cars.append(['pcar', q(X_), q(Z_), round(a + math.pi / 2 + (0 if rng.random() < .7 else math.pi), 2)])
             u += 2.7
         if st_ in (0, 1) and math.hypot(x, z) < 5500 and rng.random() < .55: put('scooters' if rng.random() < .75 else 'bin', x + (w / 2 - 6) * c + side * (d / 2 + 2.4) * s, z + (w / 2 - 6) * s - side * (d / 2 + 2.4) * c, a, 2.6)
-    # cars waiting along quiet streets
-    for w in veh:
-        if w['h'] not in ('residential', 'unclassified') or w['br']: continue
+    # cars waiting along quiet streets, half on the pavement as in the photographs: rows with first place, direction, number and how full
+    dens = collections.Counter(); kerb = []; spots, own = [], []
+    for st_, x, z, w, d, a, P in slabs: dens[int(x // 120), int(z // 120)] += w * d / 14400
+    for wi, w in enumerate(veh):
+        if w['h'] not in ('residential', 'unclassified', 'living_street') or w['br'] or w['w'] < 5: continue
         c = w['ls'].centroid
-        if math.hypot(c.x, c.y) > 4200: continue
-        d = 9
-        while d < w['ls'].length - 9:
-            if rng.random() < .14:
-                a, b = w['ls'].interpolate(d), w['ls'].interpolate(d + 1); L = a.distance(b) or 1; dx, dz = (b.x - a.x) / L, (b.y - a.y) / L; off = w['w'] / 2 - .9; cars.append(['pcar', q(a.x - dz * off), q(a.y + dx * off), round(math.atan2(dz, dx), 2)])
-            d += 6.2
+        if math.hypot(c.x, c.y) > 6500: continue
+        L_ = w['ls'].simplify(.5); run = 0; T = L_.length; h = h01(w['nm'] or w['id'], len(w['nm'])); cs_ = list(L_.coords)
+        for i in range(len(cs_) - 1):
+            (ax, az), (bx, bz) = cs_[i][:2], cs_[i + 1][:2]; L = math.hypot(bx - ax, bz - az); s0, s1 = max(0, 9 - run), min(L, T - 9 - run); run += L; n = int((s1 - s0) / 5.9)
+            if n < 1: continue
+            dx, dz = (bx - ax) / L, (bz - az) / L
+            for side in (1, -1):
+                off = side * (w['w'] / 2 - .3); fd = min(1, dens[int((ax + bx) / 2 // 120), int((az + bz) / 2 // 120)] / .16); f = (.16 + .6 * h) * fd * (1 if (side > 0) == (h * 7 % 1 < .5) or h > .6 else .3)
+                if f < .06: continue
+                a = math.atan2(dz, dx) if side > 0 else math.atan2(-dz, -dx); own.append([wi, a, round(100 * f), len(spots), n]); r = range(n) if side > 0 else range(n - 1, -1, -1)
+                spots += [(ax + dx * (s0 + 5.9 * (k + .5)) - dz * off, az + dz * (s0 + 5.9 * (k + .5)) + dx * off) for k in r]
+    if spots:
+        pt = shapely.points(spots); hit = np.zeros(len(pt), bool); vt = STRtree([w['ls'] for w in veh]); of = np.repeat([o[0] for o in own], [o[4] for o in own]); i, j = vt.query(pt, predicate='dwithin', distance=7.2); hit[i[j != of[i]]] = True
+        bt = STRtree(solid.g); hit[bt.query(shapely.buffer(pt, 1.3, quad_segs=1), predicate='intersects')[0]] = True
+        for wi, a, f, k0, n in own:
+            k = 0
+            while k < n:
+                e = k
+                while e < n and not hit[k0 + e]: e += 1
+                if e > k: kerb.append(['kerb', q(spots[k0 + k][0]), q(spots[k0 + k][1]), round(a * 1000), e - k, f])
+                k = e + 1
+    print('kerb rows', len(kerb), 'cars', round(sum(r[4] * r[5] / 100 for r in kerb)))
     print('parked', len(cars))
     # ---------------------------------------------------------------- yards beside sheds: containers, lorries, pipes, coils, pallets, heaps, silos
     yards = []; YK = ['box', 'lorry', 'pipes', 'coils', 'pallets', 'heap', 'silo']; big = []
@@ -374,7 +393,7 @@ def main(raw, data):
         u, row = hit; T_.append((u, w, row)); y = min(3.35, hgt[i] - 1.25) + row * 1.25; biz.append(['biz', nm, q(x0 + tx * u), q(z0 + tz * u), round(math.atan2(-tx, tz), 3), q(y), q(w), cat])
     print('business names', len(biz), 'without a building', lost)
     fn = os.path.join(data, 'city-street.json')
-    with open(fn, 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in [['names'] + names] + out + marks + [['fence', *r] for r in fence] + hedges + gates + yards + biz + tact + cars) + '\n]\n')
+    with open(fn, 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in [['names'] + names] + out + marks + [['fence', *r] for r in fence] + hedges + gates + yards + biz + tact + kerb + cars) + '\n]\n')
     print('wrote', fn, os.path.getsize(fn) // 1024, 'KB', collections.Counter(KINDS[o[0]] for o in out))
 
 
