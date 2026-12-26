@@ -58,7 +58,7 @@ export function spots({ add, sign }) {
     for (let i = 0; i < 16; i++) { const [x, z] = P(f, -8 + hash(i, 1) * 16, -5 - hash(i, 2) * 3); m.ball(x, 1.8 + 1.4 * hash(i, 4), z, 1.3 + hash(i, 3), lin(i % 3 ? '#4f6d33' : '#64803d'), S.hedge, 8, 6, .8); }
   }, { cap: 9000 });
 
-  // ---------------------------------------------------------------- Zhuoshui Cultural Park: red arched footbridge, pavilion with benches, raft
+  // ---------------------------------------------------------------- Zhuohe River Park: red arched footbridge, pavilion with benches, raft
   add('zhuohe', m => {
     const A = [8905, -1698], B = [8936, -1662], L = Math.hypot(B[0] - A[0], B[1] - A[1]), f = frame((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, Math.atan2(B[1] - A[1], B[0] - A[0])), rd = lin('#7d2420'), dk = lin('#5c1a18'), wd = lin('#a08a7a'), con = lin('#b9b5ab'), W = 1.3;
     const Y = u => .25 + 2.7 * Math.pow(Math.max(0, Math.cos(Math.min(1, Math.abs(u) / 11.5) * Math.PI / 2)), 2), n = 34, U = i => -L / 2 + L * i / n;
