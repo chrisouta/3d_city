@@ -126,6 +126,12 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.); vec2 gTl=vec2(0.);      // gTl
   else if(st==34){ p*=sd>.9?vec2(2.5,4.):sd>.75?vec2(2.1,2.3):vec2(1.6,1.75); float row=floor(p.y/.32); float fz=smoothstep(.35,1.1,fwidth(p.y)/.32); float br=max(ln(p.y,.32,.035),ln(p.x+row*.31,.62,.035)); base*=1.-(sd>.75?.26:.42)*br; base*=mix(.82+.34*h1(vec2(floor((p.x+row*.31)/.62),row)),.99,fz); base*=.88+.2*ns(p*.15); }
   else if(st==35){ vec2 q=mat2(.7071,-.7071,.7071,.7071)*p/1.25; vec2 a=abs(fract(q)-.5); float wq=max(fwidth(q.x),fwidth(q.y)); if(max(a.x,a.y)<.40-wq*.0&&wq<.45) discard; gRo=.4; gEm+=base*uNight*.35; }
   else if(st==36){ float q=p.x/1.6,wq=fwidth(q),f=fract(q); bool post=f<.13; bool bar=p.y>.86||p.y<.12; float fb=fract(p.x/.27); if(!post&&!bar&&(fb>.42)&&wq<.35) discard; gRo=.7; }
+  else if(st==56){ // People's Square: slabs of .56 m in beige, pink and grey with long strips and patches in darker stone, laid along the axis of the square
+    vec2 q=vec2(vW.x-2763.,vW.z-330.); q=vec2(q.x*.99912-q.y*.04198,q.x*.04198+q.y*.99912)/.56; vec2 t=floor(q); float w=max(fwidth(q.x),fwidth(q.y)), k1=1.-smoothstep(.45,1.3,w), k2=1.-smoothstep(4.,12.,w);
+    vec3 A=vec3(.50,.375,.30), B=vec3(.56,.49,.395), c=mix(A,B,.35+.4*step(.55,h1(vec2(floor(q.x/5.),7.)))+.25*step(.6,h1(vec2(floor(q.y/8.),3.))));
+    vec4 sz[6]; sz[0]=vec4(15.,3.,.15,1.); sz[1]=vec4(3.,18.,.16,2.); sz[2]=vec4(8.,5.,.10,3.); sz[3]=vec4(18.,1.,.11,4.); sz[4]=vec4(1.,22.,.13,5.); sz[5]=vec4(2.,4.,.12,6.);
+    for(int i=0;i<6;i++){ vec4 s=sz[i]; float row=i==0||i==3?floor(q.y/s.y):0., col=i==1||i==4?floor(q.x/s.x):0.; vec2 g=floor((q+vec2(floor(h1(vec2(row,s.w))*s.x),floor(h1(vec2(col,s.w+9.))*s.y)))/s.xy); if(h1(g+s.w*13.7)<s.z){ float r=h1(g*1.7+s.w); c=r<.34?vec3(.42,.30,.25):r<.48?vec3(.20,.15,.14):r<.64?vec3(.25,.26,.25):r<.67?vec3(.09,.12,.14):r<.86?vec3(.55,.53,.47):vec3(.47,.41,.33); } }
+    c=mix(vec3(.46,.375,.31),c,k2); c*=mix(1.,.86+.28*h1(t*.73+11.),k1); c*=1.-.42*max(ln(q.x,1.,.022),ln(q.y,1.,.022))*k1; c*=.93+.14*ns(vW.xz*.35); base*=c; gRo=.62; }
   else if(st==37){ base*=.9+.18*ns(vW.xz*3.)+.0; base=mix(base,vec3(.62),max(ln(p.y-1.9,3.6,.16)*step(.42,fract(p.x/15.)),0.)*.8); }
   else if(st==38){ // overlapping cloud scallops: carved for low seeds, painted for high seeds
     float s=.9, row=floor(p.y/(s*.5)); float e=0.; vec2 idk=vec2(0.); for(int k=0;k<2;k++){ float ro=row-float(k); vec2 q=vec2(p.x/s+.5*mod(ro,2.),0.); vec2 o=vec2((fract(q.x)-.5)*s,p.y-ro*s*.5); float d=length(o)/(s*.56); if(d<1.){ e=d; idk=vec2(floor(q.x),ro); break; } }
@@ -159,7 +165,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.); vec2 gTl=vec2(0.);      // gTl
   else if(st==21) gEm+=base*vec3(1.,.74,.46)*uNight*.09*(1.-uLate*.7);
   else if(st>=53&&st<=55) gEm+=base*vec3(1.,.80,.55)*uNight*.9*(1.-uLate*.7);      // lamps under the eaves
   if(st>=20&&st!=33&&st!=39&&st!=47) gEm+=base*vec3(1.,.72,.45)*uNight*.022;
-  if(vNw.y>.9&&vW.y<.32&&(st==22||st==30||st==31||st==32||st==41)) gEm+=base*vec3(1.,.66,.38)*uNight*(.16+.26*ns(vW.xz*.045))*(1.-uLate*.5);     // paving under the street lamps
+  if(vNw.y>.9&&vW.y<.32&&(st==22||st==30||st==31||st==32||st==41||st==56)) gEm+=base*vec3(1.,.66,.38)*uNight*(.16+.26*ns(vW.xz*.045))*(1.-uLate*.5);     // paving under the street lamps
   base=mix(base,uSrc*(.35+.65*dot(base,vec3(.33))),uTint*.86);
   if(uWet>0.){ base*=1.-.2*uWet; gRo*=1.-.4*uWet; }
   if(uSnow>0.&&st!=33){ float up=smoothstep(.5,.85,vNw.y)*uSnow*(.72+.28*ns(vW.xz*.6)); base=mix(base,vec3(.78,.82,.88),up); gGl*=1.-up; gRo=mix(gRo,.95,up); }
