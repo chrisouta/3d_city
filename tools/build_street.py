@@ -6,7 +6,7 @@ Writes DATA_DIR/city-street.json: a list of strings first, then one record per o
 Bus stops, road names and compound names come from OpenStreetMap. Everything else is placed by rule.
 """
 import json, math, os, re, sys, random, collections
-import shapely
+import shapely, shapely.ops
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -39,6 +39,7 @@ def tiles(g, ext, step=500):
 def main(raw, data):
     C = City(os.path.join(raw, 'city'), (36.64, 119.02, 36.79, 119.26), (36.7075, 119.125), 7, True); rng = random.Random(23)
     R, A, X, POI = [C.load(f) for f in ('roads.json', 'areas.json', 'extra.json', 'pois.json')]
+    if os.path.exists(os.path.join(raw, 'city', 'overture.json')): POI = POI + C.load('overture.json')      # chain shops the map lacks, tools/overture_places.py
     ways = []
     for e in R:
         t = e['tags']; h = t.get('highway'); l = C.line(e['geometry']) if e.get('geometry') else []
@@ -52,8 +53,13 @@ def main(raw, data):
             sw = c[2]
         else: w, sw = PATHS[h], 0
         ways.append(dict(h=h, l=l, ls=LineString(l), w=w, sw=sw, one=one, nm=t.get('name', ''), br=t.get('bridge') not in (None, 'no'), id=e['id']))
+    cf = os.path.join(raw, 'city', 'carriage.json'); CS = json.load(open(cf)) if os.path.exists(cf) else dict(ways={}, rails=[], fill=[], median=[])      # true cross-sections, written by build_city.py
+    pts = lambda r: [(r[i] / 10, r[i + 1] / 10) for i in range(0, len(r) - 1, 2)]; area_ = lambda L: [make(Polygon(pts(g[0]), [pts(h) for h in g[1:] if len(h) > 7])) for g in L if len(g[0]) > 7]
+    for w in ways:
+        c = CS['ways'].get(str(w['id'])); w['cs'] = c[1] if c else 0
+        if c: w['w'] = c[0] / 10; w['ls'] = LineString(pts(c[2])) if c[2] else w['ls']
     veh = [w for w in ways if w['h'] in ROAD_W]
-    asphalt = make(unary_union([w['ls'].buffer(w['w'] / 2, cap_style=1, quad_segs=3) for w in veh])); print('asphalt')
+    asphalt = make(unary_union([w['ls'].buffer(w['w'] / 2, cap_style=1, quad_segs=3) for w in veh] + area_(CS['fill']))); print('asphalt')
     paths = make(unary_union([w['ls'].buffer(w['w'] / 2 + .8, cap_style=1, quad_segs=2) for w in ways if w['h'] in PATHS]))
     blds = []
     B_, I_ = json.load(open(os.path.join(data, 'city-buildings.json'))), json.load(open(os.path.join(data, 'city-infill.json')))
@@ -137,7 +143,7 @@ def main(raw, data):
     pick = [k for k, n in W8 for _ in range(n)]; RAD = dict(bin=.8, bench=1, bikes=2.4, scooters=3, cabinet=.9, hydrant=.4, planter=1.5, light=.9, kiosk=2, cart=1.4, post=.4, bollards=.4, charger=.5)
     for w in major:
         c = w['ls'].centroid; far = math.hypot(c.x, c.y)
-        if w['sw'] < 3 or far > 7000: continue
+        if w['sw'] < 3 or far > 7000 or w['cs'] & 2: continue
         step = {'primary': 11, 'trunk': 12, 'secondary': 11, 'tertiary': 13}.get(w['h'], 24) * (2.1 if far > 5200 else 1); d = step
         while d < w['ls'].length - 4:
             for side in ((1,) if w['one'] else (1, -1)):
@@ -151,7 +157,7 @@ def main(raw, data):
     tact = []
     for w in major:
         c = w['ls'].centroid
-        if w['sw'] < 2 or w['h'] not in ('primary', 'secondary', 'tertiary', 'trunk') or math.hypot(c.x, c.y) > 5200 or w['ls'].length < 30: continue
+        if w['sw'] < 2 or w['cs'] & 2 or w['h'] not in ('primary', 'secondary', 'tertiary', 'trunk') or math.hypot(c.x, c.y) > 5200 or w['ls'].length < 30: continue
         for side in ((1,) if w['one'] else (1, -1)):
             l = w['ls'].simplify(.4).parallel_offset(w['w'] / 2 + w['sw'] * .62, 'right' if side < 0 else 'left', join_style=2)
             for k in lines(l):
@@ -162,6 +168,7 @@ def main(raw, data):
     print('tactile', len(tact), round(sum(len(t) for t in tact) / 2), 'points')
     # ---------------------------------------------------------------- hedges down the planted medians
     maj = [w for w in veh if w['h'] in MAJOR and not w['br']]; mu = make(unary_union([w['ls'].buffer(w['w'] / 2, cap_style=1, quad_segs=3) for w in maj])); med = make(mu.buffer(5.5, quad_segs=2).buffer(-5.7, quad_segs=2)).difference(asphalt.buffer(.4)); hedges = []
+    if CS['median']: med = make(unary_union(area_(CS['median'])))
     for p in polys(med):
         c = p.centroid
         if p.area < 60 or math.hypot(c.x, c.y) > 6500: continue
@@ -171,15 +178,30 @@ def main(raw, data):
             for l in lines(LineString(pp.exterior.coords)):
                 if l.length > 6: hedges.append(['fence', 3] + [q(v) for k in l.coords for v in k])
     print('hedges', len(hedges))
+    # clipped hedges behind the kerb, the street trees stand in them; only where the satellite sees green
+    import atlas; gg = atlas.Grid(raw, 'green'); nh = 0; shel = STRtree([Point(o[1] / 10, o[2] / 10) for o in out if o[0] == K['shelter']])
+    for w in major:
+        c = w['ls'].centroid
+        if w['sw'] < 3 or w['cs'] & 2 or math.hypot(c.x, c.y) > 5600 or w['ls'].length < 40: continue
+        for side in ((1,) if w['one'] else (1, -1)):
+            for k in lines(w['ls'].simplify(.4).parallel_offset(w['w'] / 2 + 1.35, 'right' if side < 0 else 'left', join_style=2)):
+                d = 9
+                while d + 20 < k.length - 6:
+                    g = shapely.ops.substring(k, d, d + 19); d += 24; m = g.interpolate(.5, True)
+                    if gg.at(m.x, m.y) < .22 or len(shel.query(m.buffer(15))) or any(road_t.g[i].intersects(g.buffer(.7)) for i in road_t.t.query(g)) or solid.hit(g): continue
+                    hedges.append(['fence', 3] + [q(v) for p in g.simplify(.3).coords for v in p]); nh += 1
+    print('hedges along the kerb', nh)
     # white and green railings down the middle of undivided main streets, open at junctions
-    mt = STRtree([w['ls'] for w in major]); rails = 0
+    mt = STRtree([w['ls'] for w in major]); rails = 0; zb = [Point(z[0] / 10, z[1] / 10).buffer(4.5, quad_segs=2) for z in CS.get('zebra', [])]; zt = STRtree(zb)
     for w in major:
         c = w['ls'].centroid
         if w['one'] or w['w'] < 10 or w['h'] not in ('primary', 'secondary', 'tertiary', 'trunk') or math.hypot(c.x, c.y) > 5200 or w['ls'].length < 30: continue
-        cut = [major[i]['ls'].buffer(major[i]['w'] / 2 + 15, quad_segs=2) for i in mt.query(w['ls']) if major[i]['nm'] != w['nm'] and major[i]['ls'].intersects(w['ls'])]
+        cut = [major[i]['ls'].buffer(major[i]['w'] / 2 + 15, quad_segs=2) for i in mt.query(w['ls']) if major[i]['nm'] != w['nm'] and major[i]['ls'].intersects(w['ls'])] + [zb[i] for i in zt.query(w['ls'])]
         for l in lines(w['ls'].simplify(.3).difference(unary_union(cut)) if cut else w['ls'].simplify(.3)):
             if l.length > 24: hedges.append(['fence', 4] + [q(v) for k in l.coords for v in k]); rails += l.length
-    print('street railings', round(rails), 'm')
+    for r in CS['rails']:
+        if math.hypot(r[1], r[2]) < 75000: hedges.append(['fence'] + r)
+    print('street railings', round(rails), 'm', 'avenue rails', len(CS['rails']))
 
     # ---------------------------------------------------------------- compounds: walls with railings, gates where a lane crosses, exercise corners
     small = [w for w in ways if w['h'] in ROAD_W]; st = STRtree([w['ls'] for w in small]); fence, gates = [], []

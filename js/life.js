@@ -4,6 +4,7 @@ import { Mesher, S, lin, hash } from './mesher.js';
 import { scooter } from './detail.js';
 import { U } from './facade.js';
 import { WATER_Y } from './ground.js';
+import { car, bus, trike } from './cars.js';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(0, 0, 0, 'YZX'), P = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
 
@@ -18,7 +19,7 @@ function hull(m, P, w, col, s = S.paint, taper = 0) { const sd = s === S.gloss ?
   const y0 = P[0][1], H = Math.max(...P.map(p => p[1])) - y0, Z = p => w - taper * (p[1] - y0) / H; for (let i = 0; i + 1 < P.length; i++) { const p = P[i], q = P[i + 1]; m.quad([p[0], p[1], Z(p)], [q[0], q[1], Z(q)], [q[0], q[1], -Z(q)], [p[0], p[1], -Z(p)], col, s, sd); }
   for (const e of [1, -1]) for (let i = 1; i + 1 < P.length; i++) { const v = k => [P[k][0], P[k][1], e * Z(P[k])]; e > 0 ? m.tri3(v(0), v(i + 1), v(i), col, s, sd) : m.tri3(v(0), v(i), v(i + 1), col, s, sd); }
 }
-// 0 saloon, 1 bendy bus, 2 van, 3 SUV, 4 scooter with rider, 5 plain saloon for the far distance
+// 0 saloon, 2 van, 3 SUV, 4 scooter with rider, 5 and 6 plain saloons for the far distance; the near ones are in cars.js
 function carGeo(kind) {
   const m = new Mesher(600), g = VC.glass, w = VC.tyre, W = VC.white, body = (L, H0, H, D, c, s) => m.box(0, H0, 0, L, H, D, 0, s ?? S.paint, c), lamp = (x, y, z, h, d, c) => m.box(x, y, z, .06, h, d, 0, S.glow, lin(c));
   if (kind === 6) { m.box(0, .3, 0, 4.4, .64, 1.78, 0, S.paint, W); m.box(-.25, .94, 0, 2.3, .5, 1.5, 0, S.gloss, g, { seed: .1, roofCol: W, roof: S.paint }); return m.geometry(); }
@@ -28,9 +29,6 @@ function carGeo(kind) {
     const G = k ? [[-2.22, y], [-2.0, t], [.35, t], [1.12, y]] : [[-1.72, y], [-1.05, t], [.3, t], [1.12, y]]; hull(m, G, .845, g, S.gloss, .17); m.quad([G[1][0] - .02, t + .015, .69], [G[2][0] + .03, t + .015, .69], [G[2][0] + .03, t + .015, -.69], [G[1][0] - .02, t + .015, -.69], W, S.paint);
     for (const e of [1, -1]) { for (const x of k ? [-1.25, -.2] : [-.25]) m.tube([x, y, e * .862], [x, t, e * .69], .035, W, S.paint, 4); m.tube([G[2][0], t, e * .69], [G[3][0], y, e * .85], .04, W, S.paint, 4); m.tube([G[1][0], t, e * .69], [G[0][0], y, e * .85], k ? .09 : .06, W, S.paint, 4); m.box(.78, y + .02, e * .98, .2, .14, .2, 0, S.paint, W); lamp(L - .02, k ? .72 : .6, e * .64, .13, .4, '#f4f1e6'); lamp(-L, k ? .78 : .68, e * .66, .15, .36, '#8e120c'); wheel(m, 1.42, e * .84, k ? .37 : .33); wheel(m, -1.38, e * .84, k ? .37 : .33); m.box(0, .26, e * .86, 2.1, .1, .08, 0, S.matte, VC.dark); }
     m.box(L + .01, .42, 0, .03, .12, .44, 0, S.paint, lin('#1f4fa0')); m.box(-L - .02, .5, 0, .03, .12, .44, 0, S.paint, lin('#1f4fa0')); m.box(L, .32, 0, .05, .16, 1.5, 0, S.matte, VC.dark);
-  } else if (kind === 1) {
-    for (const [x, L] of [[4.7, 8.6], [-4.9, 8.6]]) { m.box(x, .34, 0, L, 1.06, 2.5, 0, S.paint, W); m.box(x, 1.4, 0, L, 1.2, 2.44, 0, S.gloss, g, { seed: .1 }); m.box(x, 2.6, 0, L, .42, 2.5, 0, S.paint, W); m.box(x, 3.02, 0, L * .5, .26, 1.5, 0, S.metal, lin('#c9cdd0')); for (let i = -2; i <= 2; i++) for (const e of [-1, 1]) m.box(x + i * 1.72, 1.4, e * 1.235, .1, 1.2, .04, 0, S.paint, W); m.box(x, .95, 0, L + .01, .16, 2.53, 0, S.paint, lin('#e9ecee')); }
-    m.box(-.1, .5, 0, 1.2, 2.35, 2.2, 0, S.shutter, w, { H: 9 }); m.box(9.02, 2.62, 0, .06, .34, 1.9, 0, S.glow, lin('#e0701a')); for (const e of [-1, 1]) { lamp(9.02, .62, e * .9, .2, .4, '#f4f1e6'); lamp(-9.22, .8, e * 1, .3, .24, '#8e120c'); for (const x of [7, 1.6, -2.6, -7.6]) wheel(m, x, e * 1.14, .48, .28, 10); }
   } else if (kind === 2) {
     hull(m, [[-3.1, .5], [-3.1, 2.75], [.9, 2.75], [.9, .5]], 1.12, lin('#d9dbd9'), S.metal); hull(m, [[1, .42], [1, 2.2], [2.05, 2.2], [2.55, 1.35], [2.65, .9], [2.65, .42]], 1.02, W, S.paint, .06); m.quad([2.1, 2.1, .9], [2.52, 1.42, .92], [2.52, 1.42, -.92], [2.1, 2.1, -.9], g, S.gloss, .1); for (const e of [-1, 1]) { m.box(1.72, 1.35, e * .99, .75, .62, .04, 0, S.gloss, g, { seed: .1 }); lamp(2.65, .72, e * .74, .18, .34, '#f4f1e6'); lamp(-3.1, .62, e * .9, .2, .2, '#8e120c'); wheel(m, 1.8, e * .92, .4, .24); wheel(m, -2, e * .92, .4, .3); }
   } else {
@@ -42,18 +40,19 @@ function carGeo(kind) {
 // Traffic follows the mapped streets, keeps right, queues at red lights and thins out away from the viewer
 export class Traffic {
   constructor(group, net, facade, count, focus, stops = []) {
-    this.paths = net.filter(r => r[0] === 'path').map(r => { const p = []; for (let i = 5; i + 2 < r.length; i += 3) p.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); return { cls: r[2], one: r[3], w: r[4] / 10, t: new Track(p), f: [], b: [] }; });
+    this.paths = net.filter(r => r[0] === 'path').map(r => { const p = []; for (let i = 5; i + 2 < r.length; i += 3) p.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); return { cls: r[2], one: r[3] & 1, nw: r[3] & 4, w: r[4] / 10, t: new Track(p), f: [], b: [] }; });
     const W8 = { primary: 2.6, trunk: 2.6, motorway: 1.6, secondary: 1.7 }; this.pieces = []; const G = new Map(), o = this.o = {};
     this.paths.forEach((p, i) => { for (let s = 20; s < p.t.L - 15; s += 60) { p.t.at(s, o); this.pieces.push({ i, s, x: o.x, z: o.z, w: (W8[p.cls] || .75) * (p.one ? .6 : 1) }); } for (let k = 0; k + 1 < p.t.p.length; k++) { const a = p.t.p[k], b = p.t.p[k + 1]; for (let x = Math.floor(Math.min(a[0], b[0]) / 100); x <= Math.floor(Math.max(a[0], b[0]) / 100); x++) for (let z = Math.floor(Math.min(a[1], b[1]) / 100); z <= Math.floor(Math.max(a[1], b[1]) / 100); z++) { const q = x * 4096 + z; (G.get(q) || G.set(q, []).get(q)).push([i, k]); } } });
     // stop lines from the street layer, projected onto the paths they belong to
     for (const r of stops) { const x = r[1] / 10, z = r[2] / 10, dx = Math.cos(r[3]), dz = Math.sin(r[3]); for (const [i, k] of G.get(Math.floor(x / 100) * 4096 + Math.floor(z / 100)) || []) { const p = this.paths[i], a = p.t.p[k], b = p.t.p[k + 1], ex = b[0] - a[0], ez = b[1] - a[1], L = Math.hypot(ex, ez) || 1, u = ((x - a[0]) * ex + (z - a[1]) * ez) / L, off = Math.abs((x - a[0]) * -ez + (z - a[1]) * ex) / L, c = (ex * dx + ez * dz) / L; if (off < 4 && u >= 0 && u <= L && Math.abs(c) > .85) (c > 0 ? p.f : p.b).push([c > 0 ? p.t.d[k] + u : p.t.L - p.t.d[k] - u, Math.abs(dx) > Math.abs(dz)]); } }
     for (const p of this.paths) { p.f.sort((a, b) => a[0] - b[0]); p.b.sort((a, b) => a[0] - b[0]); }
     this.lanes = new Map(); this.F = new THREE.Vector3(focus[0], 0, focus[1]); this.R = 5000; this.near = []; this.pool(this.F, this.R); this.rr = 0;
-    const nBus = Math.round(count * .035), nVan = Math.round(count * .06), nSuv = Math.round(count * .3), nEb = Math.round(count * .22), kinds = [[0, count - nBus - nVan - nSuv], [1, nBus], [2, nVan], [3, nSuv], [4, nEb]], pal = ['#e9eaea', '#f4f4f2', '#1f2124', '#8d9296', '#b9bec2', '#9b1c1f', '#23456f', '#d9d9d6', '#5b4a3c', '#e8e8e8', '#33413a', '#70757a'], jk = ['#d9a53a', '#b3221b', '#2f4f7d', '#e4e2dc', '#2b2e31', '#5f8f6a', '#e2701d'];
+    const nBus = Math.round(count * .035), nVan = Math.round(count * .06), nSuv = Math.round(count * .3), nEb = Math.round(count * .22), kinds = [[0, count - nBus - nVan - nSuv], [1, nBus], [2, nVan], [3, nSuv], [4, nEb], [7, Math.round(count * .035)], [8, Math.round(count * .035)], [9, Math.round(count * .06)]], near = { 0: 150, 3: 90, 7: 24 }, pal = ['#e9eaea', '#f4f4f2', '#1f2124', '#8d9296', '#b9bec2', '#9b1c1f', '#23456f', '#d9d9d6', '#5b4a3c', '#e8e8e8', '#33413a', '#70757a'], tk = ['#1f7f5c', '#e9eaea', '#c0392b', '#2f6fa8', '#1f7f5c'], ek = ['#d8351f', '#f2f2f0', '#e98fa6', '#67b7c9', '#f0c93a'], jk = ['#d9a53a', '#b3221b', '#2f4f7d', '#e4e2dc', '#2b2e31', '#5f8f6a', '#e2701d'];
     let id = 0; this.all = []; this.sets = kinds.map(([k, n]) => {
-      const m = new THREE.InstancedMesh(carGeo(k), facade, n), a = [], c = new THREE.Color(); m.frustumCulled = false; m.castShadow = true;
-      for (let i = 0; i < n; i++) { const q = { k, id: id++, s: 0, v: 0, len: k === 1 ? 19 : k === 2 ? 6.5 : k === 4 ? 2.4 : 5.2, age: 9 }; a.push(q); this.all.push(q); this.place(q, null); c.set(k === 1 ? (hash(i, 2) < .6 ? '#2f86b8' : '#3f9a63') : (k === 4 ? jk : pal)[Math.floor(hash(i, 13 + k) * (k === 4 ? jk : pal).length)]); m.setColorAt(i, c); }
-      group.add(m); return { m, a, k };
+      const m = new THREE.InstancedMesh(k === 1 ? bus() : k === 7 ? car(7) : k === 8 ? trike() : k === 9 ? car(9) : carGeo(k), facade, n), a = [], hi = near[k] && k !== 7 ? new THREE.InstancedMesh(car(k), facade, near[k]) : null, c = new THREE.Color(); m.frustumCulled = false; m.castShadow = true;
+      for (let i = 0; i < n; i++) { const q = { k, id: id++, s: 0, v: 0, len: k === 1 ? 12.4 : k === 2 ? 6.5 : k === 4 ? 2.4 : k === 7 || k === 8 ? 3.2 : 5.2, age: 9 }; a.push(q); this.all.push(q); this.place(q, null); const L = k === 4 ? jk : k === 7 ? ek : k === 8 ? tk : pal; c.set(k === 1 || k === 9 ? '#ffffff' : L[Math.floor(hash(i, 13 + k) * L.length)]); m.setColorAt(i, c); if (hi && i < hi.count) hi.setColorAt(i, c); q.col = c.clone(); }
+      if (hi) { hi.frustumCulled = false; hi.castShadow = true; group.add(hi); }
+      group.add(m); return { m, a, k, hi };
     });
     const N = this.all.length * 2; this.lp = new Float32Array(N * 3); const lc = new Float32Array(N * 3), g = new THREE.BufferGeometry(); for (let i = 0; i < N / 2; i++) { lc.set([1, .93, .78], i * 6); lc.set([1, .09, .05], i * 6 + 3); }
     g.setAttribute('position', new THREE.BufferAttribute(this.lp, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('color', new THREE.BufferAttribute(lc, 3)); this.lights = new THREE.Points(g, glowPoints(5.2)); this.lights.frustumCulled = false; group.add(this.lights);
@@ -61,14 +60,14 @@ export class Traffic {
   pool(F, R) { this.F.copy(F); this.R = R; this.near.length = 0; this.cum = []; let T = 0; const s2 = R * R * .3; for (const p of this.pieces) { const d2 = (p.x - F.x) ** 2 + (p.z - F.z) ** 2; if (d2 > R * R) continue; this.near.push(p); this.cum.push(T += p.w * Math.exp(-d2 / s2)); } this.sum = T; }
   place(c, cam) {                // put a car on a street near the viewer, clear of others and never right in front of the camera
     if (!this.near.length) return false; for (let n = 0; n < 5; n++) {
-      const u = Math.random() * this.sum; let lo = 0, hi = this.cum.length - 1; while (lo < hi) { const q = (lo + hi) >> 1; this.cum[q] < u ? lo = q + 1 : hi = q; } const g = this.near[lo], p = this.paths[g.i]; if (cam && Math.hypot(g.x - cam.x, g.z - cam.z, cam.y) < 190) continue; if (c.k === 4 && p.cls === 'motorway') continue;
-      const nl = Math.max(1, Math.floor((p.w - 1.2) / 3.5 / (p.one ? 1 : 2))), rev = !p.one && Math.random() < .5, ln = c.k === 4 ? 9 : c.k === 1 ? nl - 1 : Math.floor(Math.random() * nl), lw = (p.w - 1.2) / (p.one ? nl : nl * 2), off = c.k === 4 ? p.w / 2 - .75 : p.one ? -(p.w - 1.2) / 2 + (ln + .5) * lw : (ln + .5) * lw, s = Math.min(p.t.L - 1, (rev ? p.t.L - g.s : g.s) + Math.random() * 60), key = g.i * 32 + ln * 2 + (rev ? 1 : 0), A = this.lanes.get(key) || this.lanes.set(key, []).get(key);
-      if (A.some(q => Math.abs(q.s - s) < (q.len + c.len) / 2 + 5)) continue; if (c.lane) c.lane.splice(c.lane.indexOf(c), 1); c.lane = A; A.push(c); Object.assign(c, { p, s, rev, off, st: rev ? p.b : p.f, v0: (c.k === 4 ? 5.5 : { motorway: 27, trunk: 17, primary: 14 }[p.cls] || 11) * (.82 + .36 * Math.random()) * (c.k === 1 || c.k === 2 ? .85 : 1), age: cam ? 0 : 9 }); c.v = c.v0; return true;
+      const u = Math.random() * this.sum; let lo = 0, hi = this.cum.length - 1; while (lo < hi) { const q = (lo + hi) >> 1; this.cum[q] < u ? lo = q + 1 : hi = q; } const g = this.near[lo], p = this.paths[g.i]; if (cam && Math.hypot(g.x - cam.x, g.z - cam.z, cam.y) < 190) continue; if ((c.k === 4 || c.k === 7 || c.k === 8) && p.cls === 'motorway') continue;
+      const nl = Math.max(1, Math.floor((p.w - 1.2) / 3.5 / (p.one ? 1 : 2))), rev = !p.one && Math.random() < .5, ln = c.k === 4 || c.k === 8 ? 9 : c.k === 1 ? nl - 1 : Math.floor(Math.random() * nl), lw = (p.w - 1.2) / (p.one ? nl : nl * 2), off = c.k === 4 ? p.w / 2 - .75 : c.k === 8 ? p.w / 2 - 1.1 : p.one ? -(p.w - 1.2) / 2 + (ln + .5) * lw : (ln + .5) * lw, s = Math.min(p.t.L - 1, (rev ? p.t.L - g.s : g.s) + Math.random() * 60), key = g.i * 32 + ln * 2 + (rev ? 1 : 0), A = this.lanes.get(key) || this.lanes.set(key, []).get(key);
+      if (A.some(q => Math.abs(q.s - s) < (q.len + c.len) / 2 + 5)) continue; if (c.lane) c.lane.splice(c.lane.indexOf(c), 1); c.lane = A; A.push(c); Object.assign(c, { p, s, rev, off, st: rev ? p.b : p.f, v0: (c.k === 4 || c.k === 8 ? 5.5 : { motorway: 27, trunk: 17, primary: 14 }[p.cls] || 11) * (.82 + .36 * Math.random()) * (c.k === 1 || c.k === 2 ? .85 : 1), age: cam ? 0 : 9 }); c.v = c.v0; return true;
     } return false;
   }
   board(p, c) { if (c.lane) c.lane.splice(c.lane.indexOf(c), 1); const nl = Math.max(1, Math.floor((p.w - 1.2) / 3.5 / (p.one ? 1 : 2))), lw = (p.w - 1.2) / (p.one ? nl : nl * 2), k = this.paths.indexOf(p) * 32 + (nl - 1) * 2, A = this.lanes.get(k) || this.lanes.set(k, []).get(k); for (const q of A) if (q.s < 60) q.s += 60; c.lane = A; A.push(c); Object.assign(c, { p, s: 24, rev: false, off: p.one ? -(p.w - 1.2) / 2 + (nl - .5) * lw : (nl - .5) * lw, st: p.f, v0: 12.5, v: 6, age: 9, x: null }); }
   update(dt, cam, night, on, focus, time) {
-    for (const s of this.sets) s.m.visible = on; this.lights.visible = on && night > .05; this.lights.material.opacity = night; if (!on) return; const o = this.o, R = Math.min(6000, Math.max(1150, cam.y * 5));
+    for (const s of this.sets) { s.m.visible = on; if (s.hi) s.hi.visible = on; } this.lights.visible = on && night > .05; this.lights.material.opacity = night; if (!on) return; const o = this.o, R = Math.min(6000, Math.max(1700, cam.y * 5));
     if (focus && (Math.hypot(focus.x - this.F.x, focus.z - this.F.z) > R * .16 || R > this.R * 1.35 || R < this.R * .6)) this.pool(focus, R);
     for (let n = 0; n < 90; n++) { const c = this.all[this.rr = (this.rr + 1) % this.all.length]; if (!c.p || c.x != null && Math.hypot(c.x - this.F.x, c.z - this.F.z) > this.R * 1.12) this.place(c, cam); }
     const ph = time / 44 - Math.floor(time / 44), red = [!(ph < .46), !(ph > .5 && ph < .96)];         // [east-west, north-south], as the lamps in facade.js
@@ -76,12 +75,12 @@ export class Traffic {
       for (let i = 0; i < A.length; i++) { const c = A[i]; let gap = i ? A[i - 1].s - c.s - (A[i - 1].len + c.len) / 2 - 1.6 : 1e3; for (const q of c.st) { const d = q[0] - c.s - c.len / 2; if (d > 55) break; if (d > -.6 && red[q[1] ? 0 : 1] && d > c.v * c.v / 14 - 1) { gap = Math.min(gap, Math.max(0, d - .8)); break; } } const vs = Math.sqrt(6 * Math.max(0, gap)); c.v = Math.max(0, Math.min(c.v + 2.4 * dt, c.v0, vs)); c.s += c.v * dt; c.age += dt; }
       while (A.length && A[0].s >= A[0].p.t.L) { const c = A.shift(); c.s -= c.p.t.L; A.push(c); } }
     let j = 0; const p = this.lp;
-    for (const { m, a, k } of this.sets) {
+    for (const { m, a, k, hi } of this.sets) { let nh = 0;
       for (let i = 0; i < a.length; i++) {
         const c = a[i]; if (!c.p) { M.makeScale(0, 0, 0); m.setMatrixAt(i, M); for (let q = 0; q < 6; q++) p[j++] = -9e4; continue; } const L = c.p.t.L; c.p.t.at(c.rev ? L - c.s : c.s, o); const d = c.rev ? -1 : 1, dx = o.dx * d, dz = o.dz * d, x = o.x - dz * c.off, z = o.z + dx * c.off, y = o.y + (o.y > 0 ? .06 : 0); c.x = x; c.z = z;
-        const ends = Math.min(c.s, L - c.s), sc = Math.min(ends < 6 ? Math.max(.01, ends / 6) : 1, Math.min(1, c.age * 1.6 + .01)); E.set(0, Math.atan2(-dz, dx), Math.atan(o.dy * d)); Q.setFromEuler(E); P.set(x, y, z); ONE.setScalar(sc); m.setMatrixAt(i, M.compose(P, Q, ONE));
-        const h = k === 1 ? 9 : k === 2 ? 2.9 : k === 4 ? .7 : 2.35; p[j++] = x + dx * h; p[j++] = y + .75; p[j++] = z + dz * h; p[j++] = x - dx * h; p[j++] = y + .8; p[j++] = z - dz * h;
-      } m.instanceMatrix.needsUpdate = true;
+        const ends = Math.min(c.s, L - c.s), sc = Math.min(ends < 6 ? Math.max(.01, ends / 6) : 1, Math.min(1, c.age * 1.6 + .01)); E.set(0, Math.atan2(-dz, dx), Math.atan(o.dy * d)); Q.setFromEuler(E); P.set(x, y, z); ONE.setScalar(sc); M.compose(P, Q, ONE); if (hi && nh < hi.instanceMatrix.count && (x - cam.x) ** 2 + (z - cam.z) ** 2 + (y - cam.y) ** 2 < 26000) { hi.setMatrixAt(nh, M); hi.setColorAt(nh++, c.col); M.makeScale(0, 0, 0); } m.setMatrixAt(i, M);
+        const h = k === 1 ? 5.9 : k === 2 ? 2.9 : k === 4 ? .7 : k === 7 || k === 8 ? 1.4 : 2.35; p[j++] = x + dx * h; p[j++] = y + .75; p[j++] = z + dz * h; p[j++] = x - dx * h; p[j++] = y + .8; p[j++] = z - dz * h;
+      } m.instanceMatrix.needsUpdate = true; if (hi) { hi.count = nh; hi.instanceMatrix.needsUpdate = hi.instanceColor.needsUpdate = true; }
     } ONE.setScalar(1); if (night > .05) this.lights.geometry.attributes.position.needsUpdate = true;
   }
 }
@@ -91,7 +90,7 @@ export const parkedRows = rows => { const o = []; for (const [x, z, a, n, f] of 
 // cars standing in mapped car parks
 const CS = 300;                 // tile size for parked cars
 export function parked(group, net, facade) {
-  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), pal = ['#e9eaea', '#f4f4f2', '#ecedec', '#e4e5e3', '#f1f1ee', '#e9eaea', '#1f2124', '#17191b', '#2a2d31', '#1f2124', '#8d9296', '#6d7276', '#b9bec2', '#a7acb0', '#d9d9d6', '#7e1a1d', '#23456f', '#5b4a3c'], hi = carGeo(0), lo = carGeo(5), far = carGeo(6), out = [], c = new THREE.Color();
+  const R = net.filter(r => r[0] === 'car' || r[0] === 'pcar'), T = new Map(), pal = ['#e9eaea', '#f4f4f2', '#ecedec', '#e4e5e3', '#f1f1ee', '#e9eaea', '#1f2124', '#17191b', '#2a2d31', '#1f2124', '#8d9296', '#6d7276', '#b9bec2', '#a7acb0', '#d9d9d6', '#7e1a1d', '#23456f', '#5b4a3c'], hi = car(0), lo = carGeo(5), far = carGeo(6), out = [], c = new THREE.Color();
   for (const r of R) { const k = Math.floor(r[1] / CS / 10) + ',' + Math.floor(r[2] / CS / 10); (T.get(k) || T.set(k, []).get(k)).push(r); }
   for (const [k, l] of T) { const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length); m.userData = { hi, lo, far }; l.forEach((r, i) => { E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * .5); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(pal[Math.floor(hash(r[1], r[2]) * pal.length)])); }); m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; Object.assign(m.userData, { cx: (a + .5) * CS, cz: (b + .5) * CS }); group.add(m); out.push(m); }
   return out;
@@ -114,7 +113,7 @@ function personGeo() {              // limbs carry their swing in aH: +1 / -1 le
   m.tube([0, 1.43, 0], [.012, 1.54, 0], .048, sk, S.matte, 7); m.ball(.018, 1.615, 0, .094, sk, S.matte, 10, 8, 1.24); m.ball(-.012, 1.65, 0, .104, hr, S.matte, 10, 7, 1.06); m.ball(-.045, 1.53, 0, .085, hl, S.matte, 8, 6, 1.7); m.box(-.17, 1.0, 0, .13, .36, .26, 0, S.matte, bg); return m.geometry();
 }
 export function gaitMaterial(facade) {
-  const m = facade.clone(); m.onBeforeCompile = s => { facade.onBeforeCompile(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG;').replace('#include <color_vertex>', `#include <color_vertex>
+  const m = facade.clone(); m.onBeforeCompile = s => { facade.onBeforeCompile(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#define GAIT\n#include <common>\nattribute float aG;').replace('#include <color_vertex>', `#include <color_vertex>
     #ifdef USE_INSTANCING_COLOR
     { vec3 k=color.rgb; float q=fract(instanceMatrix[3].w*0.+instanceColor.x*37.7+instanceColor.z*91.3+aG*13.1), r=fract(q*17.3); vColor.rgb=k;
       if(k.g>.99&&k.r>.99) vColor.rgb=instanceColor; else if(k.g>.99) vColor.rgb=q<.34?vec3(.018,.02,.026):q<.6?vec3(.035,.055,.10):q<.74?vec3(.10,.098,.095):q<.86?vec3(.24,.19,.13):vec3(.012); else if(k.b>.99&&k.g<.01) vColor.rgb=r<.72?vec3(.012,.010,.009):r<.9?vec3(.05,.03,.02):vec3(.30,.29,.28); else if(k.r>.99&&k.g<.01) vColor.rgb=r<.5?vec3(.03,.035,.05):vec3(.22,.05,.04); }
@@ -144,7 +143,7 @@ export class People {
 // people on the pavements of whichever streets the viewer is near
 export class Walkers {
   constructor(group, traffic, mat, n, shut) { this.t = traffic; const c = crowd(group, mat, n); this.m = c.m; this.shut = shut; this.a = []; for (let i = 0; i < n; i++) { this.a.push({ off: 0, s: 0, v: 1 + .55 * hash(i, 5), d: hash(i, 2) < .5 ? 1 : -1, k: .92 + .16 * hash(i, 8), x: null }); c.aG.array[i] = .1 + hash(i, 12); } this.i = 0; this.list = []; this.at = 0; this.o = {}; }
-  place(p) { const g = this.list[Math.floor(Math.random() * this.list.length)], q = this.t.paths[g.i], sw = { primary: 5, secondary: 4.5, trunk: 4 }[q.cls] || 3.5; if (q.cls === 'motorway') return; const side = q.one || Math.random() < .5 ? 1 : -1; p.p = q; p.s = Math.min(q.t.L - 1, g.s + Math.random() * 60); p.off = side * (q.w / 2 + sw * (.62 + .3 * Math.random())); p.lo = Math.max(0, p.s - 90); p.hi = Math.min(q.t.L, p.s + 90); }
+  place(p) { const g = this.list[Math.floor(Math.random() * this.list.length)], q = this.t.paths[g.i], sw = { primary: 5, secondary: 4.5, trunk: 4 }[q.cls] || 3.5; if (q.cls === 'motorway' || q.nw) return; const side = q.one || Math.random() < .5 ? 1 : -1; p.p = q; p.s = Math.min(q.t.L - 1, g.s + Math.random() * 60); p.off = side * (q.w / 2 + sw * (.62 + .3 * Math.random())); p.lo = Math.max(0, p.s - 90); p.hi = Math.min(q.t.L, p.s + 90); }
   update(dt, cam, on, range) {
     this.m.visible = on && range > 0 && cam.y < 260; if (!this.m.visible) return; if ((this.at -= dt) < 0) { this.at = .7; this.list = this.t.pieces.filter(g => Math.hypot(g.x - cam.x, g.z - cam.z) < range && this.t.paths[g.i].cls !== 'motorway'); }
     if (this.list.length) for (let n = 0; n < 30; n++) { const p = this.a[this.i = (this.i + 1) % this.a.length]; if (!p.p || Math.hypot(p.x - cam.x, p.z - cam.z) > range * 1.25) this.place(p); }

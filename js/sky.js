@@ -8,9 +8,9 @@ export function sunAt(t) {          // t in hours -> unit vector (x east, y up, 
   return { v: new THREE.Vector3(Math.sin(az) * ce, se, -Math.cos(az) * ce), el: el * 180 / Math.PI };
 }
 
-const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure
+const K = [   // elevation, zenith, horizon, sun colour, sun power, ambient power, exposure; day colours fitted to the sky in 154 photographs of Weifang (median 188 204 223 at the top of the picture)
   [-18, '#0a0e18', '#393334', '#ff9a5a', 0, .30, 1.18], [-9, '#101a30', '#413d44', '#ff9a5a', 0, .36, 1.12], [-4, '#23385a', '#80727a', '#ff8a4a', 0, .5, 1.02], [0, '#2f5590', '#d59a78', '#ff8a4a', .35, .62, .95],
-  [5, '#41709f', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#3b70ad', '#bcc3c4', '#ffd9ae', 3.4, .73, .78], [35, '#2f66aa', '#b3c1ca', '#fff0da', 4.2, .78, .72], [70, '#2b60a6', '#b0c0cc', '#fff6e8', 4.4, .80, .7]
+  [5, '#5b82a8', '#e0bd9a', '#ffb070', 1.7, .74, .86], [14, '#6b90ba', '#c2c7c6', '#ffd9ae', 3.2, .78, .78], [35, '#6690bd', '#bcc6cd', '#fff0da', 3.9, .84, .72], [70, '#628cba', '#b9c5ce', '#fff6e8', 4.1, .86, .7]
 ].map(r => [r[0], new THREE.Color(r[1]), new THREE.Color(r[2]), new THREE.Color(r[3]), r[4], r[5], r[6]]);
 
 export function palette(el) {

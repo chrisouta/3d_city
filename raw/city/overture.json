@@ -1,0 +1,641 @@
+{
+"elements": [
+{
+"type": "node",
+"id": -1,
+"lat": 36.6162772,
+"lon": 118.9873663,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -2,
+"lat": 36.7124615,
+"lon": 119.0602818,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -3,
+"lat": 36.7429308,
+"lon": 119.0560865,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -4,
+"lat": 36.7258544,
+"lon": 119.0301101,
+"tags": {
+"name": "特斯拉中心",
+"name:en": "Tesla",
+"brand": "特斯拉中心",
+"source": "Overture Maps, AllThePlaces",
+"shop": "car"
+}
+},
+{
+"type": "node",
+"id": -5,
+"lat": 36.7302879,
+"lon": 118.9527961,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -6,
+"lat": 36.8109564,
+"lon": 118.9572691,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -7,
+"lat": 36.8458794,
+"lon": 119.0429791,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -8,
+"lat": 37.1235964,
+"lon": 118.9815151,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -9,
+"lat": 36.7966864,
+"lon": 119.0839704,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -10,
+"lat": 36.7442483,
+"lon": 119.1628381,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -11,
+"lat": 36.7212564,
+"lon": 119.1644901,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -12,
+"lat": 36.7217644,
+"lon": 119.1645391,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -13,
+"lat": 36.7054584,
+"lon": 119.1786181,
+"tags": {
+"name": "逸扉酒店",
+"name:en": "UrCove",
+"brand": "逸扉酒店",
+"source": "Overture Maps, Microsoft",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -14,
+"lat": 36.6924283,
+"lon": 119.1757546,
+"tags": {
+"name": "星巴克",
+"name:en": "Starbucks",
+"brand": "星巴克",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "cafe"
+}
+},
+{
+"type": "node",
+"id": -15,
+"lat": 36.6919714,
+"lon": 119.1760331,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -16,
+"lat": 36.6929044,
+"lon": 119.1678761,
+"tags": {
+"name": "潍坊希尔顿酒店",
+"name:en": "Hilton",
+"brand": "潍坊希尔顿酒店",
+"source": "Overture Maps, AllThePlaces",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -17,
+"lat": 36.7013214,
+"lon": 119.1716231,
+"tags": {
+"name": "希尔顿欢朋酒店",
+"name:en": "Hampton by Hilton",
+"brand": "希尔顿欢朋酒店",
+"source": "Overture Maps, OpenTravel",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -18,
+"lat": 36.7041044,
+"lon": 119.1501801,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -19,
+"lat": 36.7043394,
+"lon": 119.1498881,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -20,
+"lat": 36.7069744,
+"lon": 119.1557201,
+"tags": {
+"name": "拉昆塔酒店",
+"name:en": "La Quinta",
+"brand": "拉昆塔酒店",
+"source": "Overture Maps, Microsoft",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -21,
+"lat": 36.7090944,
+"lon": 119.1417501,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -22,
+"lat": 36.7116022,
+"lon": 119.1507878,
+"tags": {
+"name": "星巴克",
+"name:en": "Starbucks",
+"brand": "星巴克",
+"source": "Overture Maps, Foursquare",
+"amenity": "cafe"
+}
+},
+{
+"type": "node",
+"id": -23,
+"lat": 36.7135444,
+"lon": 119.1445701,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -24,
+"lat": 36.7290421,
+"lon": 119.1405322,
+"tags": {
+"name": "肯德基",
+"name:en": "KFC",
+"brand": "肯德基",
+"source": "Overture Maps, Foursquare",
+"amenity": "fast_food"
+}
+},
+{
+"type": "node",
+"id": -25,
+"lat": 36.7309064,
+"lon": 119.1356841,
+"tags": {
+"name": "星巴克",
+"name:en": "Starbucks",
+"brand": "星巴克",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "cafe"
+}
+},
+{
+"type": "node",
+"id": -26,
+"lat": 36.7204044,
+"lon": 119.1430561,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -27,
+"lat": 36.7203524,
+"lon": 119.1427401,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -28,
+"lat": 36.7271994,
+"lon": 119.0661941,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -29,
+"lat": 36.7309274,
+"lon": 119.0851071,
+"tags": {
+"name": "壳牌便利店",
+"name:en": "Shell",
+"brand": "壳牌便利店",
+"source": "Overture Maps, AllThePlaces",
+"shop": "convenience"
+}
+},
+{
+"type": "node",
+"id": -30,
+"lat": 36.71307,
+"lon": 119.101204,
+"tags": {
+"name": "锦江之星",
+"name:en": "Jinjiang Inn",
+"brand": "锦江之星",
+"source": "Overture Maps, Foursquare",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -31,
+"lat": 36.7085814,
+"lon": 119.0960831,
+"tags": {
+"name": "希尔顿欢朋酒店",
+"name:en": "Hampton by Hilton",
+"brand": "希尔顿欢朋酒店",
+"source": "Overture Maps, OpenTravel",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -32,
+"lat": 36.7073223,
+"lon": 119.1006672,
+"tags": {
+"name": "麦当劳",
+"name:en": "McDonald's",
+"brand": "麦当劳",
+"source": "Overture Maps, Foursquare",
+"amenity": "fast_food"
+}
+},
+{
+"type": "node",
+"id": -33,
+"lat": 36.7034214,
+"lon": 119.0687121,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -34,
+"lat": 36.6970781,
+"lon": 119.0925839,
+"tags": {
+"name": "麦当劳",
+"name:en": "McDonald's",
+"brand": "麦当劳",
+"source": "Overture Maps, Foursquare",
+"amenity": "fast_food"
+}
+},
+{
+"type": "node",
+"id": -35,
+"lat": 36.7080744,
+"lon": 119.1013961,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -36,
+"lat": 36.707934,
+"lon": 119.100041,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -37,
+"lat": 36.7077271,
+"lon": 119.1005347,
+"tags": {
+"name": "星巴克",
+"name:en": "Starbucks",
+"brand": "星巴克",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "cafe"
+}
+},
+{
+"type": "node",
+"id": -38,
+"lat": 36.7104114,
+"lon": 119.1008611,
+"tags": {
+"name": "智选假日酒店",
+"name:en": "Holiday Inn Express",
+"brand": "智选假日酒店",
+"source": "Overture Maps, AllThePlaces",
+"tourism": "hotel"
+}
+},
+{
+"type": "node",
+"id": -39,
+"lat": 36.7093474,
+"lon": 119.1060101,
+"tags": {
+"name": "阿迪达斯",
+"name:en": "Adidas",
+"brand": "阿迪达斯",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -40,
+"lat": 36.71149,
+"lon": 119.11369,
+"tags": {
+"name": "肯德基",
+"name:en": "KFC",
+"brand": "肯德基",
+"source": "Overture Maps, Foursquare",
+"amenity": "fast_food"
+}
+},
+{
+"type": "node",
+"id": -41,
+"lat": 36.7124,
+"lon": 119.113485,
+"tags": {
+"name": "U.S. POLO ASSN.",
+"name:en": "U.S. Polo Assn.",
+"brand": "U.S. POLO ASSN.",
+"source": "Overture Maps, Foursquare",
+"shop": "clothes"
+}
+},
+{
+"type": "node",
+"id": -42,
+"lat": 36.7136464,
+"lon": 119.1065251,
+"tags": {
+"name": "潘多拉珠宝",
+"name:en": "Pandora",
+"brand": "潘多拉珠宝",
+"source": "Overture Maps, AllThePlaces",
+"shop": "jewelry"
+}
+},
+{
+"type": "node",
+"id": -43,
+"lat": 36.6970164,
+"lon": 119.1179681,
+"tags": {
+"name": "壳牌便利店",
+"name:en": "Shell",
+"brand": "壳牌便利店",
+"source": "Overture Maps, AllThePlaces",
+"shop": "convenience"
+}
+},
+{
+"type": "node",
+"id": -44,
+"lat": 36.6763694,
+"lon": 119.1242743,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -45,
+"lat": 36.6374904,
+"lon": 119.1333531,
+"tags": {
+"name": "英菲尼迪",
+"name:en": "Infiniti",
+"brand": "英菲尼迪",
+"source": "Overture Maps, AllThePlaces",
+"shop": "car"
+}
+},
+{
+"type": "node",
+"id": -46,
+"lat": 36.6521524,
+"lon": 119.1518651,
+"tags": {
+"name": "耐克",
+"name:en": "Nike",
+"brand": "耐克",
+"source": "Overture Maps, AllThePlaces",
+"shop": "sports"
+}
+},
+{
+"type": "node",
+"id": -47,
+"lat": 36.6070174,
+"lon": 119.2213251,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+},
+{
+"type": "node",
+"id": -48,
+"lat": 36.7081399,
+"lon": 119.197797,
+"tags": {
+"name": "星巴克",
+"name:en": "Starbucks",
+"brand": "星巴克",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "cafe"
+}
+},
+{
+"type": "node",
+"id": -49,
+"lat": 36.5830467,
+"lon": 119.1358492,
+"tags": {
+"name": "壳牌",
+"name:en": "Shell",
+"brand": "壳牌",
+"source": "Overture Maps, AllThePlaces",
+"amenity": "fuel"
+}
+}
+]
+}

@@ -5,6 +5,11 @@ import { Mesher, S, lin, rectRing, circle, wind, hash } from './mesher.js';
 import { gable } from './buildings.js';
 import { moreLandmarks } from './landmarks2.js';
 import { evenMoreLandmarks } from './landmarks3.js';
+import { campus } from './campus.js';
+import { heritage } from './heritage.js';
+import { civic } from './civic.js';
+import { riverside } from './riverside.js';
+import { oldtown } from './oldtown.js';
 import { buildCoast } from './coast.js';
 
 const c = Object.fromEntries(Object.entries({ white: '#e9e8e3', cream: '#d8cdb8', stone: '#b9b1a3', grey: '#9b9d9c', dark: '#3b3f42', steel: '#c3c8cb', red: '#8f3226', bright: '#d8301f', gold: '#d6a93a', glaze: '#417a6b', tile: '#8b908e', brick: '#8b8a86', brickRed: '#a5553c', green: '#4d9a62', lime: '#9ac25a', yellow: '#e6bf35', orange: '#dd7a2c', blue: '#2f6fae', teal: '#35b5a5', wood: '#6b2a1c', marble: '#e2dfd7', earth: '#a89574', pink: '#d78b93', glass: '#6e8fa3', navy: '#27466b', lawn: '#4e7a37', rock: '#8f8a7d', concrete: '#b6b2a9' }).map(([k, v]) => [k, lin(v)]));
@@ -23,13 +28,15 @@ export function buildLandmarks(group, facade) {
     const block = (x0, z0, x1, z1, y0, y1) => m.box((x0 + x1) / 2, y0, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, 0, S.stone, wl, { roof: S.stone, roofCol: fl });
     // a window: along = 'z' for walls facing west or east, 'x' for walls facing north or south; n points out of the wall
     const win = (x, y, z, w, h, al, n) => { const B = (o, yy, u, W, H, t, st, c, e) => al === 'z' ? m.box(x + n * o, yy, z + u, t, H, W, 0, st, c, e) : m.box(x + u, yy, z + n * o, W, H, t, 0, st, c, e); B(0, y - .2, 0, w + .4, h + .4, .3, S.stone, wh); B(.1, y, 0, w, h, .2, S.gloss, gl, { seed: .2 }); for (const q of [-.49, -.17, .17, .49]) B(.2, y, q * w, .1, h, .1, S.paint, dkf); for (const q of [0, .36, .68, .97]) B(.2, y + q * h, 0, w, .1, .1, S.paint, dkf); };
-    block(X0 + 24, 391, X1, 446, 0, 10.4); block(X0 + 6, 405, X0 + 26, 432, 0, 10.4); skirt(X0 + 6, 391, X1, 446, 10.7);
+    // hall under the hanging roof, then three wings round a court; stair towers stand proud of the north and south walls
+    const XM = -1412; block(X0 + 6, 391, XM, 446, 0, 10.4); skirt(X0 + 6, 391, XM, 446, 10.7); block(XM, 391, X1, 403, 0, 10.4); block(XM, 434, X1, 446, 0, 10.4); block(X1 - 13, 403, X1, 434, 0, 10.4); skirt(XM, 391, X1, 403, 10.7); skirt(XM, 434, X1, 446, 10.7); skirt(X1 - 13, 403, X1, 434, 10.7);
+    for (const s of [-1, 1]) { const zz = s < 0 ? [389.4, 397] : [440, 447.6]; block(XM - 5.5, zz[0], XM + .5, zz[1], 0, 13); skirt(XM - 5.5, zz[0], XM + .5, zz[1], 13.2, 1.1, 1.5, 1.5); m.box(XM - 2.5, 5.5, s < 0 ? 389.4 : 447.6, 3.4, 6, .3, 0, S.gloss, gl, { seed: .3 }); }
     m.box((X0 + X1) / 2, 0, Z, X1 - X0 + .5, 1.3, 55.5, 0, S.stone, lin('#a49c8d'));
     for (const s of [-1, 1]) {
-      const z0 = s < 0 ? 391 : 431, z1 = z0 + 15, zc = z0 + 7.5; block(X0, z0, X0 + 24, z1, 0, 12.6); skirt(X0, z0, X0 + 24, z1, 12.8); block(X0 + 2.6, z0 + 2.6, X0 + 21.4, z1 - 2.6, 12.6, 15.1); skirt(X0 + 2.6, z0 + 2.6, X0 + 21.4, z1 - 2.6, 15.3, 1.1, 1.6, 1.5);
+      const z0 = s < 0 ? 391 : 431, z1 = z0 + 15, zc = z0 + 7.5; block(X0, z0, X0 + 14, z1, 0, 11.6); skirt(X0, z0, X0 + 14, z1, 11.8); const t0 = s < 0 ? z0 - 1.5 : z0 + 3, t1 = s < 0 ? z1 - 3 : z1 + 1.5; block(X0 + 4.5, t0, X0 + 10.2, t1, 0, 14); skirt(X0 + 4.5, t0, X0 + 10.2, t1, 14.2, 1.2, 1.6, 1.6); m.box(X0 + 7.3, 4.4, s < 0 ? t0 : t1, 3.3, 7.6, .3, 0, S.gloss, gl, { seed: .25 });
       const P = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 10.3), new THREE.MeshStandardMaterial({ map: mural(s), roughness: .85 })); P.position.set(X0 - .16, 7.05, zc); P.rotation.y = -Math.PI / 2; P.receiveShadow = true; g.add(P); const fr = lin('#3f5a5c'); for (const q of [-1, 1]) m.box(X0 - .1, 1.8, zc + q * 4.85, .3, 10.5, .2, 0, S.stone, fr); for (const y of [1.75, 12.2]) m.box(X0 - .1, y, zc, .3, .2, 9.9, 0, S.stone, fr);
       for (const q of [-3.6, 0, 3.6]) m.box(X0 - .3, .35, zc + q, .3, .75, 3, 0, S.gloss, gl); const zi = s < 0 ? z1 : z0; for (const y of [2.4, 7]) win(X0 + 3, y, zi, 2.2, 2.6, 'x', -s);
-      const zo = s < 0 ? z0 : z1; for (let x = X0 + 4; x < X1 - 3; x += 5.6) for (const y of [2.4, 7]) win(x, y, zo, 2.8, 2.6, 'x', s); win(X0 + 6, 2.4, Z + s * 11.4, 2.4, 2.7, 'z', -1);
+      const zo = s < 0 ? z0 : z1; for (let x = X0 + 13.5; x < X1 - 3; x += 5.4) if (Math.abs(x - XM + 2.5) > 4.6) for (const y of [2.4, 7]) win(x, y, zo, 2.8, 2.6, 'x', s); for (const y of [2.4, 7]) win(X0 + 2.3, y, zo, 2.2, 2.6, 'x', s); win(X0 + 6, 2.4, Z + s * 11.4, 2.4, 2.7, 'z', -1);
       m.box(X0 - 2.2, 0, zc + s * 1.2, 2.8, 1, 14.6, 0, S.stone, lin('#a79f90')); m.box(X0 - 2.2, 1, zc + s * 1.2, 2.2, .55, 14, 0, S.matte, lin('#2c4623'));
     }
     for (let i = -2; i <= 2; i++) win(X0 + 6, 7, Z + i * 4.7, 2.9, 2.7, 'z', -1); for (let i = -4; i <= 4; i++) for (const y of [2.4, 7]) win(X1, y, Z + i * 5.6, 2.8, 2.6, 'z', 1);
@@ -40,11 +47,18 @@ export function buildLandmarks(group, facade) {
       m.box(F + .1, 1.6, Z + s * 2.9, .12, 3.2, .62, 0, S.wood, lin('#7a2c1c')); [...(s < 0 ? '风筝传友谊' : '银线连四海')].forEach((ch, i) => sign(ch, F, 4.45 - i * .56, Z + s * 2.9, .42, -Math.PI / 2, '#e0b04c', { flat: true })); m.box(F + .5, 1.6, z, .25, .85, 4.7, 0, S.stone, lin('#8d6a57')); m.box(F - 2.3, 0, Z + s * 9.4, 4.8, 1.25, .5, 0, S.stone, wh); }
     m.roofCN(X0 + 1, Z, 12.2, 18.6, 5.75, 2, { c: tile, ridge: rd, under: wh, over: 1.3, curl: .3, tg: 1 }); m.box(X0 + 1, 5.45, Z, 14.4, .4, 20.8, 0, S.stone, wh);
     for (let i = 0; i < 10; i++) m.box(F - .2 - i * .42, 0, Z, .44, 1.6 - i * .16, 18, 0, S.stone, i % 2 ? lin('#9d7763') : lin('#a57f6a'));
-    // white skylight along the middle with a gold finial, and the ceramic dragon lying on its ridge
-    const xa = X0 + 13, xb = X1 - 12, h0 = 11.6, h1 = 16.4; m.tri3([xa, h0, Z - 5], [xa, h0, Z + 5], [xa, h1, Z], wh, S.matte); m.tri3([xb, h0, Z + 5], [xb, h0, Z - 5], [xb, h1, Z], wh, S.matte); m.quad([xa, h0, Z + 5], [xb, h0, Z + 5], [xb, h1, Z], [xa, h1, Z], wh, S.metal); m.quad([xb, h0, Z - 5], [xa, h0, Z - 5], [xa, h1, Z], [xb, h1, Z], wh, S.metal); for (const s of [-1, 1]) m.tube([xa - .1, h0, Z + s * 5.2], [xa - .1, h1 + .1, Z], .22, c.white, S.paint, 5);
-    m.ball(xa, h1 + .7, Z, .55, c.gold, S.paint, 8, 6, 1.3); m.ball(xa, h1 + 1.7, Z, .42, c.gold, S.paint, 8, 6, 1.5); m.ball(xa, h1 + 2.5, Z, .3, c.gold, S.paint, 8, 6);
-    const P = t => [xa + 4 + t * (xb - xa - 8), h1 + .5 + .5 * Math.sin(t * 26), Z + .7 * Math.sin(t * 17)], body = []; for (let i = 0; i <= 70; i++) body.push(P(i / 70)); m.path(body, .45, lin('#b8923a'), S.paint, 7); for (let i = 1; i < 70; i++) { const p = P(i / 70); for (const e of [-.5, .5]) m.tri3([p[0] + e, p[1] + .3, p[2]], [p[0] - e, p[1] + .3, p[2]], [p[0] + .3, p[1] + 1.1, p[2]], lin('#3f8a6a'), S.paint); }
-    const h = P(0); m.ball(h[0] - .9, h[1] + .5, h[2], .95, lin('#b8923a'), S.paint, 10, 7); m.ball(h[0] - 1.8, h[1] + .3, h[2], .55, lin('#9c3a28'), S.paint, 8, 6); for (const s of [-1, 1]) m.path([[h[0] - .6, h[1] + 1.2, h[2] + s * .4], [h[0], h[1] + 2.1, h[2] + s * .7], [h[0] + .8, h[1] + 2.7, h[2] + s * .8]], .1, c.gold);
+    // the great roof, measured in photographs from the north: a turquoise sheet hanging between two raised ends, on its ridge the golden centipede kite, head to the west
+    const xw = -1436, xe = -1394.5, ZR = 420.5, HW = 20.5, TQ = lin('#5fa9a2'), gd = lin('#c08f2c'), ridge = t => 26.7 - 18.3 * t + 23.2 * t * t, top = (t, u) => ridge(t) - 12 * Math.abs(u) * (1.32 - .32 * Math.abs(u)), over = (t, u) => (t * 2 - 1) * 1.3 * (1 - Math.abs(u));
+    const at = (t, u, dy = 0) => [xw + (xe - xw) * t + over(t, u), top(t, u) + dy, ZR + u * HW];
+    for (const s of [-1, 1]) { m.grid(34, 10, (u, v) => at(s > 0 ? u : 1 - u, s * (1 - v)), TQ, S.tile, { us: 43, vs: 24, seed: .4 }); m.grid(34, 4, (u, v) => at(s > 0 ? 1 - u : u, s * (1 - v), -.55), wh, S.matte, { us: 43, vs: 24 });
+      m.path([...Array(25)].map((_, i) => at(i / 24, s, -.25)), .3, wh, S.matte, 5);
+      for (const t of [0, 1]) { m.path([...Array(11)].map((_, i) => at(t, s * i / 10, .02)), .3, wh, S.matte, 5); m.path([...Array(11)].map((_, i) => at(t, s * i / 10, .32)), .14, TQ, S.matte, 5);
+        for (let i = 0; i < 10; i++) { const p = q => [xw + (xe - xw) * t + (t ? -1.3 : 1.3), Math.max(11.2, top(t, q) - .3), ZR + s * q * HW], A = p(i / 10), B = p((i + 1) / 10), A0 = [A[0], 11, A[2]], B0 = [B[0], 11, B[2]], f = (s > 0) === (t > 0); m.quad(...(f ? [B0, A0, A, B] : [A0, B0, B, A]), c.white, S.matte); } } }
+    const spine = [...Array(43)].map((_, i) => at(i / 42, 0, .55)); m.path(spine, .55, gd, S.paint, 8); m.path(spine.map(p => [p[0], p[1] - .75, p[2]]), .42, lin('#a87a22'), S.paint, 6);
+    for (let i = 0; i < 84; i++) { const p = at((i + .5) / 84, 0, 1); m.box(p[0], p[1], p[2], .2, .5, .9, 0, S.paint, gd); }
+    const H0 = at(0, 0, .9), T0 = at(1, 0, .8); m.ball(H0[0] - .3, H0[1] + .7, ZR, 1.05, gd, S.paint, 10, 8, .95); m.ball(H0[0] - 1.5, H0[1] + .35, ZR, .7, gd, S.paint, 9, 7, .7); m.box(H0[0] - 2, H0[1] - .35, ZR, 1, .25, .8, 0, S.paint, lin('#8d2f1e')); for (const s of [-1, 1]) { m.path([[H0[0] - .4, H0[1] + 1.4, ZR + s * .4], [H0[0] + .5, H0[1] + 2.3, ZR + s * .7], [H0[0] + 1.7, H0[1] + 2.6, ZR + s * .8]], .13, gd); m.path([[H0[0] - 1.8, H0[1] + .5, ZR + s * .3], [H0[0] - 2.7, H0[1] + 1, ZR + s * .6], [H0[0] - 3.1, H0[1] + 1.8, ZR + s * .7]], .07, gd); m.ball(H0[0] - .9, H0[1] + 1.3, ZR + s * .5, .2, lin('#f2efe4'), S.paint, 7, 5); }
+    for (let i = 0; i < 5; i++) { const a = -1 + i * .5; m.path([[H0[0] + .3, H0[1] + .9, ZR + a * .5], [H0[0] + 1.3, H0[1] + 1.3, ZR + a * 1.2]], .1, gd); }      // mane
+    m.path([T0, [T0[0] + .8, T0[1] + .9, ZR], [T0[0] + .7, T0[1] + 2, ZR]], .3, gd, S.paint, 6);
   });
 
   // ---------------------------------------------------------------- Kite Square and its white lattice monument
@@ -714,7 +728,7 @@ export function buildLandmarks(group, facade) {
     const px = 8108, pz = -5520; for (const [u, h] of [[-9, 7.6], [-3.4, 9.4], [3.4, 9.4], [9, 7.6]]) { m.box(px + u, 0, pz, .9, h, .9, 0, S.paint, c.red); m.box(px + u, 0, pz, 1.5, 1.6, 2.4, 0, S.stone, c.stone); } m.box(px, 7.6, pz, 7.4, 1.3, .6, 0, S.relief, c.blue); m.roofCN(px, pz, 8, 1.8, 9.6, 1.3, { tg: .5, over: .7, c: c.glaze, n: 6, m: 3 }); for (const s of [-1, 1]) { m.box(px + s * 6.2, 5.8, pz, 5.6, 1.2, .5, 0, S.relief, c.blue); m.roofCN(px + s * 6.4, pz, 6, 1.6, 7.6, 1.1, { tg: .5, over: .6, c: c.glaze, n: 6, m: 3 }); } sign('杨家埠民间艺术大观园', px, 8.3, pz + .45, .75, 0, '#f0c64a', { flat: true });
   }, { cap: 30000 });
 
-  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c });
+  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign });
 
   // ---------------------------------------------------------------- text signs
   paintSigns(group, signs);

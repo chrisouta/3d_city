@@ -71,7 +71,8 @@ for f in ('buildings', 'atlas', 'infill'):
         else:
             st, x, z, w, d, a = b[:6]; c, s = math.cos(a), math.sin(a); W, H = w / 20, d / 20; P = [(x / 10 + u * W * c - v * H * s, z / 10 + u * W * s + v * H * c) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         blds.append((st, P))
-solid = raster([p for _, p in blds]); block = grow(solid, 1)
+dr = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'raw', 'drawn.json'); drawn = [[(r[i], r[i + 1]) for i in range(0, len(r), 2)] for r in json.load(open(dr))] if os.path.exists(dr) else []
+solid = raster([p for _, p in blds] + drawn); block = grow(solid, 1)
 def disc(x, z, r): x, z = x - X0, z - Z0; a, b, c, e = int(max(0, z - r)), int(z + r + 1), int(max(0, x - r)), int(x + r + 1); block[a:b, c:e] = True
 for r in load('city-trees'):
     for i in range(2, len(r) - 2, 3):

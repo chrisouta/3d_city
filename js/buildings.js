@@ -7,8 +7,8 @@ import { U } from './facade.js';
 const C = a => a.map(lin);
 const WALL = [
   C(['#e2d9c6', '#e8e2d5', '#d8c9ac', '#dcc6ae', '#d6ccbd', '#e6dabf', '#cdbfa9', '#c4957f', '#e3ded3', '#dccfae']),  // walkup
-  C(['#dbd1bf', '#cbbca4', '#b49a80', '#dfd8cb', '#a1806c', '#cdc3b4', '#e5dfd3', '#937261', '#c9bfb1', '#c9b393']),  // tower
-  C(['#d3cfc6', '#c1bcb1', '#dedacf', '#b9bcbb', '#d3c8b2', '#c8bdac']),  // office
+  C(['#dbd1bf', '#c4ab8a', '#a98463', '#dfd8cb', '#96705a', '#cdc3b4', '#e5dfd3', '#7f5c4c', '#c9bfb1', '#bf9a70', '#8d7b6c', '#d6c3a2']),  // tower
+  C(['#d3cfc6', '#b8a793', '#dedacf', '#a9adae', '#d3c8b2', '#c0ab8c', '#8f7f73', '#d9d6d0', '#a8866b', '#9ea3a4']),  // office
   C(['#a0a9ac', '#8c989d', '#b4babb', '#84929a', '#a0a9a7']),  // glass
   C(['#ddd6c8', '#cdbda6', '#d5d1c9', '#bfae9a', '#dccdb1']),  // retail
   C(['#c9ced1', '#b8c3cb', '#9fb2c2', '#d5d3cc', '#c4c0b5']),  // shed
@@ -19,7 +19,7 @@ const WALL = [
   C(['#a9a69f', '#9c9890']),  // site
   C(['#e2d6bd', '#d7bf9f', '#c99f80'])];  // villa
 // seen from the wheel or the river the real city is mostly off-white and grey, so the wall colours are pulled that way
-for (const k of [0, 1, 2, 4, 6, 7, 9]) WALL[k] = WALL[k].map(v => { const g = v[0] * .3 + v[1] * .59 + v[2] * .11, s = Math.min(1, (Math.max(...v) - Math.min(...v)) / Math.max(...v)), f = s > .62 ? .12 : .42; return v.map((x, i) => Math.min(228, Math.round((x + (g - x) * f) * [1, 1.015, 1.04][i]))); });
+for (const k of [0, 1, 2, 4, 6, 7, 9]) WALL[k] = WALL[k].map(v => { const g = v[0] * .3 + v[1] * .59 + v[2] * .11, s = Math.min(1, (Math.max(...v) - Math.min(...v)) / Math.max(...v)), f = s > .62 ? .1 : .27; return v.map((x, i) => Math.min(228, Math.round((x + (g - x) * f) * [1, 1.015, 1.04][i]))); });
 const TILE = C(['#a5695a', '#9c6254', '#5f7890', '#94665a', '#74797b', '#ae7866']), VTILE = C(['#a87566', '#b08373', '#9a6c5f', '#8a837d', '#b58a7a', '#a37a6c']);
 const FLAT = C(['#8d8a84', '#9a958c', '#7f7d79', '#a39b8d', '#87908f']), METAL = C(['#5f83a6', '#c5cacd', '#8d99a1', '#a5574a', '#7f9db5', '#d8d8d4', '#4d7698']);
 // roof colour from the satellite photograph, 4 bits a channel, as linear bytes; small roofs are mixed with their yards, so tiles lean towards a real tile
@@ -78,6 +78,11 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
     if (rc && (st === S.village || (st === S.walkup && r2 < .45 && Math.min(rc.w, rc.d) < 17))) { m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, rc.cx, rc.cz, rc.w, rc.d, rc.a, h, Math.min(rc.w, rc.d) * .26, .6, sc == null ? pick(TILE, r2 * 2.2) : tiled(sc, r2), col, S.tile, st === S.walkup ? .6 : 0); return; }
     if (st === S.plain && h < 9 && ring.length > 7) { let A = 0, L = 0; ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; A += p[0] * q[1] - q[0] * p[1]; L += Math.hypot(q[0] - p[0], q[1] - p[1]); }); if (Math.abs(A) / 2 < .034 * L * L) { const wh = lin('#d9d9d4'); m.extrude(ring, 0, h - .9, S.curtain, lin('#46565e'), { seed, holes, roof: null }); m.extrude(ring, h - .9, h, S.paint, wh, { seed, holes, parapet: .9, roofCol: lin('#a9a59b'), roof: S.stone });      // a raised walk on columns with glass under it
       ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.round(l / 6.5); for (let j = 0; j < k; j++) m.cyl(p[0] + (q[0] - p[0]) * j / k, 0, p[1] + (q[1] - p[1]) * j / k, .34, .34, h - .9, 8, S.paint, wh, { cap: false }); }); return; } }
+    if (rc && st === S.tower && h > 26 && Math.min(rc.w, rc.d) > 9 && Math.min(rc.w, rc.d) < 34) {      // flats in long slabs: bays and lift houses every stair
+      const { cx, cz, a, w, d } = rc, c = Math.cos(a), s = Math.sin(a), n = Math.max(1, Math.round(w / 15)); m.extrude(towerRing(cx, cz, w, d, a), 0, h, st, col, { seed, parapet: 1.3, roofCol: sc != null ? sat(sc) : pick(FLAT, r2) });
+      for (let k = 0; k < n; k++) { const u = -w / 2 + (k + .5) * w / n; m.box(cx + u * c, h, cz + u * s, 5.6, 4.6, Math.min(6.4, d * .5), a, S.matte, col); }
+      if (h > 80) beacons.push(cx, h + 6, cz); return;
+    }
     m.extrude(ring, 0, h, st, col, { seed, holes, parapet: h > 6 ? 1 : .25, roofCol: sc != null ? (st === S.shed ? metal(sc) : sat(sc)) : st === S.shed ? pick(METAL, r2) : pick(FLAT, r2), roof: st === S.shed ? S.metal : S.flat });
     if (h > 26 && rc) {
       m.box(rc.cx, h, rc.cz, rc.w * .42, 4.4, rc.d * .5, rc.a, S.matte, col);

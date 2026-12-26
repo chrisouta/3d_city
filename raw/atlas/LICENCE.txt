@@ -6,6 +6,10 @@ city.json, binhai.json, and data/city-atlas.json, data/binhai-atlas.json
     Technical University of Munich. Licence: CC BY-NC 4.0, non-commercial use only.
     https://github.com/zhu-xlab/GlobalBuildingAtlas   https://creativecommons.org/licenses/by-nc/4.0/
     Changes: cut to Weifang, outlines squared and split, heights corrected with shadow lengths, types and roof colours added.
+    Also adapted from East Asian Buildings: Shi, Q., Zhu, J., Liu, Z., Guo, H., Gao, S., Liu, M., Liu, Z., Liu, X. (2024), "The Last Puzzle of
+    Global Building Footprints - Mapping 280 Million Buildings in East Asia Based on VHR Images", Journal of Remote Sensing 4, 0138.
+    Licence: CC BY 4.0.  https://doi.org/10.5281/zenodo.8174931
+    Changes: cut to Weifang, moved onto the map, squared and split, joined with the heights above.
 trees_*.bin
     Tree crowns found in the High Resolution Canopy Height Maps by Meta and the World Resources Institute, CC BY 4.0.
     Also the main source of data/*-trees.json.

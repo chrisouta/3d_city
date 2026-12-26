@@ -104,7 +104,9 @@ def crowns(raw, name):
 def place(fn, ext, bpolys, asphalt, railbed, water, keepout, zone_at, village_at, photo=None):
     """-> records for the page and their shapes: boxes [style, cx, cz, w, d, ang, h, rgb] and outlines (style, h, polygon, rgb)"""
     if not os.path.exists(fn): return [], [], []
-    R = json.load(open(fn)); P, M = [], []; n0 = len(R)
+    R = json.load(open(fn)); P, M = [], []
+    if os.environ.get('TRY'): x0_, z0_, x1_, z1_ = (v * 10 for v in ext.buffer(60).bounds); R = [r for r in R if x0_ < r[5][0] < x1_ and z0_ < r[5][1] < z1_]
+    n0 = len(R)
     for r in R:
         g = Polygon(np.array(r[5]).reshape(-1, 2) / 10, [np.array(q).reshape(-1, 2) / 10 for q in r[6:]]); g = g if g.is_valid else g.buffer(0)
         for k in polys(g):
@@ -155,9 +157,11 @@ def place(fn, ext, bpolys, asphalt, railbed, water, keepout, zone_at, village_at
         elif z == 'industrial' or ((blue or white) and ar > 800 and h < 17 and z not in ('residential', 'school', 'hospital')): style = ('shed' if ar > 420 and h < 19 else 'plain' if h < 13 else 'office'); h = min(max(h, 6.5 if ar > 420 else 3.4), 13.5) if style == 'shed' else h
         elif h < 7.6: style = 'plain' if ar < 420 else 'retail' if z in ('retail', 'commercial') else 'shed' if ar > 1500 else 'plain'; h = max(3.3, h)
         elif z in ('school', 'hospital'): style = 'school' if h < 40 else 'office'
-        elif h >= 27: style = 'tower' if sh < 24 and ar < 1900 and z not in ('commercial', 'retail') else ('glass' if r > .8 and ar < 2600 else 'office') if ar < 5200 else 'retail'
+        elif h >= 27: style = 'tower' if (sh < 24 and ar < 1900 and z not in ('commercial', 'retail')) or (sh < 31 and ln > 3.4 * sh) or (z == 'residential' and ar < 5200) else ('glass' if r > .8 and ar < 2600 else 'office') if ar < 5200 else 'retail'
         elif sh < 20.5 and ln > 17 and ar < 2600 and z not in ('retail',): style = 'walkup'
         elif ar > 1500: style = 'retail'
+        elif ar < 420 and z not in ('commercial', 'retail'): style = 'walkup' if h > 12 and z == 'residential' and sh > 9 else 'plain'; h = h if style == 'walkup' else min(h, 14)      # small square blocks: stair houses, workshops, guard houses
+        elif ar < 130: style = 'plain'; h = min(h, 11)
         else: style = 'office'
         if style == 'retail': h = min(h, 24 + 8 * r)
         if style in ('walkup', 'tower'):

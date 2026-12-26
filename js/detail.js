@@ -176,11 +176,14 @@ function gantry(m, q, x, z, a, text, i, j) {        // overhead direction board:
   const ar = (u, y, d) => { const P = (a, b) => w.at(u + a * d, y + b, .055), W = C.white; m.quad(P(.12, -.35), P(-.12, -.35), P(-.12, .1), P(.12, .1), W, S.paint); m.tri3(P(.32, .1), P(-.32, .1), P(0, .45), W, S.paint); }; ar(.6, 6.2, 1); ar(4.8, 6.2, 1);
 }
 
-const HEDGE = ['#4d7431', '#577f38', '#7a5a3a'].map(lin), FC = [lin('#c9b392'), lin('#d8d2c4'), lin('#b8b4aa')];
+const HEDGE = ['#3a5427', '#435e2b', '#50652f'].map(lin), FC = [lin('#c9b392'), lin('#d8d2c4'), lin('#b8b4aa')];
 const RAILW = lin('#e6e8e6'), RAILG = lin('#2f8f5a');
 function fence(m, f) {                              // plinth, piers and railings round a compound
   const [k, ax, az, bx, bz, u0] = f, w = new Wall([ax, az], [bx, bz], u0), c = FC[k]; if (k === 4) {   // street railing: white frame, white and green bars, a weighted foot every three metres
     const n = Math.max(1, Math.round(w.L / 3)); for (const [d, col, o] of [[0, RAILW, 0], [.03, RAILG, .5]]) m.quad(w.at(w.L, .16, d), w.at(0, .16, d), w.at(0, 1.02, d), w.at(w.L, 1.02, d), col, S.rail, .5, [o, 0, w.L + o, 0, w.L + o, .95, o, .95]); for (const y of [.14, .98]) w.box(m, 0, w.L, y, y + .06, -.03, .03, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .05, u + .05, 0, 1.16, -.05, .05, RAILW, S.paint); w.box(m, u - .13, u + .13, 0, .1, -.24, .24, C.conc, S.matte); } return; }
+  if (k === 5 || k === 6) {      // between main and side road: white balusters under a rounded rail; down the middle of a trunk road: two bars on low posts
+    const n = Math.max(1, Math.round(w.L / (k === 5 ? 3 : 2.5))), h = k === 5 ? 1.05 : .72; if (k === 5) m.quad(w.at(w.L, .2, 0), w.at(0, .2, 0), w.at(0, .98, 0), w.at(w.L, .98, 0), RAILW, S.rail, .5, [0, .15, w.L, .15, w.L, .84, 0, .84]);
+    for (const y of k === 5 ? [.16, .98] : [.36, .64]) w.box(m, 0, w.L, y, y + .07, -.035, .035, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .055, u + .055, 0, h + .06, -.055, .055, RAILW, S.paint); if (k === 5) w.box(m, u - .14, u + .14, 0, .1, -.2, .2, C.conc, S.matte); } return; }
   if (k === 3) { w.box(m, -.1, w.L + .1, 0, .72, -.42, .42, HEDGE[Math.floor(hash(ax, bz) * 3)], S.hedge, { cs: HEDGE[1], ss: S.hedge, bot: 0 }); return; } if (k === 2) { w.box(m, 0, w.L, 0, 2.2, -.12, .12, c, S.matte); w.box(m, 0, w.L, 2.2, 2.32, -.18, .18, C.tile, S.matte); return; }
   w.box(m, 0, w.L, 0, .5, -.12, .12, c, k ? S.matte : S.brick, { bot: 0 }); m.quad(w.at(w.L, .5, 0), w.at(0, .5, 0), w.at(0, 1.95, 0), w.at(w.L, 1.95, 0), C.dark, S.rail, .5, [0, -.5, w.L, -.5, w.L, .95, 0, .95]); for (let u = 0; u < w.L; u += 6) { w.box(m, u, u + .42, 0, 2.15, -.21, .21, c, k ? S.matte : S.brick, { bot: 0 }); w.box(m, u - .06, u + .48, 2.15, 2.27, -.27, .27, C.conc, S.matte, { bot: 0 }); }
 }

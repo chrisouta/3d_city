@@ -109,7 +109,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
   else if(st==32){ gRo=.42; gMe=.08; gEm+=base*uNight*.13*(1.-uLate*.7); }
   else if(st==33){ gEm+=base*(.12+uNight*2.4); gRo=.5; }
   else if(st==51){ gEm+=base*uNight*2.7*(1.-uLate*.6); base=mix(vec3(.72),base,uNight); gRo=.5; }
-  else if(st==34){ float row=floor(p.y/.32); float br=max(ln(p.y,.32,.035),ln(p.x+row*.31,.62,.035)); base*=1.-.42*br; base*=.82+.34*h1(vec2(floor((p.x+row*.31)/.62),row)); base*=.88+.2*ns(p*.15); }
+  else if(st==34){ if(sd>.9) p*=vec2(2.5,4.); float row=floor(p.y/.32); float br=max(ln(p.y,.32,.035),ln(p.x+row*.31,.62,.035)); base*=1.-(sd>.9?.26:.42)*br; base*=.82+.34*h1(vec2(floor((p.x+row*.31)/.62),row)); base*=.88+.2*ns(p*.15); }
   else if(st==35){ vec2 q=mat2(.7071,-.7071,.7071,.7071)*p/1.25; vec2 a=abs(fract(q)-.5); float wq=max(fwidth(q.x),fwidth(q.y)); if(max(a.x,a.y)<.40-wq*.0&&wq<.45) discard; gRo=.4; gEm+=base*uNight*.35; }
   else if(st==36){ float q=p.x/1.6,wq=fwidth(q),f=fract(q); bool post=f<.13; bool bar=p.y>.86||p.y<.12; float fb=fract(p.x/.27); if(!post&&!bar&&(fb>.42)&&wq<.35) discard; gRo=.7; }
   else if(st==37){ base*=.9+.18*ns(vW.xz*3.)+.0; base=mix(base,vec3(.62),max(ln(p.y-1.9,3.6,.16)*step(.42,fract(p.x/15.)),0.)*.8); }
@@ -119,8 +119,12 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     vec3 pc=h1(floor(idk/3.)+sd*7.)<.45?vec3(.05,.25,.33):(h1(idk+sd)<.5?vec3(.55,.09,.05):vec3(.62,.38,.08)); base=sd>.55?mix(base,mix(base*.9,pc,ring),.72):base*mix(.78,1.08,ring); }
   else if(st==39){ gEm+=base*(.25+uNight*1.6); }
   else if(st==40){ vec2 q=vec2(p.x+p.y,p.x-p.y)/3.4,w=fwidth(q); vec2 a=abs(fract(q)-.5); float g=1.-clamp((.5-max(a.x,a.y)-.05)/max(max(w.x,w.y),1e-3)+.5,0.,1.); gGl=.8*(1.-g); base=mix(vec3(.04,.1,.13),base,g); gEm+=vec3(.5,.8,1.)*uNight*.16*(1.-g); }
+  else if(st==41&&sd>.9){ // carved relief: folds and figures cut a hand deep, lit from above left
+    vec2 q=p*2.1+1.5*vec2(ns(p*1.3+3.),ns(p*1.3+19.)), d=vec2(-.07,.10); float fw=smoothstep(.25,1.,fwidth(p.x)*4.);
+    float a0=ns(q*1.5+.55*sin(q.yx*2.6)), b0=ns((q+d)*1.5+.55*sin((q+d).yx*2.6)), a1=ns(q*5.+4.), b1=ns((q+d*.4)*5.+4.);
+    base*=mix(clamp(1.+2.4*(a0-b0)+.8*(a1-b1),.5,1.22)*mix(.86,1.,smoothstep(.3,.5,a0)),.95,fw); }
   else if(st==41){ base*=1.-.2*max(ln(p.y,.75,.04),ln(p.x+.6*floor(p.y/.75),1.3,.04)); base*=.9+.16*ns(p*.5); }
-  else if(st==42){ base*=.85+.25*ns(vec2(p.x*4.,p.y*.4)); }
+  else if(st==42){ if(sd>.9){ float k=floor(p.y/.145), f=smoothstep(.3,1.,fwidth(p.y)/.145); base*=mix((.8+.34*h1(vec2(k,floor(p.x/2.6+h1(vec2(k,7.))))))*(1.-.62*ln(p.y,.145,.02))*(.88+.2*ns(vec2(p.x*.7,p.y*22.))),.9,f); } else base*=.85+.25*ns(vec2(p.x*4.,p.y*.4)); }
   else if(st==43){ base=mix(vec3(dot(base,vec3(.3,.59,.11))),base,.62)*.86; vec2 c=p/vec2(1.5,3.6),w=fwidth(c),f=fract(c); float g=mix(bx(f.x,.05,.95,w.x)*bx(f.y,.08,.96,w.y),.8,smoothstep(.3,.9,max(w.x,w.y))); base=mix(sd>.9?base*1.35+.015:sd<.12?vec3(.55):sd<.62?vec3(.13,.15,.155):vec3(.26,.28,.29),base,g); gGl=g*.85; float on=step(h1(floor(c)+sd),.35); float bk=h1(floor(p/vec2(9.,14.))+sd*31.); gEm+=vec3(1.,.8,.5)*mix(on*.6,.03+.16*bk*bk,smoothstep(.3,.9,w.x))*g*uNight*(1.-uLate*.6); }
   else if(st==44){ // stacked balconies: slab edge, parapet, glazing with sashes; vH is the storey height
     float y=p.y/vH, wy=fwidth(y), fy=fract(y), fx=p.x/1.12, wx=fwidth(fx), lo=smoothstep(.25,.8,max(wy,wx*.5)); float par=1.-bx(fy,.40,.93,wy), slab=1.-bx(fy,.035,.985,wy); float gl=(1.-par)*mix(1.-ln(p.x,1.12,.06),.9,lo); gl=mix(gl,.5,lo);
@@ -134,7 +138,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     float a=ns(vW.xz*7.+vW.y*9.), b=ns(vec2(vW.x+vW.z,vW.y*1.3)*21.); base*=.45+.75*a*.6+.6*b*.6; base*=mix(.55,1.1,smoothstep(0.,.7,vW.y)); }
   else if(st==47){ // signal heads: east-west and north-south take turns, matched by the traffic in life.js
     float ew=step(abs(vNw.z),abs(vNw.x)); float ph=fract(uTime/44.+vK_.y); float gn=ew>.5?step(ph,.42):step(.5,ph)*step(ph,.92); float am=ew>.5?step(.42,ph)*step(ph,.5):step(.92,ph); int L=int(p.y*3.); float on=L==0?gn:(L==1?am:1.-gn-am); vec3 lc=L==0?vec3(.08,.9,.45):(L==1?vec3(1.,.62,.08):vec3(1.,.08,.05)); vec2 q=vec2(p.x-.5,fract(p.y*3.)-.5); float d=length(q); base=vec3(.02); if(d<.38){ base=lc*.10; gEm+=lc*lc*on*1.1; } }
-  if(st==34) gEm+=base*vec3(1.,.64,.32)*uNight*(.05+.75*exp(-max(p.y,0.)/5.5))*(1.-uLate*.7);
+  if(st==34) gEm+=base*vec3(1.,.64,.32)*uNight*(.05+(sd>.9?.2:.75)*exp(-max(p.y,0.)/5.5))*(1.-uLate*.7);
   else if(st==8) gEm+=base*vec3(1.,.7,.4)*uNight*.22*(1.-uLate*.7);
   else if(st==21) gEm+=base*vec3(1.,.74,.46)*uNight*.09*(1.-uLate*.7);
   if(st>=20&&st!=33&&st!=39&&st!=47) gEm+=base*vec3(1.,.72,.45)*uNight*.022;
@@ -152,6 +156,7 @@ export function facadeMaterial(source = '#d9c79a', o = {}) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, { uSrc: { value: src } }, source ? {} : { uTint: { value: 0 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aF; attribute float aH; varying vec2 vUV_; flat varying vec3 vK_; varying vec3 vW; varying vec3 vNw;')
+      .replace('#include <color_vertex>', '#include <color_vertex>\n#if defined(USE_INSTANCING_COLOR) && !defined(GAIT)\n if(min(color.r,min(color.g,color.b))<.99) vColor.rgb=color.rgb;      // only white parts take the colour of the copy\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vUV_=aF.xy; vK_=vec3(aF.zw,aH); vec4 wp_=vec4(transformed,1.);
         #ifdef USE_INSTANCING

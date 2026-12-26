@@ -27,15 +27,18 @@ fireworks, detail level and a button that copies a link to the current view.
 
 - Streets, water, rail, parks, power lines, bus stops, the coastline and 3,829 building footprints come from
   OpenStreetMap at true scale.
-- About 32,000 more building outlines were traced from satellite photos (GlobalBuildingAtlas). They are squared
-  up here, and villages that ran together are split into houses. Place and size are close to the truth, while
+- About 86,000 more building outlines were traced from satellite photos (East Asian Buildings and GlobalBuildingAtlas). They
+  are squared up here, and villages that ran together are split into houses. Place and size are close to the truth, while
   windows, balconies and roof shapes follow the building type.
-- About 19,200 buildings are inferred. They stand only where photos from 2026 show something built and no outline exists.
+- About 18,000 buildings are inferred. They stand only where photos from 2026 show something built and no outline exists.
   "Colour by data source" in Layers shows which building is which.
 - Most heights are estimates, corrected with the length of shadows in a photo of January 2026. A building can be
   off by a few metres, a tall one by more than ten.
 - Most trees stand where a canopy height map shows a crown. Roof, field, salt pan and ground colours come from
   satellite photos of May 2026. The same photos show which open ground is paved, and 42 school running tracks.
+- Wide streets follow their true cross-section: the map gives the middle line of each carriageway, and satellite greenness shows
+  whether the strip between them is planted or plain asphalt with a rail, as on photographs. Railings, hedges and lane counts
+  are placed by rule.
 - The 48 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
   Along the Bailang River, at the station square, on Kite Square and on People's Square, the camera position of real photographs was
   worked out first, and heights and positions of the buildings were then measured in the picture.
@@ -52,6 +55,9 @@ fireworks, detail level and a button that copies a link to the current view.
 - Traced buildings (`raw/atlas/city.json`, `raw/atlas/binhai.json`, `data/*-atlas.json`) are adapted from
   [GlobalBuildingAtlas](https://github.com/zhu-xlab/GlobalBuildingAtlas), Zhu et al. 2025, Technical University of
   Munich, **CC BY-NC 4.0: non-commercial use only**.
+- Traced buildings also use [East Asian Buildings](https://doi.org/10.5281/zenodo.8174931), Shi et al. 2024, CC BY 4.0.
+- Some chain shops, hotels and filling stations (`raw/city/overture.json`) come from Overture Maps, release 2026-12-16.0,
+  CDLA-Permissive-2.0, with data from AllThePlaces (CC0-1.0) and Foursquare (Apache-2.0).
 - Trees: canopy height maps by Meta and the World Resources Institute, CC BY 4.0.
 - Colours and shadows contain modified Copernicus Sentinel data 2026.
 
@@ -68,9 +74,9 @@ Details are in `raw/atlas/LICENCE.txt`.
     python3 tools/build_names.py raw data      # needs: pip install pypinyin
 
 The satellite data in `raw/atlas/` is made by the scripts in `tools/satellite/`, run in this order:
-`fetch_images.py`, `fetch_buildings.py`, `buildings.py`, `trees.py`, `tracks.py`, then `build_city.py`, then
+`fetch_images.py`, `fetch_buildings.py`, `fetch_outlines.py`, `buildings.py`, `trees.py`, `tracks.py`, then `build_city.py`, then
 `land.py city` and `land.py binhai`.
-They also need `pip install rasterio pyproj scikit-learn` and download about 400 MB into `raw/sat/`.
+They also need `pip install rasterio pyproj scikit-learn` and download about 900 MB into `raw/sat/`.
 
 ## Files
 
@@ -79,6 +85,8 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 400
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
+| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque |
+| `js/cars.js` | cars, city bus, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |
 | `js/i18n.js` | language switch; Chinese is in `index.html`, English in its `data-en` attributes |
 | `js/coast.js` | shoreline, salt pans, wind farm and kite-flying ground |

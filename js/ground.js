@@ -176,7 +176,8 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   const low = new Mesher(20000), up = new Mesher(20000), stone = lin('#9c968a'), marble = lin('#dcd8cf'), edge = (x, z) => x < x0 + 1 || x > x1 - 1 || z < z0 + 1 || z > z1 - 1;
   const core = (x, z) => Math.hypot(x + 700, z) < 4300;
   const rb = net.filter(r => r[0] === 'rbridge').map(r => ({ w: r[1] / 10, major: r[2], one: r[3], P: pairs(r, 4) }));
-  const nearBridge = (x, z) => rb.some(b => b.P.some((p, i) => i && segDist(x, z, b.P[i - 1], p) < b.w / 2 + 1.2));
+  const OPEN = [[-1620.2, 764.3, 13], [-1578, 709.8, 5]];      // balustrade left out where the boarded decks meet the bank
+  const nearBridge = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || rb.some(b => b.P.some((p, i) => i && segDist(x, z, b.P[i - 1], p) < b.w / 2 + 1.2));
   for (const r of net) if (r[0] === 'bank') {
     const P = pairs(r, 1); let u = 0;
     for (let i = 0; i + 1 < P.length; i++) {
@@ -187,19 +188,19 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
     }
   }
   // flat river bridges: fascia and piers below, railings above
-  const conc = lin('#b4b0a7'), dark = lin('#8b877e');
+  const conc = lin('#b4b0a7'), dark = lin('#8b877e'), wood = lin('#7d6a58');
   for (const b of rb) {
     const P = b.P; let u = 0;
     for (const s of [-1, 1]) for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L * s * b.w / 2, nz = (bx - ax) / L * s * b.w / 2;
-      low.wall(ax + nx, az + nz, bx + nx, bz + nz, -1.25, 0, u, S.matte, conc); up.wall(ax + nx, az + nz, bx + nx, bz + nz, 0, b.major ? 1.15 : 1, u, S.rail, marble); u += L;
+      low.wall(ax + nx, az + nz, bx + nx, bz + nz, -1.25, 0, u, S.matte, conc); if (!(b.one & (s < 0 ? 10 : 4))) up.wall(ax + nx, az + nz, bx + nx, bz + nz, 0, b.major ? 1.15 : 1, u, S.rail, b.major || b.w > 4.6 ? marble : wood); u += L;
     }
     const n = P.length - 1, T = P.reduce((s, p, i) => i ? s + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0), a = Math.atan2(P[n][1] - P[0][1], P[n][0] - P[0][0]), k = Math.floor(T / 22);
     for (let i = 1; i <= k; i++) { const f = i / (k + 1); low.box(P[0][0] + (P[n][0] - P[0][0]) * f, WATER_Y - .5, P[0][1] + (P[n][1] - P[0][1]) * f, 1.6, 1.9, b.w * .92, a, S.matte, dark); }
     if (T > 6) low.quad([P[0][0], -1.25, P[0][1]], [P[0][0], -1.25, P[0][1]], [P[n][0], -1.25, P[n][1]], [P[n][0], -1.25, P[n][1]], dark);
   }
   // white railings along the middle of wide two-way streets in the centre
-  for (const r of net) if (r[0] === 'mark' && !r[3] && r[1] >= 165) { const P = pairs(r, 4); if (!P.length || !core(...P[0])) continue; let u = 0; for (let i = 0; i + 1 < P.length; i++) { const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (L > .5) up.quad([P[i][0], .08, P[i][1]], [P[i + 1][0], .08, P[i + 1][1]], [P[i + 1][0], 1.08, P[i + 1][1]], [P[i][0], 1.08, P[i][1]], lin('#eef0ee'), S.rail, .5, [u, 0, u + L, 0, u + L, 1, u, 1]); u += L; } }
+  for (const r of net) if (r[0] === 'mark' && !(r[3] & 1) && r[1] >= 165) { const P = pairs(r, 4); if (!P.length || !core(...P[0])) continue; let u = 0; for (let i = 0; i + 1 < P.length; i++) { const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (L > .5) up.quad([P[i][0], .08, P[i][1]], [P[i + 1][0], .08, P[i + 1][1]], [P[i + 1][0], 1.08, P[i + 1][1]], [P[i][0], 1.08, P[i][1]], lin('#eef0ee'), S.rail, .5, [u, 0, u + L, 0, u + L, 1, u, 1]); u += L; } }
   const lm = new THREE.Mesh(low.geometry(), facade); lm.renderOrder = -9; lm.receiveShadow = true; group.add(lm);
   decks(up, net);
   const um = new THREE.Mesh(up.geometry(), facade); um.castShadow = um.receiveShadow = true; group.add(um);
@@ -208,9 +209,10 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   const R = new Ribbons(), mm = markMaterial();
   for (const r of net) {
     if (r[0] === 'mark') {
-      const w = r[1] / 10, n = r[2], one = r[3], P = pairs(r, 4), lw = (w - 1.2) / n, e = w / 2 - .45;
-      R.strip(P, -e, .17, 0); R.strip(P, e, .17, 0); R.strip(P, -w / 2 - .06, .2, 6); R.strip(P, w / 2 + .06, .2, 6);
+      const w = r[1] / 10, n = r[2], one = r[3] & 1, P = pairs(r, 4), lw = (w - 1.2) / n, e = w / 2 - .45;      // r[3]: 1 one-way, 2 rail on the left, 4 side road on the right, 8 main road on the left
+      if (!(r[3] & 2)) R.strip(P, -e, .17, 0); R.strip(P, e, .17, 0); if (!(r[3] & 10)) R.strip(P, -w / 2 - .06, .2, 6); if (!(r[3] & 4)) R.strip(P, w / 2 + .06, .2, 6);
       for (let i = 1; i < n; i++) { const o = -(w - 1.2) / 2 + i * lw; if (!one && i === n / 2) { R.strip(P, o - .16, .14, 2); R.strip(P, o + .16, .14, 2); } else R.strip(P, o, .15, 1); }
+    } else if (r[0] === 'mid') { const P = pairs(r, 1); R.strip(P, -.5, .15, 2); R.strip(P, .5, .15, 2);      // two yellow lines, the rail stands between them
     } else if (r[0] === 'tact') { R.strip(pairs(r, 1), 0, .5, 7);
     } else if (r[0] === 'line') { R.strip(r[3], 0, r[2], r[1]);
     } else if (r[0] === 'stop') {      // stop line and one arrow per lane on the way into a junction
