@@ -11,7 +11,8 @@ function loft(m, rings, pick) {
   for (let i = 0; i + 1 < n; i++) for (let j = 0; j + 1 < k; j++) { const p = pick(i, j); if (!p) continue; const o = m.n; put(i, j, p); put(i + 1, j, p); put(i + 1, j + 1, p); put(i, j + 1, p); m.t(o, o + 1, o + 2); m.t(o, o + 2, o + 3); }
 }
 const mirror = h => [...h.map(([y, z]) => [y, z]), ...h.slice(0, -1).reverse().map(([y, z]) => [y, -z])];      // half section from the sill (+z) over the top to the middle, mirrored to -z
-const cap = (m, ring, dir, p) => { const c = ring.reduce((a, r) => [a[0] + r[0] / ring.length, a[1] + r[1] / ring.length, a[2] + r[2] / ring.length], [0, 0, 0]); for (let j = 0; j + 1 < ring.length; j++) dir > 0 ? m.tri3(c, ring[j + 1], ring[j], ...p) : m.tri3(c, ring[j], ring[j + 1], ...p); };
+const cap = (m, ring, dir, p) => { const c = ring.reduce((a, r) => [a[0] + r[0] / ring.length, a[1] + r[1] / ring.length, a[2] + r[2] / ring.length], [0, 0, 0]); for (let j = 0; j < ring.length; j++) { const a = ring[j], b = ring[(j + 1) % ring.length]; dir > 0 ? m.tri3(c, b, a, ...p) : m.tri3(c, a, b, ...p); } };      // closed along the sill as well
+const under = (m, x0, x1, w) => m.quad([x0, .035, w], [x1, .035, w], [x1, .035, -w], [x0, .035, -w], lin('#1a1d20'), S.matte);      // the dark ground below a car
 
 function wheel(m, x, z, r, w = .2) {      // tyre, rim with five double spokes
   const sg = Math.sign(z), n = 14, q = z + sg * w / 2; m.tube([x, r, z - sg * w / 2], [x, r, q], r, C.tyre, S.matte, n); const fan = (R, d, col, st) => { const o = m.n; m.v(x, r, q + sg * d, 0, 0, sg, col, 0, 0, st, .5, 1); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2; m.v(x + Math.cos(a) * R, r + Math.sin(a) * R, q + sg * d, 0, 0, sg, col, 0, 0, st, .5, 1); if (i) sg > 0 ? m.t(o, o + i, o + i + 1) : m.t(o, o + i + 1, o + i); } };
@@ -41,7 +42,8 @@ export function car(kind) {
     m.box(rx - .055, ry - .06, e * R[1] * .7, .05, .13, .36, 0, S.glow, C.tail); m.box(rx + .03, ry - .06, e * (R[1] - .035), .16, .12, .05, 0, S.glow, C.tail);
     for (const x of kind === 7 ? [-.15] : [.05, -.85]) m.box(x - .12, q.py - .08, e * (W + .006), .17, .025, .02, 0, S.paint, C.chrome); for (const x of kind === 7 ? [.62, -.42] : [q.mid[q.mid.length - 1] - .02, 1.02, -1.02]) m.box(x, B[4][2] + .1, e * (W + .001), .012, q.py - B[4][2] - .12, .004, 0, S.matte, C.dark);
   }
-  const E = B[B.length - 1], Z = B[0]; m.box(E[0] - .012, E[2] + .03, 0, .03, .07, E[1] * 1.7, 0, S.matte, C.black); m.box(E[0] + .004, E[2] + .045, 0, .02, .13, .44, 0, S.paint, C.plate); m.box(E[0] - .012, E[3] - .055, 0, .03, .035, E[1] * 1.7, 0, S.paint, C.black); m.box(Z[0] - .012, Z[2] + .22, 0, .02, .13, .44, 0, S.paint, C.plate); 
+  const E = B[B.length - 1], Z = B[0]; m.box(E[0] - .012, E[2] + .03, 0, .03, .07, E[1] * 1.7, 0, S.matte, C.black); m.box(E[0] + .004, E[2] + .045, 0, .02, .13, .44, 0, S.paint, C.plate); m.box(E[0] - .012, E[3] - .055, 0, .03, .035, E[1] * 1.7, 0, S.paint, C.black); m.box(Z[0] - .012, Z[2] + .24, 0, .02, .13, .44, 0, S.paint, C.plate);
+  m.box(Z[0] - .004, Z[2] + .005, 0, .05, .13, Z[1] * 1.62, 0, S.matte, C.dark); m.box(Z[0] + .02, Z[2] - .05, 0, .2, .08, Z[1] * 1.3, 0, S.matte, C.black); m.box(Z[0] - .012, Z[3] - .13, 0, .015, .018, Z[1] * 1.1, 0, S.paint, C.chrome); under(m, Z[0] + .3, E[0] - .38, B[4][1] - .17);
   return m.geometry();
 }
 

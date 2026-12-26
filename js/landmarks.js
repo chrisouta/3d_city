@@ -17,6 +17,7 @@ import { camp } from './camp.js';
 import { town } from './town.js';
 import { taihua } from './taihua.js';
 import { clinics } from './clinics.js';
+import { corners } from './corners.js';
 import { footbridges } from './footbridges.js';
 import { buildCoast } from './coast.js';
 
@@ -725,7 +726,7 @@ export function buildLandmarks(group, facade, net = []) {
     const px = 8108, pz = -5520; for (const [u, h] of [[-9, 7.6], [-3.4, 9.4], [3.4, 9.4], [9, 7.6]]) { m.box(px + u, 0, pz, .9, h, .9, 0, S.paint, c.red); m.box(px + u, 0, pz, 1.5, 1.6, 2.4, 0, S.stone, c.stone); } m.box(px, 7.6, pz, 7.4, 1.3, .6, 0, S.relief, c.blue); m.roofCN(px, pz, 8, 1.8, 9.6, 1.3, { tg: .5, over: .7, c: c.glaze, n: 6, m: 3 }); for (const s of [-1, 1]) { m.box(px + s * 6.2, 5.8, pz, 5.6, 1.2, .5, 0, S.relief, c.blue); m.roofCN(px + s * 6.4, pz, 6, 1.6, 7.6, 1.1, { tg: .5, over: .6, c: c.glaze, n: 6, m: 3 }); } sign('杨家埠民间艺术大观园', px, 8.3, pz + .45, .75, 0, '#f0c64a', { flat: true });
   }, { cap: 30000 });
 
-  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign }); camp({ add, sign }); town({ add, sign }); taihua({ add, sign }); clinics({ add, sign }); footbridges(net, { add, sign });
+  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign }); camp({ add, sign }); town({ add, sign }); taihua({ add, sign }); clinics({ add, sign }); corners({ add, sign }); footbridges(net, { add, sign });
 
   // ---------------------------------------------------------------- text signs
   paintSigns(group, signs);

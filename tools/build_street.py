@@ -112,7 +112,7 @@ def main(raw, data):
     key = lambda p: (round(p[0], 1), round(p[1], 1)); nodes = collections.defaultdict(list)
     for w in major:
         for i, p in enumerate(w['l']): nodes[key(p)].append((w, i))
-    marks = []; ng = 0
+    marks = []; ng = 0; vr = [w for w in ways if w['h'] in ROAD_W]; vrt = STRtree([w['ls'] for w in vr]); inroad = lambda x, z: any(vr[i]['ls'].distance(Point(x, z)) < vr[i]['w'] / 2 - .2 for i in vrt.query(Point(x, z).buffer(20)))      # posts stay out of the carriageways
     for k, L in sorted(nodes.items(), key=lambda kv: math.hypot(*kv[0])):
         nm = {w['nm'] for w, _ in L if w['nm']}
         if len(nm) < 2: continue
@@ -128,13 +128,13 @@ def main(raw, data):
                 d = a.distance(b); dx, dz = (b.x - a.x) / d, (b.y - a.y) / d        # pointing away from the junction
                 if core(*k, 5200):
                     off = w['w'] / 2 + 2.4; ii = nid(w['nm'])
-                    if ii >= 0: put('street', a.x - dz * off, a.y + dx * off, math.atan2(dz, dx), .5, ii)
+                    if ii >= 0 and not inroad(a.x - dz * off, a.y + dx * off): put('street', a.x - dz * off, a.y + dx * off, math.atan2(dz, dx), .5, ii)
                 # approaching traffic keeps right: direction towards the junction is (-dx, -dz)
                 if w['one'] and sg > 0: continue
                 far = w['ls'].interpolate(s0 + sg * (wb / 2 + 62))
                 if w['h'] in ('primary', 'trunk', 'secondary') and cross and core(*k, 6000) and abs(w['ls'].project(far) - s0) > 58:
                     off = w['w'] / 2 + 1 - 6.7; gx, gz = far.x + dz * off, far.y - dx * off; i1, i2 = nid(cross), nid(w['nm'])
-                    if i1 >= 0 and i2 >= 0 and clear(gx, gz, 6): put('gantry', gx, gz, math.atan2(dx, -dz), 3, i1, i2, force=True); ng += 1
+                    if i1 >= 0 and i2 >= 0 and clear(gx, gz, 6) and not inroad(far.x + dz * (w['w'] / 2 + 1), far.y - dx * (w['w'] / 2 + 1)): put('gantry', gx, gz, math.atan2(dx, -dz), 3, i1, i2, force=True); ng += 1
                 e = w['ls'].interpolate(s0 + sg * (w['w'] * .2 + wb / 2 + 13))
                 if abs(w['ls'].project(e) - s0) < wb / 2 + 11: continue
                 n = max(1, round((w['w'] - 1.5) / 3.6)) if w['one'] else max(1, round(w['w'] / 7.4))
