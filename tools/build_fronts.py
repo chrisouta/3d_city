@@ -47,7 +47,8 @@ pts = [xy([e])[0] if 'lat' in e else xy(e['geometry'])[0] for e in load('pois.js
 P = shapely.STRtree(shapely.points(np.array(pts))) if pts else None
 # candidate walls
 bi, wi, M, N, L = [], [], [], [], []
-for k in np.nonzero(np.isin(sty, (0, 2, 4, 9)) & (height > 4.2))[0]:
+area = shapely.area(poly); low = (sty == 9) & (height >= 3) & (height <= 4.2) & (area > 45) & (area < 900)      # single-storey houses on a street are shops as a rule
+for k in np.nonzero(np.isin(sty, (0, 2, 4, 9)) & (height > 4.2) | low)[0]:
     r = rings[k]; d = np.roll(r, -1, 0) - r; l = np.hypot(*d.T)
     for j in np.nonzero(l >= 5)[0]:
         if j > 29: break
@@ -55,7 +56,7 @@ for k in np.nonzero(np.isin(sty, (0, 2, 4, 9)) & (height > 4.2))[0]:
 bi, wi, M, N, L = map(np.array, (bi, wi, M, N, L)); mp = shapely.points(M + N * .3)
 q, s = S.query_nearest(mp, max_distance=52, all_matches=False); near = np.full(len(M), -1); near[q] = s; ok = near >= 0
 foot = np.zeros((len(M), 2)); foot[ok] = shapely.get_coordinates(shapely.line_interpolate_point(seg[near[ok]], shapely.line_locate_point(seg[near[ok]], mp[ok]))); v = foot - M; dist = np.hypot(*v.T)
-ok &= dist < np.where(near >= 0, reach[near], 0); ok &= (v * N).sum(1) > .6 * np.maximum(dist, .1); ok &= ~shut[bi]
+ok &= dist < np.where(near >= 0, reach[near], 0); ok &= (v * N).sum(1) > .6 * np.maximum(dist, .1); ok &= ~shut[bi]; ok &= ~low[bi] | (dist < np.where(near >= 0, reach[near], 0) * .62) & (L > 5.5)
 idx = np.nonzero(ok)[0]; sight = shapely.linestrings(np.stack([M[idx] + N[idx] * .4, foot[idx]], 1)); a, b = tree.query(sight, predicate='intersects'); hid = np.zeros(len(idx), bool); hid[a[(b != bi[idx][a]) & (height[b] > 3)]] = True; ok[idx[hid]] = False
 poi = np.zeros(len(M), bool)
 if P is not None: a, b = P.query(mp, predicate='dwithin', distance=22); poi[a] = True
@@ -64,9 +65,11 @@ chance = np.where(near >= 0, odds[near], 0) * np.select([sty[bi] == 4, sty[bi] =
 mask = np.zeros(len(poly), int); np.bitwise_or.at(mask, bi[ok], 1 << wi[ok])
 for k in np.nonzero((sty == 4) & (mask == 0) & ~shut)[0]:      # a mall away from the street still has one front
     r = rings[k]; l = np.hypot(*(np.roll(r, -1, 0) - r).T); mask[k] = 1 << int(l[:30].argmax())
+lifted = 0
 for k, (rec, n) in enumerate(owner):
     del rec[n:]
+    if low[k] and mask[k]: rec[1 if n == 7 else 6] = 44; lifted += 1      # room for the sign board
     if sty[k] in (0, 2, 4, 9): rec += [None] * (n - len(rec)) + [int(mask[k])]
 for name, recs in zip(FILES, D):
     with open(os.path.join(out, name), 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in recs) + '\n]\n')
-print('walls with shops', int(ok.sum()), 'on', int((mask > 0).sum()), 'of', int(np.isin(sty, (0, 2, 4, 9)).sum()), 'buildings; closed compounds', len(closed), 'mapped shops', len(pts))
+print('single-storey shops', lifted, 'of', int(low.sum())); print('walls with shops', int(ok.sum()), 'on', int((mask > 0).sum()), 'of', int(np.isin(sty, (0, 2, 4, 9)).sum()), 'buildings; closed compounds', len(closed), 'mapped shops', len(pts))

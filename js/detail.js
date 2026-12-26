@@ -67,8 +67,8 @@ const walls = ring => { const o = []; let u = 0; for (let i = 0; i < ring.length
 
 function shopsOn(w, m, q, bw, seed, bg, r) {       // same bays as the painted shopfronts in facade.js
   const a = Math.ceil(w.u0 / bw), b = Math.floor((w.u0 + w.L) / bw);
-  for (let i = a; i < b; i++) {
-    const u = i * bw - w.u0, k = Math.floor(hash(i + seed * 60, r * 90) * 120), W = bw * .96, u0 = u + bw * .02, H = 1.02, y0 = 3.12, tw = Math.min(W - .1, H * 4.6); if (hash(i, seed * 40) < .04) continue;
+  for (let i = a; i < Math.max(b, a + 1); i++) {      // the first and the last board reach to the ends of the wall
+    const u = i * bw - w.u0, k = Math.floor(hash(i + seed * 60, r * 90) * 120), u0 = i === a ? .05 : u + bw * .02, W = (i >= b - 1 ? w.L - .05 : u + bw * .98) - u0, H = 1.02, y0 = 3.12, tw = Math.min(W - .1, H * 4.6); if (hash(i, seed * 40) < .04) continue;
     w.box(m, u0, u0 + W, y0, y0 + H, .02, .24, bg[k], S.paint, { cs: bg[k], ss: S.paint }); w.sign(q, u0 + (W - tw) / 2, u0 + (W + tw) / 2, y0 + .03, y0 + H - .03, .255, tileUV(k));
     const f = hash(i + 7, seed * 33);
     if (f < .3) { const c = [C.red, C.green, C.blue, C.orange, C.teal][Math.floor(f * 16.6)]; m.quad(w.at(u0 + W, 2.45, 1.35), w.at(u0, 2.45, 1.35), w.at(u0, 3.05, .1), w.at(u0 + W, 3.05, .1), c, S.metal); m.quad(w.at(u0 + W, 2.2, 1.35), w.at(u0, 2.2, 1.35), w.at(u0, 2.45, 1.35), w.at(u0 + W, 2.45, 1.35), c, S.paint); }       // awning

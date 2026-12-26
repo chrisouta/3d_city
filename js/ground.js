@@ -67,7 +67,10 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
           vec2 px=(p+j-uLandBox.xy)/10.-.5, ip=floor(px), fp=px-ip; fp=mix(smoothstep(.25,.75,fp),fp,smoothstep(300.,900.,d)); uv=(ip+fp+.5)*10.*lu_; uv.y=1.-uv.y; vec3 L=texture2D(uLand,uv).rgb; L=max(vec3(.004),mix(vec3(dot(L,vec3(.3,.59,.11))),L,1.25))*.84+.004; float lu=dot(L,vec3(.3,.59,.11)); L*=min(1.,mix(k==15?.62:.40,.22,float(k==12||k==16||k==11||k==1))/lu); float far=smoothstep(350.,2200.,d), gn=smoothstep(1.0,1.35,L.g/max(L.r,.01));
           float w=k==0?.96:k==15?.94:(k==2||k==17)?mix(.25,.62,far):k==6?.8:k==16?mix(.35,.6,far):k==12?mix(.12,.6,far):mix(.2,.6,far);
           float det=k==0?(.72+.5*fb(p*.055)+.12*(ns(p*1.3)-.5)*near)*(1.-.17*ln(p.y+h1(floor(p/170.))*3.,mix(1.1,2.4,gn),.8)*near):clamp(dot(b,vec3(.3,.59,.11))/max(.02,dot(diffuseColor.rgb,vec3(.3,.59,.11))),.45,1.6);
-          vec3 s=L*det; if(k==0){ s=blades(s,p,d*(1.+3.*(1.-gn))); gGrass=mix(gGrass,.55*gn,in_); } b=mix(b,s,w*in_); }
+          vec3 s=L*det; if(k==0){ s=blades(s,p,d*(1.+3.*(1.-gn))); gGrass=mix(gGrass,.55*gn,in_); } b=mix(b,s,w*in_);
+          if(k==0||k==6||k==16){ float bare=1.-gn, wd=smoothstep(.53,.68,fb(p*.21+50.)+.24*(ns(p*2.3)-.5)+.16*(ns(p*6.1)-.5))*bare, nb=1.-smoothstep(25.,170.,d);      // bare soil: clods, pebbles, wheel tracks and patches of weeds near the camera
+            if(nb>0.){ float t=ln(p.x*.8+p.y*.6+9.*ns(p*.02),21.,.55)+ln(p.x*.8+p.y*.6+9.*ns(p*.02)+1.7,21.,.55); b*=mix(1.,.70+.38*ns(p*2.7)+.26*ns(p*8.9)+.14*ns(p*31.)-.16*t*step(.5,float(k)),nb*bare); b=mix(b,vec3(.60,.55,.46)*lu*2.2,step(.965,h1(floor(p*vec2(6.3,5.7))))*nb*bare*.5*(1.-smoothstep(8.,30.,d))); b=mix(b,vec3(.128,.150,.058)*(.65+.7*ns(p*7.3)),wd*nb*.72); }
+            gGrass=max(gGrass,.62*wd*in_); } }
         if(uWet>0.||uSnow>0.){ float hard=(k==4||k==14||k==3||k==5||k==1||k==11||k==12||k==10)?1.:0.; gWet=uWet*mix(.5,1.,hard); gPud=smoothstep(.55,.64,fb(p*.12+3.))*hard*uWet*(1.-smoothstep(200.,900.,d)); b*=mix(1.,.6,gWet);
           float lie=k==4||k==14?.10+.75*smoothstep(.5,.68,fb(p*vec2(.21,.23)+5.)):hard>.5?.55+.45*smoothstep(.35,.6,fb(p*.2)):.93; b=mix(b,vec3(.76,.80,.86)*(.9+.14*fb(p*.4)),lie*uSnow); }
         diffuseColor.rgb=b; }`)
