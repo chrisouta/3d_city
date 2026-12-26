@@ -56,7 +56,7 @@ export const PLACES = [
     text: 'Finished in the winter of 1988 and described in local reports as Weifang’s first high-rise. Its name means “kites fly”.', facts: [['Completed', '1988', 'src'], ['Height', '70.4 m, 21 floors', 'src']], src: [HIGH] },
   { id: 'taihua', g: 'river', zh: '泰华城', en: 'Taihua City', pos: [-1772, 142, -330], view: { d: 390, az: 262, el: 13, ty: 60 }, t: 19.1, r: 1,
     text: 'Three towers over a mall with red fins on the east bank, two sail-shaped glass towers on the west bank. Both banks follow photographs taken from the river in 2021. Try it after dark.',
-    facts: [['Tower heights', 'about 133, 126 and 119 m, measured in a photograph', 'est'], ['Street plan', 'mapped footprints', 'map']], src: [OSM] },
+    facts: [['Tower heights', 'about 113, 109 and 108 m, measured in photographs', 'est'], ['Street plan', 'mapped footprints', 'map']], src: [OSM] },
   { id: 'wanda', g: 'river', zh: '潍坊万达广场', en: 'Wanda Plaza', pos: [-110, 125, -1110], view: { d: 460, az: 215, el: 22, ty: 45 }, t: 18.9, r: 2,
     text: 'Two office towers, a hotel and a ring of apartment slabs around a mall.', facts: [['Office towers', '100 m', 'rep'], ['Apartment slabs', 'up to 113 m', 'rep'], ['Pullman hotel', '77 m', 'rep']], src: [['The Skyscraper Center', 'https://www.skyscrapercenter.com/city/weifang']] },
   { id: 'global', g: 'east', zh: '世纪环球中心', en: 'Century Global Centre', pos: [1512, 176, -329], view: { d: 400, az: 255, el: 15, ty: 84 }, t: 17.6, r: 1,

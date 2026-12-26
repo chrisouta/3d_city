@@ -93,7 +93,7 @@ export function waterMaterial(coast, pond) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vW; uniform float uTime,uNight,uCity;
-      float h1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.y*17.); }
+      float h1(vec2 p){ uvec2 q=uvec2(ivec2(floor(p+.5)))*uvec2(1597334673U,3812015801U); return float(((q.x^q.y)*1597334673U)>>8)/16777216.; }      // whole numbers: a hash on fract() rounds differently on two sides of a cell and leaves a straight seam
       float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
       vec3 waves(vec2 p, float px){      // slope of fourteen crossing wave trains, 9 m down to 20 cm long, plus the slope that is too small to draw
         vec2 g=vec2(0.), w=p+2.2*(vec2(ns(p*.06+uTime*.02),ns(p*.06+21.-uTime*.02))-.5); float L=9., lost=0., gust=.45+1.1*ns(p*.017+uTime*.03);

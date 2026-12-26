@@ -732,7 +732,7 @@ def build(raw, bbox, origin, out, seed, city):
 
     # ---------------------------------------------------------------- vegetation
     solid = [g_.buffer(1) for b in foot_br for g_ in crossings.footprint(b)] + [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
-    open_pav = box(2690, 215, 2840, 432).union(Point(-1455, 222).buffer(72)).union(box(-1790, -100, -1712, -40)) if city else Polygon()
+    open_pav = box(2690, 215, 2840, 432).union(Point(-1455, 222).buffer(72)).union(Polygon([(-1777.6, -100), (-1759, -40), (-1712, -40), (-1712, -100)])) if city else Polygon()
     stree2 = STRtree(solid); hard = make(unary_union([open_pav, box(-2316, -818, -2230, -738) if city else Polygon(), asphalt, raised_u.buffer(2), railbed.buffer(2), water.buffer(1), pav, pitchU, trackU, plazaU]))
     hparts = []
     for tx in range(int(C.x0 // TILE), int(C.x1 // TILE) + 1):
@@ -853,7 +853,7 @@ def build(raw, bbox, origin, out, seed, city):
               ('grass', pset(closedU)), ('ballast', pset(railU)), ('grass', pset(make(unary_union([parkU, woodU])))), ('walk', seen_pav), ('salt', pset(saltU)),
               ('runway', make(unary_union([apronU, runway]))), ('parking', pset(parkingU)), ('walk', walks), ('plaza', plazaU), ('walk', pav), ('track', trackU), ('pitch', green_p), ('court', court_p),
               ('median', median.difference(water)), ('asphalt', asphalt), ('ballast', railbed)]
-    if city: layers.insert(16, ('plaza', box(2690, 215, 2840, 432).union(box(-1790, -100, -1712, -40)).union(Point(-1455, 222).buffer(72)).union(box(-1500, 300, -1330, 385))))
+    if city: layers.insert(16, ('plaza', box(2690, 215, 2840, 432).union(Polygon([(-1777.6, -100), (-1759, -40), (-1712, -40), (-1712, -100)])).union(Point(-1455, 222).buffer(72)).union(box(-1500, 300, -1330, 385))))
     ground = []
     for tx in range(math.floor(C.x0 / TILE), math.floor(C.x1 / TILE) + 1):
         for tz in range(math.floor(C.z0 / TILE), math.floor(C.z1 / TILE) + 1):
