@@ -3,7 +3,7 @@
 
 usage: build_parking.py DATA_DIR [OUT_FILE]      (run after build_street.py)
 Works on a one metre map: paved yard ground, minus the lawn beds that js/ground.js draws, buildings, trees, fences,
-street furniture and cars that are already there. Writes DATA_DIR/city-parking.json: [x, z, angle, count, fill] per row,
+street furniture and cars that are already there. Cars of city-street.json that stand on a lawn bed are taken out. Writes DATA_DIR/city-parking.json: [x, z, angle, count, fill] per row,
 x and z in decimetres for the first car, angle in milliradians along the row, fill in percent.
 """
 import json, math, os, random, sys
@@ -33,24 +33,30 @@ def grow(a, n):
 # ---- the lawn beds of the ground shader, same functions as in js/ground.js
 fr = lambda v: v - np.floor(v)
 def h1(x, y): x, y = fr(x * .1031), fr(y * .1030); d = x * (y + 33.33) + y * (x + 33.33); x, y = x + d, y + d; return fr((x + y) * y * 17.)
+def hb(i, j):      # the exact whole-number hash of the shader
+    with np.errstate(over='ignore'):
+        a, b = (np.asarray(i) + 32768).astype(np.int64).astype(np.uint32), (np.asarray(j) + 32768).astype(np.int64).astype(np.uint32); n = a * np.uint32(1597334677) ^ b * np.uint32(3812015801)
+        n = (n ^ (n >> np.uint32(15))) * np.uint32(1597334677); n = n ^ (n >> np.uint32(13)); return (n & np.uint32(65535)) / 65536.
 def ns(x, y):
     i, j = np.floor(x), np.floor(y); f, g = x - i, y - j; f, g = f * f * (3 - 2 * f), g * g * (3 - 2 * g)
     return (h1(i, j) * (1 - f) + h1(i + 1, j) * f) * (1 - g) + (h1(i, j + 1) * (1 - f) + h1(i + 1, j + 1) * f) * g
 def fb(x, y): return ns(x, y) * .55 + ns(x * 2.13 + 7, y * 2.13 + 7) * .3 + ns(x * 4.7 + 3, y * 4.7 + 3) * .15
 sm = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
-_l = Image.open(os.path.join(D, 'city-land.jpg')).convert('RGB'); _l = _l.resize((_l.width // 2, _l.height // 2), Image.BOX); L = (np.asarray(_l, np.float32) / 255) ** 2.2; LB = (-9400, -9200, 12100, 7500)
+_l = (np.asarray(Image.open(os.path.join(D, 'city-land.jpg')).convert('RGB'), np.float32) / 255) ** 2.2; _h, _w = _l.shape[0] // 2, _l.shape[1] // 2; L = _l[:_h * 2, :_w * 2].reshape(_h, 2, _w, 2, 3).mean((1, 3));      # second mip level, as the shader reads it
+LB = (-9400, -9200, 12100, 7500)
 def green(x, z):
-    u, v = (x - LB[0]) / (LB[2] - LB[0]), (z - LB[1]) / (LB[3] - LB[1]); i = np.clip((u * L.shape[1]).astype(int), 0, L.shape[1] - 1); j = np.clip((v * L.shape[0]).astype(int), 0, L.shape[0] - 1); c = L[j, i]
+    u, v = (x - LB[0]) / (LB[2] - LB[0]), (z - LB[1]) / (LB[3] - LB[1]); u, v = u * _w - .5, v * _h - .5; i, j = np.clip(np.floor(u).astype(int), 0, _w - 2), np.clip(np.floor(v).astype(int), 0, _h - 2); a, b = np.clip(u - i, 0, 1)[..., None], np.clip(v - j, 0, 1)[..., None]
+    c = (L[j, i] * (1 - a) + L[j, i + 1] * a) * (1 - b) + (L[j + 1, i] * (1 - a) + L[j + 1, i + 1] * a) * b
     return sm(.88, 1.12, c[..., 1] / np.maximum(c[..., 0], .01))
 def bed(x, z):
     k = 52 * sm(.44, .6, fb(x * .0023 + 3, z * .0023 + 3)); ox = x + (fb(x * .016, z * .016) - .5) * k; oz = z + (fb(x * .016 + 9, z * .016 + 9) - .5) * k
     cy = oz / 34; cx = ox / 46 + .43 * np.floor(cy); ix, iy = np.floor(cx), np.floor(cy); qx, qy = (cx - ix - .5) * 46, (cy - iy - .5) * 34; Hx, Hy = np.full_like(x, 23.), np.full_like(x, 17.)
-    ga = green((ix + .5 - .43 * iy) * 46, (iy + .5) * 34); g, h = h1(ix + 17, iy + 17), h1(ix + 3, iy + 3)
+    ga = green((ix + .5 - .43 * iy) * 46, (iy + .5) * 34); g, h = hb(ix + 17, iy + 17), hb(ix + 3, iy + 3)
     a = g < .62 - .42 * ga; Hx = np.where(a, Hx * .5, Hx); h = np.where(a, fr(h + .37 * (qx >= 0)), h); qx = np.where(a, np.abs(qx) - Hx, qx)
     a = g > .34 + .40 * ga; Hy = np.where(a, Hy * .5, Hy); h = np.where(a, fr(h + .59 * (qy >= 0)), h); qy = np.where(a, np.abs(qy) - Hy, qy)
-    t = 1.2 + 1.3 * (h1(ix + 31, iy + 31) >= .6); Hx, Hy = Hx - t, Hy - t; ex, ey = np.abs(qx) - Hx + 1.6, np.abs(qy) - Hy + 1.6
+    t = 1.2 + 1.3 * (hb(ix + 31, iy + 31) >= .6); Hx, Hy = Hx - t, Hy - t; ex, ey = np.abs(qx) - Hx + 1.6, np.abs(qy) - Hy + 1.6
     s = np.hypot(np.maximum(ex, 0), np.maximum(ey, 0)) + np.minimum(np.maximum(ex, ey), 0) - 1.6; s = np.where(h > .74, np.maximum(s, np.minimum(Hx, Hy) * .62 - np.hypot(qx, qy)), s)
-    s = np.where(h1(ix + h * 7, iy + 51) <= .10 + .88 * ga, s, 9.); return s + 1.6 * (.5 - green(x, z)) * (s <= 3)
+    s = np.where(hb(ix + np.floor(h * 97), iy + 51) <= .12 + .88 * ga, s, 9.); return s + 1.6 * (.5 - green(x, z)) * (s <= 3)
 
 
 # ---- ground kinds, painted in the same order as on screen
@@ -63,6 +69,10 @@ for tx, tz, layers in load('city-ground'):
 kind = np.array(kind); yard = kind == 13; free = yard | (kind == 12) | (kind == 2); print('paved km2', round(free.sum() / 1e6, 1))
 for j in range(0, N, 1000):
     z, x = np.nonzero(yard[j:j + 1000]); on = bed(x + X0 + .5, z + j + Z0 + .5) < 2.2; free[z[on] + j, x[on]] = False          # only where there is a yard
+# cars that build_street.py stood along the walls without knowing about the lawns: take those on a bed out again
+_f = os.path.join(D, 'city-street.json'); _t = open(_f, encoding='utf8').read().split('\n'); _i = [(i, json.loads(l.rstrip(','))) for i, l in enumerate(_t) if l.startswith('["pcar",')]
+_p = np.array([(r[1] / 10, r[2] / 10) for _, r in _i]); _in = (np.abs(_p) < R - 1).all(1); _q = np.where(_in[:, None], _p, 0); _y = _in & yard[(_q[:, 1] - Z0).astype(int), (_q[:, 0] - X0).astype(int)] & (bed(_q[:, 0], _q[:, 1]) < .5)
+_out = {i for (i, _), b in zip(_i, _y) if b}; _t = [l for i, l in enumerate(_t) if i not in _out]; _k = max(i for i, l in enumerate(_t) if l.startswith('[')); _t[_k] = _t[_k].rstrip(','); json.loads('\n'.join(_t)); open(_f, 'w', encoding='utf8').write('\n'.join(_t)); print('cars on lawns taken out', len(_out), 'of', len(_i))
 print('without beds', flush=True) or print('left km2', round(free.sum() / 1e6, 1))
 blds = []
 for f in ('buildings', 'atlas', 'infill'):

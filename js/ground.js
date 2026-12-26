@@ -23,6 +23,7 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying float vK; varying vec3 vW; uniform float uNight, uCoast, uWet, uSnow, uLandOn; uniform sampler2D uLand; uniform vec4 uLandBox; float gWet=0., gPud=0., gGrass=0., gPol=0.;
       float h1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.y*17.); }
+      float hb(vec2 i){ uvec2 q=uvec2(ivec2(i)+32768); uint n=q.x*1597334677u^q.y*3812015801u; n=(n^(n>>15))*1597334677u; n^=n>>13; return float(n&65535u)/65536.; }      // exact on whole numbers: tools/build_parking.py has to find the same lawns
       float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
       float fb(vec2 p){ return ns(p)*.55+ns(p*2.13+7.)*.3+ns(p*4.7+3.)*.15; }
       float ln(float x,float per,float wd){ float q=x/per,w=fwidth(q); float f=abs(fract(q-.5)-.5); float k=wd/per*.5; return mix(clamp((k-f)/max(w,1e-4)+.5,0.,1.),k*2.,smoothstep(.3,.9,w)); }
@@ -38,9 +39,9 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
           if(uCoast>.5){ float n1=fb(p*.006), n2=fb(p*.03+9.); vec3 s=mix(vec3(.38,.33,.24),vec3(.30,.27,.17),n2); s=mix(s,vec3(.23,.25,.11),smoothstep(.45,.62,n1+.25*(n2-.5))); s=mix(s,vec3(.36,.16,.13),smoothstep(.63,.72,fb(p*.011+30.))*.35); b=s*(.85+.3*ns(p*.4)*near+.1*(1.-near)); } }
         else if(k==2||k==17){ gGrass=k==2?1.:.8; float n=fb(p*.045); b*=vec3(.80,.60,.46)*(.72+.55*n); b*=.9+.2*ns(p*1.4)*near+.1*(1.-near); b=blades(b,p,d); }
         else if(k==12){      // yards: rectangular beds with kerbs, round seats cut into some, paving between; straight in some places, winding in others
-          vec2 o=p+(vec2(fb(p*.016),fb(p*.016+9.))-.5)*52.*smoothstep(.44,.6,fb(p*.0023+3.)); vec2 C=vec2(46.,34.), c=o/C; c.x+=.43*floor(c.y); vec2 id=floor(c), q=(fract(c)-.5)*C, H=C*.5; float ga=green(vec2(id.x+.5-.43*id.y,id.y+.5)*C), g=h1(id+17.), h=h1(id+3.);
+          vec2 o=p+(vec2(fb(p*.016),fb(p*.016+9.))-.5)*52.*smoothstep(.44,.6,fb(p*.0023+3.)); vec2 C=vec2(46.,34.), c=o/C; c.x+=.43*floor(c.y); vec2 id=floor(c), q=(fract(c)-.5)*C, H=C*.5; float ga=green(vec2(id.x+.5-.43*id.y,id.y+.5)*C), g=hb(id+17.), h=hb(id+3.);
           if(g<.62-.42*ga){ H.x*=.5; h=fract(h+.37*step(0.,q.x)); q.x=abs(q.x)-H.x; } if(g>.34+.40*ga){ H.y*=.5; h=fract(h+.59*step(0.,q.y)); q.y=abs(q.y)-H.y; }
-          H-=1.2+1.3*step(.6,h1(id+31.)); vec2 e=abs(q)-H+1.6; float s=length(max(e,0.))+min(max(e.x,e.y),0.)-1.6; if(h>.74) s=max(s,min(H.x,H.y)*.62-length(q)); float gn=green(p); s=mix(9.,s,step(h1(id+vec2(h*7.,51.)),mix(.10,.98,ga)))+1.6*(.5-gn)*step(s,3.);
+          H-=1.2+1.3*step(.6,hb(id+31.)); vec2 e=abs(q)-H+1.6; float s=length(max(e,0.))+min(max(e.x,e.y),0.)-1.6; if(h>.74) s=max(s,min(H.x,H.y)*.62-length(q)); float gn=green(p); s=mix(9.,s,step(hb(id+vec2(floor(h*97.),51.)),mix(.10,.98,ga)))+1.6*(.5-gn)*step(s,3.);
           float aa=max(.03,length(fwidth(p))*.45), lawn=1.-smoothstep(-aa,aa,s), curb=(1.-smoothstep(-aa,aa,s-.2))*(1.-lawn); lawn=mix(lawn,.55,smoothstep(1200.,3600.,d)*.7); gGrass=step(.6,lawn);
           // worn concrete in 5 m bays, patched asphalt or small slabs, changing from yard to yard
           float ty=ns(p*.0105+70.)+.10*(ns(p*.06)-.5), st=fb(p*.33+11.), edge=.004+.0004*d; vec3 con=b*(.74+.34*fb(p*.08))*(1.-.24*max(ln(p.x+.6*ns(p*.05),5.,.045),ln(p.y,5.,.045))*near)*(1.-.20*smoothstep(.55,.72,st)*near)*(.95+.1*ns(p*5.)*near);
