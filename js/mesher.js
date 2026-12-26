@@ -73,7 +73,7 @@ export class Mesher {
     ring = wind(ring); const { seed = .5, holes = [], roof = S.flat, roofCol = lin('#8d8a84'), parapet = 0, H = y1 - y0, v0 = 0 } = o;
     const f = typeof y1 === 'function' ? y1 : () => y1; const HH = typeof y1 === 'function' ? o.H || 20 : H;
     for (const [r, sgn] of [[ring, 1], ...holes.map(h => [wind(h).slice().reverse(), 1])]) {
-      let u = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; u = this.wall(p[0], p[1], q[0], q[1], y0, f(...p) + parapet, u, s, c, seed, HH, f(...q) + parapet, v0); }
+      let u = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; u = this.wall(p[0], p[1], q[0], q[1], y0, f(...p) + parapet, u, o.shops != null && r === ring ? s + (i < 30 && o.shops >> i & 1 ? .125 : .25) : s, c, seed, HH, f(...q) + parapet, v0); }      // .125 a wall with shops, .25 without: tools/build_fronts.py
     }
     if (roof !== null) this.cap_(ring, holes, y1, roofCol, roof, seed);
   }

@@ -52,7 +52,14 @@ HISTORIC = ('关帝庙', '文昌阁', '戏台', '城隍庙', '万印楼', '郑�
             '集文斋', '美术馆', '小洋楼', '全国书画名家展示馆', '杨家埠风筝博物馆', '潍坊文化产权交易中心')
 # OSM ids modelled by hand in js/landmarks.js, or not really buildings
 # buildings drawn by hand that the map does not have: x, z, width, depth, angle
-DRAWN = [(-2190.5, 410, 54, 53.5, .04), (-2100, 300.5, 25, 44, .29), (-2068, 300, 32, 46, .19), (-2080, 281, 20, 11, .19), (1351, 2282, 41, 44, 0),      # domed corner house, cultural palace, Ledao church: js/center.js
+DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 4400, 82, 23, 0), (4430, 4227, 30, 32, 0), (4432, 4279.5, 32, 30, 0), (4489, 4269, 7, 46, 0), (4152, 4342, 30, 26, 0),      # Transport College: js/colleges.js
+         (5229.5, -1758, 95, 24, 0), (5189, -1585.5, 12, 22, 0), (5183, -1686, 12, 22, 0),      # Hongde campus
+         (852, -741, 44, 30, 0), (937.5, -680, 50, 24, 0), (1003, -690, 34, 40, .1), (1023, -848, 52, 22, 0), (973, -627, 18, 16, 0), (983, -776, 12, 12, 0),      # Vocational College and the newspaper
+         (2106, -463, 42, 32, -.4), (2090, -506, 30, 12, 0), (2110, -335, 40, 18, 0), (2064, -335.5, 44, 16, 0),      # College of Information Technology
+         (-2464, -1088, 32, 25, 0), (-2536, -1088, 30, 26, 0), (-2527, -1074.5, 18, 9, 0), (-1036, 162, 20, 11, 0), (-1066, 284, 10, 10, 0), (-968, 258, 7, 7, .4),      # north wall, Dongyuan Park
+         (3304, 751, 44, 10, -.26), (3307.5, 765, 28, 28, -.26), (3298, 730, 13, 46, -.26), (3168, 471, 66, 28, .04), (3167, 543.5, 64, 26, 0), (3167, 624, 64, 26, 0), (3795, -657, 52, 30, 0), (3853, -621.5, 20, 4, 0),      # animal science college and the towers behind it, Beihai School: js/spots.js
+         (5418, -1140, 14, 10, 0), (5423, -1133, 8, 5, 0), (5439, -1134, 13, 3, 0), (5431, -1134, 16, 20, 0), (5370, -1165, 40, 23, 0), (-2105.5, 1015.5, 19, 9, 1.27), (-1731.5, 918.2, 6, 6, .75),      # Zhiyuan school, waterfall in the People's Park
+         (-2190.5, 410, 54, 53.5, .04), (-2100, 300.5, 25, 44, .29), (-2068, 300, 32, 46, .19), (-2080, 281, 20, 11, .19), (1351, 2282, 41, 44, 0),      # domed corner house, cultural palace, Ledao church: js/center.js
          (-677, -1447.5, 84, 12.6, 0), (-715, -1452.2, 12.4, 35.8, 0), (-628.3, -1452.2, 11.6, 32.6, 0), (-668.5, -1439.5, 11.8, 5, 0), (-672.7, -1508.2, 82, 33, 0), (-637.4, -1377.6, 29.4, 12.6, -.02), (-654.4, -1330.4, 38.8, 8, .05), (-701.8, -1360, 24.4, 6.6, -.05), (-690, -1344.6, 22, 6, -.02),
          (-747.6, -1369.7, 35.8, 10.6, -.01), (-727, -1346, 46, 10, -.02), (-592, -1429.5, 31.5, 10.6, 0), (-592, -1411.5, 31.5, 12.8, 0), (-592, -1395.6, 31.5, 10.6, 0), (-618, -1498, 10.4, 12.6, 0), (-609.5, -1505, 4, 4, 0), (-603.5, -1497, 4, 4, 0), (-740, -1399, 34, 19, 0), (-814, -1399, 1, 9, 0),      # Xinhua Printing Factory
          (161.5, 5306.5, 20, 13, -1.19), (193, 5306, 21, 14, -1.55), (165.3, 5190, 24, 10, -.072), (235.5, 5297, 55, 17.5, .055), (169.5, 5123.3, 95.5, 43, 0), (4417, -697, 24, 3, 0), (4416, -722, 24, 14, 0), (4416.5, -745, 2, 2, 0), (4110, -735, 19, 19, 0), (4405, -1463.5, 21, 2, 0), (4488, -1140, 62, 14, 0),
@@ -60,7 +67,7 @@ DRAWN = [(-2190.5, 410, 54, 53.5, .04), (-2100, 300.5, 25, 44, .29), (-2068, 300
          (-1665.8, 865.0, 68, 7, -0.44), (-1594.4, 818.5, 44, 5, -0.913), (-1615.5, 768.1, 30, 16, -0.913), (-1559.9, 701.1, 34, 15, -0.913), (-1536.9, 713.8, 8, 8, 0), (-1528.1, 687.7, 14, 8, -0.613), (-1511, 455, 6, 6, 0),
          (-122, -655, 19, 17, -.08), (-111, -616, 5, 3, 0), (-137.6, -742, 45, 28, -.088), (-165.5, -652.5, 7, 8, 0), (-86, -762, 7, 8, 0), (-164.5, -632, 30, 10, -.055), (-156, -607, 19, 9, -.5), (-181, -762, 13, 24, -.08), (-86, -600.5, 13, 3, -.08),
          (-1531.8, -1267.2, 39, 5, -1.214), (-1518, -1283, 16, 5, .343), (-1525.6, -1286.3, 8, 8, .35), (-1667, -1302, 26, 36, 0), (-1670, -1273, 9, 9, 0)]      # old town;      # river garden;      # coach station with the shadow traced beside it, maternity hospital
-SKIP = {486388578, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
+SKIP = {486388578, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
         998772727, 998772731, 807295589, 803044635, 342316535, 554924841, 1237990856, 801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
         427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
@@ -273,6 +280,7 @@ def build(raw, bbox, origin, out, seed, city):
             try: n = int(w['t'].get('lanes', '0'))
             except ValueError: n = 0
             if n and w['h'] in MAJOR: wd = max(6.5, n * 3.5 + 1.5)
+            if w['h'] == 'motorway' and w['t'].get('ref') == 'G20': wd = 16.8      # widened to eight lanes: photographs of October 2021
             w['w'] = wd; w['sw'] = cl[2]
         else: w['w'] = PATHS.get(w['h'], 3); w['sw'] = 0
 
@@ -771,6 +779,14 @@ def build(raw, bbox, origin, out, seed, city):
                 if real and (len(crown_t.query(Point(x, z).buffer(4.5))) or green_g and green_g.at(x, z) < (.17 if w['h'] in MAJOR else .34)): d += step; continue      # a crown is there already, or the photographs show no green
                 if C.ext.contains(Point(x, z)) and free(x, z): trees.append((x, z, 0 if h01(w['t'].get('name', w['h'])) < .8 else 2))
                 d += step
+    if green_g:                      # evergreens along the motorway, where the satellite shows green beside it
+        for w, l in [(w_, w_['l']) for w_ in veh if w_['h'] == 'motorway' and not w_['br']]:
+            ls = LineString([(p[0], p[1]) for p in l]); d = 4; off = w['w'] / 2 + 6.5
+            while d < ls.length:
+                a, b = ls.interpolate(d), ls.interpolate(min(ls.length, d + 1)); L = max(1e-6, math.dist((a.x, a.y), (b.x, b.y))); nx, nz = -(b.y - a.y) / L, (b.x - a.x) / L; d += 5.5
+                for o_ in (off, off + 5):
+                    x, z = a.x + nx * o_ + rng.uniform(-.7, .7), a.y + nz * o_ + rng.uniform(-.7, .7)
+                    if green_g.at(x, z) > .2 and C.ext.contains(Point(x, z)) and free(x, z) and not len(crown_t.query(Point(x, z).buffer(2.2))): trees.append((x, z, 1 + 10 * int(rng.uniform(6, 10))))
     for e in X:
         if e['type'] == 'node' and e['tags'].get('natural') == 'tree': trees.append((*C.pt(e['lat'], e['lon']), 0))
     if not clear.is_empty: cp = prep(clear); trees = [t for t in trees if not cp.contains(Point(t[0], t[1]))]
@@ -936,13 +952,16 @@ def build(raw, bbox, origin, out, seed, city):
             l = LineString(C.line(e['geometry'])).intersection(box(-2600, -4200, -1000, 900) if city else C.ext)
             river += [[q(v) for c in k.coords for v in c] for k in lines(l) if k.length > 400]
     railo = [[int(r['t'].get('usage') == 'main' or '胶济' in r['t'].get('name', '')), r['t'].get('name', '')] + [q(v) for p in LineString(r['l']).simplify(.15).coords for v in p] for r in rails]
-    banks = []
+    # ponds and small lakes stand almost level with their banks; rivers run two and a half metres down between walls
+    flow = unary_union([l_ for l_, _ in wlines]) if wlines else Polygon(); deep = box(2330, -950, 2830, -640) if city else Polygon()
+    lake_ = make(unary_union([r_[0] for r_ in area['water'] if r_[3] == 13194408])) if city else Polygon()      # the lake of the People's Park
+    def pond(p): return int(city and p.intersection(lake_).area > .5 * p.area or city and p.area < 60000 and p.area / p.length ** 2 > .014 and p.intersection(flow).length < 25 and not p.intersects(deep))
+    banks = []; wtiles = []; kp = 0
     for p in polys(water):
-        for rg in [p.exterior] + list(p.interiors):
-            banks.append([q(v) for c in rg.coords for v in c])
-    wtiles = []
-    for p in polys(water):
-        v, i = tri(p); wtiles.append([[q(k) for a in v for k in a], [int(k) for k in i]])
+        f_ = pond(p); kp += f_
+        for rg in [p.exterior] + list(p.interiors): banks.append(['pond' if f_ else 'bank'] + [q(v) for c in rg.coords for v in c])
+        v, i = tri(p); wtiles.append([[q(k) for a in v for k in a], [int(k) for k in i], f_])
+    print('ponds', kp, 'of', len(wtiles), 'waters')
     power = [[q(v) for p in C.line(e['geometry']) for v in p] for e in X if e['type'] == 'way' and e['tags'].get('power') == 'line']
     towers = [C.pt(e['lat'], e['lon']) for e in X if e['type'] == 'node' and e['tags'].get('power') == 'tower']
     cooling = []
@@ -1001,7 +1020,7 @@ def build(raw, bbox, origin, out, seed, city):
     net = [['ext', q(C.x0), q(C.z0), q(C.x1), q(C.z1)]]
     net += [['mark', *m] for m in marks] + ([['mid', *m] for m in mid] if city else []) + [['zebra', q(x), q(z), round(a, 3), q(w)] for x, z, a, w in zebra] + [['lamp', q(x), q(z), round(a, 2)] for x, z, a in lamps]
     net += [['signal', q(x), q(z), round(a, 2)] for x, z, a in signals] + [['path', *p] for p in paths] + [['deck', *d] for d in decks] + [['rbridge', *r] for r in rb] + [['rail', *r] for r in railo] + [['railpath', *r] for r in rp] + [['river', *r] for r in river]
-    net += [['bank', *b] for b in banks] + [['water', *w] for w in wtiles] + [['power', *p] for p in power] + [['pylon', q(x), q(z)] for x, z in towers] + [['cooling', *c] for c in cooling]
+    net += banks + [['water', *w] for w in wtiles] + [['power', *p] for p in power] + [['pylon', q(x), q(z)] for x, z in towers] + [['cooling', *c] for c in cooling]
     net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['oval', q(x), q(z), round(a, 3), q(l), q(r)] for x, z, a, l, r in ovals] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
     dump(pre + '-network.json', net)
     if city:

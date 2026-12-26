@@ -78,7 +78,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     float tg=1.-top; m=mix(m,cov,lod)*tg;
     // street-level shops with coloured sign boards
     float shop=0.; vec3 shp=vec3(0.);
-    if((st==0&&sd<.42)||st==4||(st==2&&sd<.7)){ if(p.y<4.3){ shop=1.; float bw=st==4?6.:4.2; vec2 q=vec2(p.x/bw,p.y/4.3), wq=fwidth(q); float i=floor(q.x), fx=fract(q.x), l2=smoothstep(.3,.9,wq.x); float sg=bx(q.y,.72,.97,wq.y)*bx(fx,.02,.98,wq.x);
+    float sf=vK_.x-float(st); if(sf>.2?false:sf>.06||(st==0&&sd<.42)||st==4||(st==2&&sd<.7)){ if(p.y<4.3){ shop=1.; float bw=st==4?6.:4.2; vec2 q=vec2(p.x/bw,p.y/4.3), wq=fwidth(q); float i=floor(q.x), fx=fract(q.x), l2=smoothstep(.3,.9,wq.x); float sg=bx(q.y,.72,.97,wq.y)*bx(fx,.02,.98,wq.x);
         float hh=h1(vec2(i,sd*13.)); vec3 sc=board(hh); base=mix(base,sc,sg*(1.-l2*.6)); gEm+=sc*sg*uNight*1.15*(1.-uLate*.6);
         m=bx(q.y,.02,.68,wq.y)*mix(bx(fx,.06,.94,wq.x),.88,l2); r=.0+.5*hh; lit=.72; rev=0.; shp=vec3(i,fx,bw); } }
     if(st==4&&p.y>4.3){ float md=fract(sd*5.3), kp=md<.7?1.:step(r,.22); m*=kp; rev*=kp; vec2 pn=vec2(p.x/1.5,p.y/1.05); base*=mix(1.,(.94+.10*h1(floor(pn)+sd))*(1.-.22*max(ln(p.x,1.5,.03),ln(p.y,1.05,.03))),1.-smoothstep(.3,.9,fwidth(pn.x)+fwidth(pn.y))); if(md>.7) base*=1.-.24*ln(p.x,2.4,.4); }      // stone or metal panels; ribbon glass, paired windows or mostly blank walls
@@ -119,6 +119,7 @@ float gGl=0., gRo=.88, gMe=0.; vec3 gEm=vec3(0.);
     vec3 pc=h1(floor(idk/3.)+sd*7.)<.45?vec3(.05,.25,.33):(h1(idk+sd)<.5?vec3(.55,.09,.05):vec3(.62,.38,.08)); base=sd>.55?mix(base,mix(base*.9,pc,ring),.72):base*mix(.78,1.08,ring); }
   else if(st==39){ gEm+=base*(.25+uNight*1.6); }
   else if(st==40){ vec2 q=vec2(p.x+p.y,p.x-p.y)/3.4,w=fwidth(q); vec2 a=abs(fract(q)-.5); float g=1.-clamp((.5-max(a.x,a.y)-.05)/max(max(w.x,w.y),1e-3)+.5,0.,1.); gGl=.8*(1.-g); base=mix(vec3(.04,.1,.13),base,g); gEm+=vec3(.5,.8,1.)*uNight*.16*(1.-g); }
+  else if(st==41&&sd>.97){ vec2 q=p*1.5+1.2*vec2(ns(p*1.1+5.),ns(p*1.1+31.)); float v=ns(q*2.2+.8*sin(q.yx*3.)); base=mix(base,vec3(.74,.76,.78),smoothstep(.50,.56,v)*(1.-smoothstep(.3,1.,fwidth(p.x)*3.)*.6)); }      // blue and white porcelain
   else if(st==41&&sd>.9){ // carved relief: folds and figures cut a hand deep, lit from above left
     vec2 q=p*2.1+1.5*vec2(ns(p*1.3+3.),ns(p*1.3+19.)), d=vec2(-.07,.10); float fw=smoothstep(.25,1.,fwidth(p.x)*4.);
     float a0=ns(q*1.5+.55*sin(q.yx*2.6)), b0=ns((q+d)*1.5+.55*sin((q+d).yx*2.6)), a1=ns(q*5.+4.), b1=ns((q+d*.4)*5.+4.);

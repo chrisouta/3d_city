@@ -75,7 +75,7 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
       return;
     }
     if (rc && st === S.shed && rc.w < 160) { m.extrude(ring, 0, h, S.shed, col, { seed, roof: null }); gable(m, rc.cx, rc.cz, rc.w, rc.d, rc.a, h, Math.min(3, Math.min(rc.w, rc.d) * .06), .5, sc == null ? pick(METAL, r2) : metal(sc), col, S.metal); return; }
-    if (rc && (st === S.village || (st === S.walkup && r2 < .45 && Math.min(rc.w, rc.d) < 17))) { m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, rc.cx, rc.cz, rc.w, rc.d, rc.a, h, Math.min(rc.w, rc.d) * .26, .6, sc == null ? pick(TILE, r2 * 2.2) : tiled(sc, r2), col, S.tile, st === S.walkup ? .6 : 0); return; }
+    if (rc && (st === S.village || (st === S.walkup && r2 < .45 && Math.min(rc.w, rc.d) < 17))) { m.extrude(ring, 0, h, st, col, { shops: b[7], seed, roof: null }); gable(m, rc.cx, rc.cz, rc.w, rc.d, rc.a, h, Math.min(rc.w, rc.d) * .26, .6, sc == null ? pick(TILE, r2 * 2.2) : tiled(sc, r2), col, S.tile, st === S.walkup ? .6 : 0); return; }
     if (st === S.plain && h < 9 && ring.length > 7) { let A = 0, L = 0; ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; A += p[0] * q[1] - q[0] * p[1]; L += Math.hypot(q[0] - p[0], q[1] - p[1]); }); if (Math.abs(A) / 2 < .034 * L * L) { const wh = lin('#d9d9d4'); m.extrude(ring, 0, h - .9, S.curtain, lin('#46565e'), { seed, holes, roof: null }); m.extrude(ring, h - .9, h, S.paint, wh, { seed, holes, parapet: .9, roofCol: lin('#a9a59b'), roof: S.stone });      // a raised walk on columns with glass under it
       ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.round(l / 6.5); for (let j = 0; j < k; j++) m.cyl(p[0] + (q[0] - p[0]) * j / k, 0, p[1] + (q[1] - p[1]) * j / k, .34, .34, h - .9, 8, S.paint, wh, { cap: false }); }); return; } }
     if (rc && st === S.tower && h > 26 && Math.min(rc.w, rc.d) > 9 && Math.min(rc.w, rc.d) < 34) {      // flats in long slabs: bays and lift houses every stair
@@ -83,7 +83,7 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
       for (let k = 0; k < n; k++) { const u = -w / 2 + (k + .5) * w / n; m.box(cx + u * c, h, cz + u * s, 5.6, 4.6, Math.min(6.4, d * .5), a, S.matte, col); }
       if (h > 80) beacons.push(cx, h + 6, cz); return;
     }
-    m.extrude(ring, 0, h, st, col, { seed, holes, parapet: h > 6 ? 1 : .25, roofCol: sc != null ? (st === S.shed ? metal(sc) : sat(sc)) : st === S.shed ? pick(METAL, r2) : pick(FLAT, r2), roof: st === S.shed ? S.metal : S.flat });
+    m.extrude(ring, 0, h, st, col, { shops: b[7], seed, holes, parapet: h > 6 ? 1 : .25, roofCol: sc != null ? (st === S.shed ? metal(sc) : sat(sc)) : st === S.shed ? pick(METAL, r2) : pick(FLAT, r2), roof: st === S.shed ? S.metal : S.flat });
     if (h > 26 && rc) {
       m.box(rc.cx, h, rc.cz, rc.w * .42, 4.4, rc.d * .5, rc.a, S.matte, col);
       if (h > 55 && (st === S.glass || st === S.office)) { m.extrude(rectRing(rc.cx, rc.cz, rc.w * .8, rc.d * .8, rc.a), h, h + 7, st, col, { seed, parapet: 1.2 }); m.tube([rc.cx, h + 7, rc.cz], [rc.cx, h + 19, rc.cz], .3, lin('#d5d8da'), S.paint, 5, .08); }
@@ -94,21 +94,21 @@ export function buildFabric(group, blds, infill, facade, facadeI = facade, facad
   infill.forEach((b, i) => {
     const [st, X, Z, W, D_, a, H, sc, wc] = b, x = X / 10, z = Z / 10, w = W / 10, d = D_ / 10, h = H / 10, m = at(x, z, sc != null ? 'a' : 'i'), flat = sc != null ? sat(sc) : pick(FLAT, hash(z + 3, x)), seed = hash(x, z), r2 = hash(z + 3, x), est = hash(Math.round(x / 260), Math.round(z / 260)), col = wc != null ? wall(wc) : pick(WALL[st], (est * .8 + seed * .2)), ring = rectRing(x, z, w, d, a);
     if (st === S.walkup) {
-      if (est < .5) { m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, x, z, w, d, a, h, d * .24, .6, sc != null ? tiled(sc, est * 2) : pick(TILE, hash(est, 2)), col, S.tile, .6); }
-      else { m.extrude(ring, 0, h, st, col, { seed, parapet: .9, roofCol: flat }); solar(at(x, z, 'd'), x, z, w - 3, d - 2, a, h, seed); }
+      if (est < .5) { m.extrude(ring, 0, h, st, col, { shops: b[9], seed, roof: null }); gable(m, x, z, w, d, a, h, d * .24, .6, sc != null ? tiled(sc, est * 2) : pick(TILE, hash(est, 2)), col, S.tile, .6); }
+      else { m.extrude(ring, 0, h, st, col, { shops: b[9], seed, parapet: .9, roofCol: flat }); solar(at(x, z, 'd'), x, z, w - 3, d - 2, a, h, seed); }
     } else if (st === S.tower) {
       const R = towerRing(x, z, w, d, a); m.extrude(R, 0, h, st, col, { seed: est, parapet: 1.3, roofCol: flat });
       const n = Math.max(1, Math.round(w / 15)), c = Math.cos(a), s = Math.sin(a); for (let k = 0; k < n; k++) { const u = -w / 2 + (k + .5) * w / n; m.box(x + u * c, h, z + u * s, 5.6, 4.6, 6.4, a, S.matte, col); if (est > .55) m.box(x + u * c, h + 4.6, z + u * s, 8, .5, 8.8, a, S.matte, lin('#8a6a55')); }
       if (h > 80) beacons.push(x, h + 6, z);
     } else if (st === S.village) {
-      m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, x, z, w, d, a, h, 1.75, .45, sc != null ? tiled(sc, seed) : pick(VTILE, est * .7 + seed * .3), col);
+      m.extrude(ring, 0, h, st, col, { shops: b[9], seed, roof: null }); gable(m, x, z, w, d, a, h, 1.75, .45, sc != null ? tiled(sc, seed) : pick(VTILE, est * .7 + seed * .3), col);
       const c = Math.cos(a), s = Math.sin(a), y = (u, v) => [x + u * c - v * s, z + u * s + v * c], D2 = at(x, z, 'd'); // courtyard wall to the south
       const p = [y(-w / 2, d / 2), y(-w / 2, d / 2 + 6), y(w / 2, d / 2 + 6), y(w / 2, d / 2)]; for (let k = 0; k < 3; k++) D2.wall(...p[k + 1], ...p[k], 0, 2.1, 0, S.matte, col);
     } else if (st === S.historic) { m.box(x, 0, z, w + .8, .35, d + .8, a, S.stone, lin('#b9b1a3')); m.extrude(ring, .35, h - .6, st, col, { seed: seed * .93, roof: null }); m.roofCN(x, z, w, d, h - .6, 2.1, { ang: a, tg: 0, over: .75, curl: .2, n: 4, m: 3 }); const c = Math.cos(a), s = Math.sin(a), y = (u, v) => [x + u * c - v * s, z + u * s + v * c], D2 = at(x, z, 'd'), e = r2 < .5 ? 1 : -1; D2.wall(...y(e * w / 2, d / 2 + 6.2), ...y(e * w / 2, d / 2), 0, 2.5, 0, S.brick, col); if (seed > .72) for (const q of [-2.2, 2.2]) D2.ball(...(p => [p[0], 2.6, p[1]])(y(q, d / 2 + .6)), .3, lin('#d8301f'), S.lantern, 6, 5, .85);
     } else if (st === S.villa) { m.extrude(ring, 0, h - 1.5, st, col, { seed, roof: null }); gable(m, x, z, w, d, a, h - 1.5, 3.2, .8, pick(TILE, est), col, S.tile, .8); }
-    else if (st === S.shed) { m.extrude(ring, 0, h, st, col, { seed, roof: null }); gable(m, x, z, w, d, a, h, Math.min(3, Math.min(w, d) * .07), .4, sc != null ? metal(sc) : pick(METAL, est * .6 + seed * .4), col, S.metal); }
+    else if (st === S.shed) { m.extrude(ring, 0, h, st, col, { shops: b[9], seed, roof: null }); gable(m, x, z, w, d, a, h, Math.min(3, Math.min(w, d) * .07), .4, sc != null ? metal(sc) : pick(METAL, est * .6 + seed * .4), col, S.metal); }
     else {
-      m.extrude(ring, 0, h, st, col, { seed, parapet: h > 6 ? 1 : .25, roofCol: flat });
+      m.extrude(ring, 0, h, st, col, { shops: b[9], seed, parapet: h > 6 ? 1 : .25, roofCol: flat });
       if (h > 24) m.box(x, h, z, w * .4, 4, d * .5, a, S.matte, col);
       if ((st === S.glass || st === S.office) && h > 30 && sc == null) m.extrude(rectRing(x, z, w + 14, d + 12, a), 0, 9.5, S.retail, pick(WALL[4], r2), { seed, parapet: .9 });
       if (h > 80) beacons.push(x, h + 5, z);

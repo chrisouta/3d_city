@@ -51,6 +51,7 @@ def main(raw, data):
             try: n = int(t.get('lanes', '0'))
             except ValueError: n = 0
             if n and h in MAJOR: w = max(6.5, n * 3.5 + 1.5)
+            if h == 'motorway' and t.get('ref') == 'G20': w = 16.8
             sw = c[2]
         else: w, sw = PATHS[h], 0
         ways.append(dict(h=h, l=l, ls=LineString(l), w=w, sw=sw, one=one, nm=t.get('name', ''), br=t.get('bridge') not in (None, 'no'), id=e['id']))
@@ -202,11 +203,31 @@ def main(raw, data):
             if l.length > 24: hedges.append(['fence', 4] + [q(v) for k in l.coords for v in k]); rails += l.length
     for r in CS['rails']:
         if math.hypot(r[1], r[2]) < 75000: hedges.append(['fence'] + r)
+    # pond edges: boulders and reeds; motorway: steel guard rails, clipped evergreens in the median
+    N_ = json.load(open(os.path.join(data, 'city-network.json')))
+    for r in N_:
+        if r[0] == 'pond': hedges.append(['fence', 7] + r[1:])
+    mw = [w for w in ways if w['h'] == 'motorway' and not w['br']]; mu = [w['ls'].buffer(w['w'] / 2, cap_style=2) for w in mw]; mt_ = STRtree(mu) if mu else None; gr = 0; done_ = set()
+    lk = STRtree([w['ls'] for w in ways if w['h'].endswith('_link')]); lkw = [w['ls'] for w in ways if w['h'].endswith('_link')]
+    for w in mw:
+        hw = w['w'] / 2
+        for side in ('left', 'right'):
+            k = w['ls'].simplify(.3).parallel_offset(hw + .55, side, join_style=2); cut = [lkw[i].buffer(6) for i in lk.query(k)]
+            for l in lines(k.difference(unary_union(cut)) if cut else k):
+                if l.length > 12: hedges.append(['fence', 8] + [q(v) for c in l.coords for v in c]); gr += l.length
+        k = w['ls'].simplify(.3).parallel_offset(hw + 1.6, 'right', join_style=2)      # z runs south, so shapely's right is the left of the traffic: the median
+        for l in lines(k):
+            if l.length < 12 or any(mu[i].intersects(l) for i in mt_.query(l)): continue
+            c_ = [(round(p.x / 2.4), round(p.y / 2.4)) for p in (l.interpolate(d) for d in range(0, int(l.length), 5))]
+            if sum(1 for a in c_ if any((a[0] + i, a[1] + j) in done_ for i in (-1, 0, 1) for j in (-1, 0, 1))) > len(c_) / 2: continue
+            done_.update(c_); hedges.append(['fence', 9] + [q(v) for c in l.coords for v in c])
+    print('guard rails', round(gr), 'm', 'pond edges', sum(1 for h in hedges if h[1] == 7))
     print('street railings', round(rails), 'm', 'avenue rails', len(CS['rails']))
 
     # ---------------------------------------------------------------- compounds: walls with railings, gates where a lane crosses, exercise corners
     small = [w for w in ways if w['h'] in ROAD_W]; st = STRtree([w['ls'] for w in small]); fence, gates = [], []
     opening = make(unary_union([w['ls'].buffer(w['w'] / 2 + w['sw'] + .6, cap_style=2, quad_segs=2) for w in veh] + [paths, rail])); otiles = tiles(opening, C.ext, 250); ot = STRtree(otiles)
+    fd = os.path.join(raw, 'drawn.json'); hand = [Polygon([(r[i], r[i + 1]) for i in range(0, len(r), 2)]).buffer(.3) for r in json.load(open(fd))] if os.path.exists(fd) else []; hdt = STRtree(hand)      # gates and houses drawn by hand interrupt the fence
     for e in A:
         t = e['tags']; res = t.get('landuse') == 'residential'; sch = t.get('amenity') in ('school', 'kindergarten', 'college', 'university', 'hospital'); ind = t.get('landuse') == 'industrial'
         if e['type'] == 'node' or not (res or sch or ind) or '村' in t.get('name', ''): continue
@@ -217,7 +238,7 @@ def main(raw, data):
             if pp.area < 3000: continue
             c = pp.centroid; far = math.hypot(c.x, c.y)
             if far < 7500:
-                ring = LineString(pp.exterior.coords).simplify(.6); near = [otiles[i] for i in ot.query(ring)] + [solid.g[i].buffer(.5) for i in solid.t.query(ring)]
+                ring = LineString(pp.exterior.coords).simplify(.6); near = [otiles[i] for i in ot.query(ring)] + [solid.g[i].buffer(.5) for i in solid.t.query(ring)] + [hand[i] for i in hdt.query(ring)]
                 left = ring.difference(unary_union(near)) if near else ring
                 for l in lines(left):
                     if l.length > 5: fence.append([0 if res else 1 if sch else 2] + [q(v) for k in l.simplify(.3).coords for v in k])

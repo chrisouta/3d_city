@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { U } from './facade.js';
 import { Mesher, S, lin } from './mesher.js';
 
-export const WATER_Y = -2.6;
+export const WATER_Y = -2.6, POND_Y = -.42;
 const PAL = ['#8f9a5a', '#a19d95', '#617b40', '#a9a299', '#5d5c59', '#baa79a', '#a08a66', '#56803f', '#a4483a', '#77716a', '#6d6e70', '#a3a29c', '#a39d93', '#3f6f86', '#8b8c8a', '#c9d3d4', '#b3a084', '#64883f'].map(c => new THREE.Color(c));
 
 // real colours of the open land, from a Sentinel-2 picture with the buildings and roads taken out (tools/land.py)
@@ -78,8 +78,8 @@ export function groundMaterial(coast, mask = false) {      // mask: write ground
   m.customProgramCacheKey = () => mask ? 'groundmask' : 'ground'; return m;
 }
 
-export function waterMaterial(coast) {
-  const m = new THREE.MeshStandardMaterial({ color: '#2c403c', roughness: .06, metalness: .0, envMapIntensity: 1.15 });
+export function waterMaterial(coast, pond) {
+  const m = new THREE.MeshStandardMaterial({ color: pond ? '#3b4a2e' : '#2c403c', roughness: .06, metalness: .0, envMapIntensity: 1.15 });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, { uCity: { value: coast ? .18 : 1 } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -163,21 +163,29 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   }
   // water
   {
-    const p = [], ix = [], nor = [];
-    if (sea) { const F = far, b = wide ? wide[3] : z0; p.push(-F, WATER_Y, -F, F, WATER_Y, -F, F, WATER_Y, b, -F, WATER_Y, b); for (let i = 0; i < 4; i++) nor.push(0, 1, 0); ix.push(0, 2, 1, 0, 3, 2); }
-    for (const [, v, idx] of wide ? [] : net.filter(r => r[0] === 'water')) {
-      const s = p.length / 3; for (let i = 0; i < v.length; i += 2) { p.push(v[i] / 10, WATER_Y, v[i + 1] / 10); nor.push(0, 1, 0); }
+   for (const pond of [0, 1]) {
+    const p = [], ix = [], nor = [], Y = pond ? POND_Y : WATER_Y;
+    if (sea && !pond) { const F = far, b = wide ? wide[3] : z0; p.push(-F, WATER_Y, -F, F, WATER_Y, -F, F, WATER_Y, b, -F, WATER_Y, b); for (let i = 0; i < 4; i++) nor.push(0, 1, 0); ix.push(0, 2, 1, 0, 3, 2); }
+    for (const [, v, idx] of wide ? [] : net.filter(r => r[0] === 'water' && (r[3] || 0) === pond)) {
+      const s = p.length / 3; for (let i = 0; i < v.length; i += 2) { p.push(v[i] / 10, Y, v[i + 1] / 10); nor.push(0, 1, 0); }
       for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [idx[i] + s, idx[i + 1] + s, idx[i + 2] + s], cr = (p[b * 3] - p[a * 3]) * (p[c * 3 + 2] - p[a * 3 + 2]) - (p[b * 3 + 2] - p[a * 3 + 2]) * (p[c * 3] - p[a * 3]); cr > 0 ? ix.push(a, c, b) : ix.push(a, b, c); }
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(ix);
-    const m = new THREE.Mesh(g, waterMaterial(!!sea)); m.receiveShadow = true; m.renderOrder = -10; group.add(m);
+    if (!ix.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(ix);
+    const m = new THREE.Mesh(g, waterMaterial(!!sea, pond)); m.receiveShadow = true; m.renderOrder = -10; group.add(m);
+   }
   }
   // embankments below ground level, balustrades above it
   const low = new Mesher(20000), up = new Mesher(20000), stone = lin('#9c968a'), marble = lin('#dcd8cf'), edge = (x, z) => x < x0 + 1 || x > x1 - 1 || z < z0 + 1 || z > z1 - 1;
   const core = (x, z) => Math.hypot(x + 700, z) < 4300;
-  const rb = net.filter(r => r[0] === 'rbridge').map(r => ({ w: r[1] / 10, major: r[2], one: r[3], P: pairs(r, 4) }));
-  const OPEN = [[-1620.2, 764.3, 13], [-1578, 709.8, 5]];      // balustrade left out where the boarded decks meet the bank
+  const rb = net.filter(r => r[0] === 'rbridge').map(r => ({ w: r[1] / 10, major: r[2], one: r[3], P: pairs(r, 4) })), plank = b => Math.hypot(b.P[0][0] + 1810.7, b.P[0][1] - 845.3) < 4;      // the boarded footbridge is drawn in js/spots.js
+  const OPEN = [[-1811, 845, 15], [-1736.5, 914, 15], [-1620.2, 764.3, 13], [-1578, 709.8, 5]];      // balustrade left out where the boarded decks meet the bank
   const nearBridge = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || rb.some(b => b.P.some((p, i) => i && segDist(x, z, b.P[i - 1], p) < b.w / 2 + 1.2));
+  // ponds: an earth and stone slope from the lawn into the water; boulders and reeds come with the street detail
+  const mud = lin('#7c7259');
+  for (const r of net) if (r[0] === 'pond') {
+    const P = pairs(r, 1); P.pop(); const n = P.length, N = P.map((p, i) => { const a = P[(i + n - 1) % n], b = P[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dz / l, -dx / l]; });
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, [ax, az] = P[i], [bx, bz] = P[j], k = 1.5, L = Math.hypot(bx - ax, bz - az); if (L < .05) continue; const c = [ax + N[i][0] * k, POND_Y - .35, az + N[i][1] * k], d = [bx + N[j][0] * k, POND_Y - .35, bz + N[j][1] * k], o = [-N[i][0] * .5, -N[i][1] * .5], o2 = [-N[j][0] * .5, -N[j][1] * .5]; low.quad([bx + o2[0], .06, bz + o2[1]], [ax + o[0], .06, az + o[1]], c, d, mud, S.rock, .4, [0, 0, L, 0, L, 2, 0, 2]); }
+  }
   for (const r of net) if (r[0] === 'bank') {
     const P = pairs(r, 1); let u = 0;
     for (let i = 0; i + 1 < P.length; i++) {
@@ -190,7 +198,7 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   // flat river bridges: fascia and piers below, railings above
   const conc = lin('#b4b0a7'), dark = lin('#8b877e'), wood = lin('#7d6a58');
   for (const b of rb) {
-    const P = b.P; let u = 0;
+    if (plank(b)) continue; const P = b.P; let u = 0;
     for (const s of [-1, 1]) for (let i = 0; i + 1 < P.length; i++) {
       const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L * s * b.w / 2, nz = (bx - ax) / L * s * b.w / 2;
       low.wall(ax + nx, az + nz, bx + nx, bz + nz, -1.25, 0, u, S.matte, conc); if (!(b.one & (s < 0 ? 10 : 4))) up.wall(ax + nx, az + nz, bx + nx, bz + nz, 0, b.major ? 1.15 : 1, u, S.rail, b.major || b.w > 4.6 ? marble : wood); u += L;
@@ -243,6 +251,9 @@ function segDist(x, z, a, b) { const dx = b[0] - a[0], dz = b[1] - a[1], t = Mat
 
 // raised carriageways: deck, parapets and piers, or solid ramp walls near the ground
 function decks(m, net) {
+  // roads below: a pier never stands on a carriageway
+  const RD = new Map(); for (const r of net) if (r[0] === 'path') for (let i = 5; i + 5 < r.length; i += 3) { if (r[i + 2] > 15 || r[i + 5] > 15) continue; const s = [r[i] / 10, r[i + 1] / 10, r[i + 3] / 10, r[i + 4] / 10, r[4] / 20]; for (let x = Math.floor((Math.min(s[0], s[2]) - 14) / 80); x <= Math.floor((Math.max(s[0], s[2]) + 14) / 80); x++) for (let z = Math.floor((Math.min(s[1], s[3]) - 14) / 80); z <= Math.floor((Math.max(s[1], s[3]) + 14) / 80); z++) { const k = x * 8192 + z; (RD.get(k) || RD.set(k, []).get(k)).push(s); } }
+  const free = (x, z) => !(RD.get(Math.floor(x / 80) * 8192 + Math.floor(z / 80)) || []).some(s => segDist(x, z, [s[0], s[1]], [s[2], s[3]]) < s[4] + 1.05);
   const asp = lin('#4a4b4d'), con = lin('#b9b6ae'), rail = lin('#c9c7c1'), under = lin('#86837c'), W = 3.6;
   for (const r of net) if (r[0] === 'deck') {
     const w = r[1] / 10, P = []; for (let i = 3; i + 2 < r.length; i += 3) P.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); if (P.length < 2) continue;
@@ -254,7 +265,7 @@ function decks(m, net) {
       m.quad(a, d, c, b, asp, S.asphalt, .5, [u, 0, u, w, u + L, w, u + L, 0]);
       const solid = Math.max(p[2], q[2]) < W, lo0 = solid ? 0 : y0 - 1.5, lo1 = solid ? 0 : y1 - 1.5;
       for (const [e, f] of [[a, b], [d, c]]) { m.quad([e[0], lo0, e[2]], [f[0], lo1, f[2]], [f[0], f[1] + .95, f[2]], [e[0], e[1] + .95, e[2]], con, S.matte); }
-      if (!solid) { m.quad([a[0], lo0, a[2]], [b[0], lo1, b[2]], [c[0], lo1, c[2]], [d[0], lo0, d[2]], under); sinceP += L; if (sinceP > 30) { sinceP = 0; const an = Math.atan2(q[1] - p[1], q[0] - p[0]); m.box(p[0], 0, p[1], 1.7, y0 - 2.6, Math.min(5, w * .4), an, S.matte, con); m.box(p[0], y0 - 2.7, p[1], 2, 1.2, w * .86, an, S.matte, con); } }
+      if (!solid) { m.quad([a[0], lo0, a[2]], [b[0], lo1, b[2]], [c[0], lo1, c[2]], [d[0], lo0, d[2]], under); const an = Math.atan2(q[1] - p[1], q[0] - p[0]); for (let e = 0; e < L; e += .5) { sinceP += Math.min(.5, L - e); if (sinceP < 30) continue; const f = e / L, x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, y = y0 + (y1 - y0) * f; if (sinceP < 84 && !free(x, z)) continue; sinceP = 0; m.box(x, 0, z, 1.7, y - 2.6, Math.min(5, w * .4), an, S.matte, con); m.box(x, y - 2.7, z, 2, 1.2, w * .86, an, S.matte, con); } }
       u += L;
     }
   }

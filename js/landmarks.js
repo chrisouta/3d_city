@@ -11,6 +11,8 @@ import { civic } from './civic.js';
 import { riverside } from './riverside.js';
 import { oldtown } from './oldtown.js';
 import { center } from './center.js';
+import { colleges } from './colleges.js';
+import { spots } from './spots.js';
 import { buildCoast } from './coast.js';
 
 const c = Object.fromEntries(Object.entries({ white: '#e9e8e3', cream: '#d8cdb8', stone: '#b9b1a3', grey: '#9b9d9c', dark: '#3b3f42', steel: '#c3c8cb', red: '#8f3226', bright: '#d8301f', gold: '#d6a93a', glaze: '#417a6b', tile: '#8b908e', brick: '#8b8a86', brickRed: '#a5553c', green: '#4d9a62', lime: '#9ac25a', yellow: '#e6bf35', orange: '#dd7a2c', blue: '#2f6fae', teal: '#35b5a5', wood: '#6b2a1c', marble: '#e2dfd7', earth: '#a89574', pink: '#d78b93', glass: '#6e8fa3', navy: '#27466b', lawn: '#4e7a37', rock: '#8f8a7d', concrete: '#b6b2a9' }).map(([k, v]) => [k, lin(v)]));
@@ -729,7 +731,7 @@ export function buildLandmarks(group, facade) {
     const px = 8108, pz = -5520; for (const [u, h] of [[-9, 7.6], [-3.4, 9.4], [3.4, 9.4], [9, 7.6]]) { m.box(px + u, 0, pz, .9, h, .9, 0, S.paint, c.red); m.box(px + u, 0, pz, 1.5, 1.6, 2.4, 0, S.stone, c.stone); } m.box(px, 7.6, pz, 7.4, 1.3, .6, 0, S.relief, c.blue); m.roofCN(px, pz, 8, 1.8, 9.6, 1.3, { tg: .5, over: .7, c: c.glaze, n: 6, m: 3 }); for (const s of [-1, 1]) { m.box(px + s * 6.2, 5.8, pz, 5.6, 1.2, .5, 0, S.relief, c.blue); m.roofCN(px + s * 6.4, pz, 6, 1.6, 7.6, 1.1, { tg: .5, over: .6, c: c.glaze, n: 6, m: 3 }); } sign('杨家埠民间艺术大观园', px, 8.3, pz + .45, .75, 0, '#f0c64a', { flat: true });
   }, { cap: 30000 });
 
-  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign });
+  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign });
 
   // ---------------------------------------------------------------- text signs
   paintSigns(group, signs);

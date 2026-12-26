@@ -63,7 +63,7 @@ class Wall {                          // u metres along, y up, d outwards
   }
   sign(q, u0, u1, y0, y1, d, uv, col) { q.add(this.at(u1, y0, d), this.at(u0, y0, d), this.at(u0, y1, d), this.at(u1, y1, d), uv, col); }
 }
-const walls = ring => { const o = []; let u = 0; for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-4) continue; o.push(new Wall(p, q, u)); u += L; } return o; };
+const walls = ring => { const o = []; let u = 0; for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-4) continue; const w = new Wall(p, q, u); w.i = i; o.push(w); u += L; } return o; };
 
 function shopsOn(w, m, q, bw, seed, bg, r) {       // same bays as the painted shopfronts in facade.js
   const a = Math.ceil(w.u0 / bw), b = Math.floor((w.u0 + w.L) / bw);
@@ -88,13 +88,14 @@ function dress(m, q, b, mapped, bg) {
   const Ws = walls(ring), rr = (i, j = 0) => hash(seed * 97 + i, j + r2 * 13), long = Math.max(...Ws.map(w => w.L));
   if (h < 2.6) return;
   const shopfront = (st === S.walkup && sd < .42) || st === S.retail || (st === S.office && sd < .7);
-  if (shopfront) for (const w of Ws) if (w.L > 4.5) shopsOn(w, m, q, st === S.retail ? 6 : 4.2, sd, bg, r2);
+  const mk = mapped ? b[7] : b[9], sf = w => mk == null ? shopfront : w.i < 30 && !!(mk >> w.i & 1);      // walls facing a street, tools/build_fronts.py
+  for (const w of Ws) if (w.L > 4.5 && sf(w)) shopsOn(w, m, q, st === S.retail ? 6 : 4.2, sd, bg, r2);
   if (st === S.walkup) {
-    const fl = 2.9, bay = 3.55, n = Math.floor((h - .6) / fl), base = shopfront ? 2 : 1;
+    const fl = 2.9, bay = 3.55, n = Math.floor((h - .6) / fl);
     for (const w of Ws) {
-      if (w.L < 9) continue; const south = w.nz > .5, a = Math.ceil(w.u0 / bay), e = Math.floor((w.u0 + w.L) / bay);
+      if (w.L < 9) continue; const base = sf(w) ? 2 : 1, south = w.nz > .5, a = Math.ceil(w.u0 / bay), e = Math.floor((w.u0 + w.L) / bay);
       if (south) { const per = est < .4 ? 2 : 3; for (let i = a; i < e; i++) { if ((i - a) % per !== (est < .7 ? 0 : 1)) continue; const u = i * bay - w.u0; w.box(m, u + .12, u + bay - .12, (base - 1) * fl + .3 + (base > 1 ? 1.7 : 0), n * fl, 0, 1.25, C.cream, S.balcony, { seed: est * .5, H: fl, sides: 2, cs: C.conc, v0: base > 1 ? 1.95 : .25 }); } }
-      for (let i = a; i < e; i++) for (let f = base; f < n; f++) { const k = rr(i, f); if (k > .4) continue; const u = i * bay - w.u0; if (south && (i - a) % (est < .4 ? 2 : 3) === (est < .7 ? 0 : 1)) continue; if (k < .3) acUnit(m, w, u + bay * .84 - .25, f * fl + .12, k); else w.box(m, u + bay * .14, u + bay * .86, f * fl + .62, f * fl + 2.42, .02, .42, C.steel, S.rail, { top: 0 }); }
+      for (let i = a; i < e; i++) for (let f = base > 1 ? 2 : 0; f < n; f++) { const k = rr(i, f); if (k > (f ? .4 : .72)) continue; const u = i * bay - w.u0; if (south && (i - a) % (est < .4 ? 2 : 3) === (est < .7 ? 0 : 1)) continue; if (f && k < .3) acUnit(m, w, u + bay * .84 - .25, f * fl + .12, k); else w.box(m, u + bay * .14, u + bay * .86, f * fl + .62, f * fl + 2.42, .02, .42, C.steel, S.rail, { top: 0 }); }
       for (let u = 6 + r2 * 4; u < w.L; u += 15.5) w.box(m, u, u + .12, 0, h, .02, .14, C.steel, S.matte, { top: 0, bot: 0 });
       if (w.nz < -.5 || (!south && w.L > 30)) for (let u = 7.75; u < w.L - 3; u += 15.5) { w.box(m, u - 1.5, u + 1.5, 2.55, 2.75, 0, 1.5, C.conc); w.box(m, u - .85, u + .85, .1, 2.3, .02, .1, C.green, S.shutter); w.box(m, u - 1.6, u + 1.6, 0, .14, 0, 1.6, C.conc, S.stone); for (let f = 1; f < n; f++) w.box(m, u - .8, u + .8, f * fl - .6, f * fl + .7, .02, .12, C.glass, S.gloss, { sides: 0, top: 0, bot: 0, seed: .2 }); }
     }
@@ -107,7 +108,7 @@ function dress(m, q, b, mapped, bg) {
     if (rc) { const c = Math.cos(rc.a), s = Math.sin(rc.a), k = Math.max(1, Math.round(rc.w / 15)); for (let i = 0; i < k; i++) { const u = -rc.w / 2 + (i + .5) * rc.w / k, w = new Wall([rc.cx + u * c + rc.d / 2 * s, rc.cz + u * s - rc.d / 2 * c], [rc.cx + (u + 1) * c + rc.d / 2 * s, rc.cz + (u + 1) * s - rc.d / 2 * c], 0); w.box(m, -2.4, 2.4, 3.1, 3.45, 0, 3, C.conc); w.box(m, -1.3, 1.3, .1, 2.7, .02, .12, C.glass, S.gloss, { seed: .1 }); for (const e of [-2.1, 2.1]) w.box(m, e - .15, e + .15, 0, 3.1, 2.4, 2.7, C.conc); } }
   } else if (st === S.office || st === S.glass) {
     const bay = st === S.office ? 3.1 : 1.55, step = st === S.office ? 1 : 2, fins = r2 < .55, dep = st === S.office ? .32 : .22; let main = Ws[0]; for (const w of Ws) if (w.L * (w.nz > 0 ? 1.2 : 1) > main.L * (main.nz > 0 ? 1.2 : 1)) main = w;
-    for (const w of Ws) { if (w.L < 5) continue; const a = Math.ceil(w.u0 / bay), e = Math.floor((w.u0 + w.L) / bay); if (fins) for (let i = a; i <= e; i += step) { const u = i * bay - w.u0; if (u < .1 || u > w.L - .1) continue; w.box(m, u - .09, u + .09, shopfront ? 4.4 : .2, h + .4, 0, dep, C.steel, S.paint, { bot: 0 }); } else for (let y = (shopfront ? 7.2 : 3.6); y < h; y += st === S.office ? 7.2 : 11.4) w.box(m, 0, w.L, y - .12, y + .12, 0, .3, C.steel, S.paint); }
+    for (const w of Ws) { if (w.L < 5) continue; const a = Math.ceil(w.u0 / bay), e = Math.floor((w.u0 + w.L) / bay); if (fins) for (let i = a; i <= e; i += step) { const u = i * bay - w.u0; if (u < .1 || u > w.L - .1) continue; w.box(m, u - .09, u + .09, sf(w) ? 4.4 : .2, h + .4, 0, dep, C.steel, S.paint, { bot: 0 }); } else for (let y = (sf(w) ? 7.2 : 3.6); y < h; y += st === S.office ? 7.2 : 11.4) w.box(m, 0, w.L, y - .12, y + .12, 0, .3, C.steel, S.paint); }
     const u = main.L / 2, g = Math.min(5, main.L * .2); main.box(m, u - g, u + g, 4.4, 4.9, 0, 4.2, C.steel, S.paint); for (const e of [-g + .4, g - .4]) main.box(m, u + e - .2, u + e + .2, 0, 4.4, 3.5, 3.9, C.steel, S.paint); main.box(m, u - 2.2, u + 2.2, .05, 3.3, .26, .5, C.glass, S.gloss, { seed: .1 }); main.box(m, u - g, u + g, 0, .3, 0, 5, C.conc, S.stone);
     if (rr(1) < .5) for (const e of [-3, 0, 3]) { const p = main.at(u + e, 0, 11); m.tube(p, [p[0], 11, p[2]], .07, C.steel, S.paint, 5, .04); m.quad([p[0], 10.7, p[2]], [p[0] + 2.1, 10.5, p[2] + .3], [p[0] + 2.1, 9.2, p[2] + .3], [p[0], 9.4, p[2]], e ? C.blue : C.red, S.paint); }
   } else if (st === S.retail) {
@@ -178,12 +179,18 @@ function gantry(m, q, x, z, a, text, i, j) {        // overhead direction board:
 
 const HEDGE = ['#3a5427', '#435e2b', '#50652f'].map(lin), FC = [lin('#c9b392'), lin('#d8d2c4'), lin('#b8b4aa')];
 const RAILW = lin('#e6e8e6'), RAILG = lin('#2f8f5a');
+const ROCK = [lin('#a39c8c'), lin('#8b8577'), lin('#b8b1a1')], REED = [lin('#6f8a3c'), lin('#a8935a')], RAILS = lin('#aeb4b6');
 function fence(m, f) {                              // plinth, piers and railings round a compound
   const [k, ax, az, bx, bz, u0] = f, w = new Wall([ax, az], [bx, bz], u0), c = FC[k]; if (k === 4) {   // street railing: white frame, white and green bars, a weighted foot every three metres
     const n = Math.max(1, Math.round(w.L / 3)); for (const [d, col, o] of [[0, RAILW, 0], [.03, RAILG, .5]]) m.quad(w.at(w.L, .16, d), w.at(0, .16, d), w.at(0, 1.02, d), w.at(w.L, 1.02, d), col, S.rail, .5, [o, 0, w.L + o, 0, w.L + o, .95, o, .95]); for (const y of [.14, .98]) w.box(m, 0, w.L, y, y + .06, -.03, .03, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .05, u + .05, 0, 1.16, -.05, .05, RAILW, S.paint); w.box(m, u - .13, u + .13, 0, .1, -.24, .24, C.conc, S.matte); } return; }
   if (k === 5 || k === 6) {      // between main and side road: white balusters under a rounded rail; down the middle of a trunk road: two bars on low posts
     const n = Math.max(1, Math.round(w.L / (k === 5 ? 3 : 2.5))), h = k === 5 ? 1.05 : .72; if (k === 5) m.quad(w.at(w.L, .2, 0), w.at(0, .2, 0), w.at(0, .98, 0), w.at(w.L, .98, 0), RAILW, S.rail, .5, [0, .15, w.L, .15, w.L, .84, 0, .84]);
     for (const y of k === 5 ? [.16, .98] : [.36, .64]) w.box(m, 0, w.L, y, y + .07, -.035, .035, RAILW, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .055, u + .055, 0, h + .06, -.055, .055, RAILW, S.paint); if (k === 5) w.box(m, u - .14, u + .14, 0, .1, -.2, .2, C.conc, S.matte); } return; }
+  if (k === 7) {      // pond edge: boulders half in the water, a tuft of reeds here and there
+    for (let u = .4; u < w.L; u += .9 + 1.3 * hash(ax + u, bz)) { const a = hash(u + ax, az), b = hash(bx, u + bz), r2 = .28 + .5 * a * a, p = w.at(u, -.12, .25 + .7 * b); if (a > .2) m.ball(p[0], p[1] + .02, p[2], r2, ROCK[Math.floor(b * 3)], S.rock, 6, 5, .62); if (b > .86) for (let i = 0; i < 7; i++) { const g = w.at(u + (i - 3) * .16, -.45, 1.3 + .5 * hash(i, u)), h = 1 + .8 * hash(u, i), t = (hash(i, 3 + u) - .5) * .5; m.tube(g, [g[0] + t, g[1] + h + .3, g[2] + t], .022, i % 3 ? REED[0] : REED[1], S.matte, 3, .008); } }
+    return; }
+  if (k === 8) { const n = Math.max(1, Math.round(w.L / 4)); for (const d of [-.05, .05]) for (const y of [.52, .68]) w.box(m, 0, w.L, y, y + .1, d - .025, d + .025, RAILS, S.paint); w.box(m, 0, w.L, .6, .7, -.02, .02, RAILS, S.paint); for (let i = 0; i <= n; i++) { const u = i * w.L / n; w.box(m, u - .06, u + .06, 0, .74, -.03, .03, RAILS, S.paint); } return; }      // steel guard rail
+  if (k === 9) { for (let u = 1; u < w.L; u += 2.1) { const p = w.at(u, 0, 0), h = 1.35 + .4 * hash(u, ax); m.cyl(p[0], 0, p[2], .5, .12, h, 6, S.hedge, HEDGE[Math.floor(hash(u, bz) * 3)]); } return; }      // evergreens against the glare
   if (k === 3) { w.box(m, -.1, w.L + .1, 0, .72, -.42, .42, HEDGE[Math.floor(hash(ax, bz) * 3)], S.hedge, { cs: HEDGE[1], ss: S.hedge, bot: 0 }); return; } if (k === 2) { w.box(m, 0, w.L, 0, 2.2, -.12, .12, c, S.matte); w.box(m, 0, w.L, 2.2, 2.32, -.18, .18, C.tile, S.matte); return; }
   w.box(m, 0, w.L, 0, .5, -.12, .12, c, k ? S.matte : S.brick, { bot: 0 }); m.quad(w.at(w.L, .5, 0), w.at(0, .5, 0), w.at(0, 1.95, 0), w.at(w.L, 1.95, 0), C.dark, S.rail, .5, [0, -.5, w.L, -.5, w.L, .95, 0, .95]); for (let u = 0; u < w.L; u += 6) { w.box(m, u, u + .42, 0, 2.15, -.21, .21, c, k ? S.matte : S.brick, { bot: 0 }); w.box(m, u - .06, u + .48, 2.15, 2.27, -.27, .27, C.conc, S.matte, { bot: 0 }); }
 }
