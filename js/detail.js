@@ -94,7 +94,7 @@ function dress(m, q, b, mapped, bg) {
     const fl = 2.9, bay = 3.55, n = Math.floor((h - .6) / fl);
     for (const w of Ws) {
       if (w.L < 9) continue; const base = sf(w) ? 2 : 1, south = w.nz > .5, a = Math.ceil(w.u0 / bay), e = Math.floor((w.u0 + w.L) / bay);
-      if (south) { const per = est < .4 ? 2 : 3; for (let i = a; i < e; i++) { if ((i - a) % per !== (est < .7 ? 0 : 1)) continue; const u = i * bay - w.u0; w.box(m, u + .12, u + bay - .12, (base - 1) * fl + .3 + (base > 1 ? 1.7 : 0), n * fl, 0, 1.25, C.cream, S.balcony, { seed: est * .5, H: fl, sides: 2, cs: C.conc, v0: base > 1 ? 1.95 : .25 }); } }
+      if (south) { const per = est < .4 ? 2 : 3; for (let i = a; i < e; i++) { if ((i - a) % per !== (est < .7 ? 0 : 1)) continue; const u = i * bay - w.u0; w.box(m, u + .12, u + bay - .12, (base - 1) * fl + .3 + (base > 1 ? 1.7 : 0), n * fl, 0, 1.25, C.cream, S.balcony, { seed: .02 + .46 * hash(i + 5, seed * 61), H: fl, sides: 2, cs: C.conc, v0: base > 1 ? 1.95 : .25 }); } }
       for (let i = a; i < e; i++) for (let f = base > 1 ? 2 : 0; f < n; f++) { const k = rr(i, f); if (k > (f ? .4 : .72)) continue; const u = i * bay - w.u0; if (south && (i - a) % (est < .4 ? 2 : 3) === (est < .7 ? 0 : 1)) continue; if (f && k < .3) acUnit(m, w, u + bay * .84 - .25, f * fl + .12, k); else w.box(m, u + bay * .14, u + bay * .86, f * fl + .62, f * fl + 2.42, .02, .42, C.steel, S.rail, { top: 0 }); }
       for (let u = 6 + r2 * 4; u < w.L; u += 15.5) w.box(m, u, u + .12, 0, h, .02, .14, C.steel, S.matte, { top: 0, bot: 0 });
       if (w.nz < -.5 || (!south && w.L > 30)) for (let u = 7.75; u < w.L - 3; u += 15.5) { w.box(m, u - 1.5, u + 1.5, 2.55, 2.75, 0, 1.5, C.conc); w.box(m, u - .85, u + .85, .1, 2.3, .02, .1, C.green, S.shutter); w.box(m, u - 1.6, u + 1.6, 0, .14, 0, 1.6, C.conc, S.stone); for (let f = 1; f < n; f++) w.box(m, u - .8, u + .8, f * fl - .6, f * fl + .7, .02, .12, C.glass, S.gloss, { sides: 0, top: 0, bot: 0, seed: .2 }); }
@@ -102,7 +102,7 @@ function dress(m, q, b, mapped, bg) {
   } else if (st === S.tower) {
     const fl = 2.95, n = Math.floor((h - .8) / fl);
     for (const w of Ws) {
-      if (w.L > 3.2 && w.nz > .55) w.box(m, .15, w.L - .15, fl * .1, n * fl, 0, 1.15, C.cream, S.balcony, { seed: est > .5 ? .8 : .3, H: fl, sides: 2, cs: C.conc, v0: fl * .1 });
+      if (w.L > 3.2 && w.nz > .55) w.box(m, .15, w.L - .15, fl * .1, n * fl, 0, 1.15, C.cream, S.balcony, { seed: (est > .5 ? .54 : .04) + .42 * hash(w.i + 5, seed * 61), H: fl, sides: 2, cs: C.conc, v0: fl * .1 });
       else if (w.L > 3.2 && w.nz < -.5) { for (let f = 1; f < n; f++) if (rr(f, w.u0) < .4) acUnit(m, w, w.L * .5 - .4 + rr(f, 3) * .5, f * fl + .1); w.box(m, w.L * .5 - .12, w.L * .5, 0, h, .02, .14, C.steel, S.matte, { top: 0, bot: 0 }); }
     }
     if (rc) { const c = Math.cos(rc.a), s = Math.sin(rc.a), k = Math.max(1, Math.round(rc.w / 15)); for (let i = 0; i < k; i++) { const u = -rc.w / 2 + (i + .5) * rc.w / k, w = new Wall([rc.cx + u * c + rc.d / 2 * s, rc.cz + u * s - rc.d / 2 * c], [rc.cx + (u + 1) * c + rc.d / 2 * s, rc.cz + (u + 1) * s - rc.d / 2 * c], 0); w.box(m, -2.4, 2.4, 3.1, 3.45, 0, 3, C.conc); w.box(m, -1.3, 1.3, .1, 2.7, .02, .12, C.glass, S.gloss, { seed: .1 }); for (const e of [-2.1, 2.1]) w.box(m, e - .15, e + .15, 0, 3.1, 2.4, 2.7, C.conc); } }
