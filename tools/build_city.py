@@ -8,14 +8,14 @@ generated from a fixed seed and flagged so the page can tell the two apart.
 """
 import json, math, os, sys, random, heapq, collections
 import numpy as np
-import shapely
+import shapely, shapely.ops
 from shapely.geometry import Polygon, LineString, Point, box, MultiPolygon, MultiLineString
 from shapely.ops import unary_union, polygonize, linemerge
 from shapely.strtree import STRtree
 from shapely.prepared import prep
 from shapely import affinity
 import mapbox_earcut as earcut
-import atlas
+import atlas, crossings
 
 TILE = 1000
 
@@ -57,6 +57,8 @@ DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 440
          (852, -741, 44, 30, 0), (937.5, -680, 50, 24, 0), (1003, -690, 34, 40, .1), (1023, -848, 52, 22, 0), (973, -627, 18, 16, 0), (983, -776, 12, 12, 0),      # Vocational College and the newspaper
          (2106, -463, 42, 32, -.4), (2090, -506, 30, 12, 0), (2110, -335, 40, 18, 0), (2064, -335.5, 44, 16, 0),      # College of Information Technology
          (-2464, -1088, 32, 25, 0), (-2536, -1088, 30, 26, 0), (-2527, -1074.5, 18, 9, 0), (-1036, 162, 20, 11, 0), (-1066, 284, 10, 10, 0), (-968, 258, 7, 7, .4),      # north wall, Dongyuan Park
+         (-2791.7, 971.2, 172, 38, .435), (-2759.5, 901.8, 180, 116, .435), (-2828, 1001, 15, 5, -.47), (-2798.4, 1014.8, 15, 5, 1.34), (-2800.6, 1063.9, 34, 10, .495), (-2820, 1071, 4, 4, 0), (-2035, -26, 28, 27, .903), (-2566, -242, 32, 14, .01), (-2283, -336, 22, 36, .03), (-2279.5, -357.5, 18, 8, .5), (-2243, -262, 16, 7, .04), (-2412, -413.5, 13, 20, .06), (-2216.5, -314.5, 12, 6, 0),
+         (163.5, 55.7, 56, 17, .04), (164, 121.5, 42, 9, .03), (101.5, 190, 32, 9, 0), (165, 194, 94, 24, .05), (378, 4497.5, 62, 16, -.02), (379, 4530.5, 48, 5, -.02), (4854, -1479, 14, 5, 1.6),      # js/town.js
          (104.3, 633.2, 34.5, 7, .264), (109.6, 621.7, 38, 7.6, .433), (103.6, 644.6, 42, 12.4, .22), (133.5, 640.5, 8, 8, 0), (173.5, 659.3, 20, 20, 0), (191.5, 653, 2, 8.4, -.35), (148, 627, 3, 2, 0),      # Ledaoyuan: js/camp.js
          (3304, 751, 44, 10, -.26), (3307.5, 765, 28, 28, -.26), (3298, 730, 13, 46, -.26), (3168, 471, 66, 28, .04), (3167, 543.5, 64, 26, 0), (3167, 624, 64, 26, 0), (3795, -657, 52, 30, 0), (3853, -621.5, 20, 4, 0),      # animal science college and the towers behind it, Beihai School: js/spots.js
          (5418, -1140, 14, 10, 0), (5423, -1133, 8, 5, 0), (5439, -1134, 13, 3, 0), (5431, -1134, 16, 20, 0), (5370, -1165, 40, 23, 0), (-2105.5, 1015.5, 19, 9, 1.27), (-1731.5, 918.2, 6, 6, .75),      # Zhiyuan school, waterfall in the People's Park
@@ -68,7 +70,7 @@ DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 440
          (-1665.8, 865.0, 68, 7, -0.44), (-1594.4, 818.5, 44, 5, -0.913), (-1615.5, 768.1, 30, 16, -0.913), (-1559.9, 701.1, 34, 15, -0.913), (-1536.9, 713.8, 8, 8, 0), (-1528.1, 687.7, 14, 8, -0.613), (-1511, 455, 6, 6, 0),
          (-122, -655, 19, 17, -.08), (-111, -616, 5, 3, 0), (-137.6, -742, 45, 28, -.088), (-165.5, -652.5, 7, 8, 0), (-86, -762, 7, 8, 0), (-164.5, -632, 30, 10, -.055), (-156, -607, 19, 9, -.5), (-181, -762, 13, 24, -.08), (-86, -600.5, 13, 3, -.08),
          (-1531.8, -1267.2, 39, 5, -1.214), (-1518, -1283, 16, 5, .343), (-1525.6, -1286.3, 8, 8, .35), (-1667, -1302, 26, 36, 0), (-1670, -1273, 9, 9, 0)]      # old town;      # river garden;      # coach station with the shadow traced beside it, maternity hospital
-SKIP = {486388578, 1064554563, 1064554564, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
+SKIP = {486388578, 1246932356, 942261422, 942261423, 1246932358, 1064554563, 1064554564, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
         998772727, 998772731, 807295589, 803044635, 342316535, 554924841, 1237990856, 801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
         427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
@@ -311,6 +313,7 @@ def build(raw, bbox, origin, out, seed, city):
             w['river'] = False
             z = 7.0 * min(lay, 2)
             for p in w['l']: H[key(p)] = max(H.get(key(p), 0), z)
+    foot_br = crossings.footbridges(R, C.line) if city else []; print('footbridges over streets', len(foot_br))
     # ramps: spread height along connected roads at 4 percent
     adj = collections.defaultdict(list)
     for w in veh:
@@ -713,7 +716,7 @@ def build(raw, bbox, origin, out, seed, city):
         print('newer blocks seen in 2026', cnt, 'area', round(fresh.area / 1e6, 2), 'km2')
 
     # ---------------------------------------------------------------- vegetation
-    solid = [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
+    solid = [g_.buffer(1) for b in foot_br for g_ in crossings.footprint(b)] + [b.buffer(1.8) for b in bpolys] + [b.buffer(1.5) for b in taken]
     open_pav = box(2690, 215, 2840, 432).union(Point(-1455, 222).buffer(72)).union(box(-1790, -100, -1712, -40)) if city else Polygon()
     stree2 = STRtree(solid); hard = make(unary_union([open_pav, box(-2316, -818, -2230, -738) if city else Polygon(), asphalt, raised_u.buffer(2), railbed.buffer(2), water.buffer(1), pav, pitchU, trackU, plazaU]))
     hparts = []
@@ -794,7 +797,7 @@ def build(raw, bbox, origin, out, seed, city):
                     x, z = a.x + nx * o_ + rng.uniform(-.7, .7), a.y + nz * o_ + rng.uniform(-.7, .7)
                     if green_g.at(x, z) > .2 and C.ext.contains(Point(x, z)) and free(x, z) and not len(crown_t.query(Point(x, z).buffer(2.2))): trees.append((x, z, 1 + 10 * int(rng.uniform(6, 10))))
     for e in X:
-        if e['type'] == 'node' and e['tags'].get('natural') == 'tree': trees.append((*C.pt(e['lat'], e['lon']), 0))
+        if e['type'] == 'node' and e['tags'].get('natural') == 'tree': trees.append((*C.pt(e['lat'], e['lon']), 140 if e['id'] == 8170704755 else 0)); trees += [(C.pt(e['lat'], e['lon'])[0] + dx, C.pt(e['lat'], e['lon'])[1] + dz, h_) for dx, dz, h_ in ((2.1, 1.2, 120), (-1.7, -1.9, 120), (-.4, 2.6, 110))] if e['id'] == 8170704755 else []      # the old tree at the Bohai Road crossing
     if not clear.is_empty: cp = prep(clear); trees = [t for t in trees if not cp.contains(Point(t[0], t[1]))]
     print('trees park', np_, 'yards', nr - np_, 'street', len(trees) - nr)
 
@@ -863,14 +866,14 @@ def build(raw, bbox, origin, out, seed, city):
     xs = [Point(npos[k][0]).buffer(npos[k][1] * .75 + 7, quad_segs=4) for k, s in nodes.items() if len(s) > 1 and H.get(k, 0) < .3]
     junc = make(unary_union(xs).buffer(12, quad_segs=3).buffer(-12, quad_segs=3)) if xs else Polygon()
     jparts = polys(junc); jt = STRtree(jparts) if jparts else None
-    marks, zebra, lamps, signals = [], [], [], []
+    marks, zebra, lamps, signals = [], [], [], []; mark_w = []
     for w, l in maj:
         if len(l) < 2: continue
         ls = LineString([(p[0], p[1]) for p in l]).simplify(.2); near = [jparts[i] for i in jt.query(ls)] if jt else []
         cut = ls.difference(unary_union(near)) if near else ls
         n = max(1, round((w['w'] - 1.5) / 3.6)) if w['one'] else max(2, 2 * round(w['w'] / 7.4))
         for s in lines(cut):
-            if s.length > 14: marks.append([q(w['w']), n, int(w['one']) + 2 * w.get('cs', 0) % 16] + [q(v) for c in s.coords for v in c])
+            if s.length > 14: mark_w.append((w, max(p[2] for p in l))); marks.append([q(w['w']), n, int(w['one']) + 2 * w.get('cs', 0) % 16] + [q(v) for c in s.coords for v in c])
         if w['h'].endswith('_link') or w['h'] == 'motorway': continue
         for j in near:
             hit = ls.intersection(j.exterior)
@@ -899,6 +902,25 @@ def build(raw, bbox, origin, out, seed, city):
             for k, h in zip(SK, hit): cnt_[k].append(h)
             for (i, bit), v in cnt_.items():
                 if np.mean(v) > .55: marks[i][2] |= bit
+    if city:                       # where a slip road or a side road runs into the main carriageway its own lines stop
+        rank = lambda w: (w['h'].endswith('_link'), w['t'].get('name', '').endswith('辅路'), -w['w']); big = [(LineString([(p[0], p[1]) for p in l]), w) for w, l in maj if len(l) > 1 and max(p[2] for p in l) < .6]; bt_ = STRtree([b[0] for b in big]); kept = []; cut_ = 0
+        for m, (w, hm) in zip(marks, mark_w):
+            L_ = LineString([(m[j] / 10, m[j + 1] / 10) for j in range(3, len(m), 2)]); near_ = [] if hm > .6 else [big[i] for i in bt_.query(L_.buffer(w['w'] / 2)) if big[i][1] is not w and rank(big[i][1]) < rank(w)]
+            if not near_ or not (w['h'].endswith('_link') or w['t'].get('name', '').endswith('辅路')): kept.append(m); continue
+            n_ = max(1, int(L_.length / 4)); Q_ = np.array([L_.interpolate(k / n_, True).coords[0] for k in range(n_ + 1)]); M_ = (Q_[1:] + Q_[:-1]) / 2; T_ = Q_[1:] - Q_[:-1]; T_ = T_ / np.maximum(1e-6, np.hypot(T_[:, 0], T_[:, 1]))[:, None]; N_ = np.stack([-T_[:, 1], T_[:, 0]], 1); e_ = w['w'] / 2 - .45
+            f_ = np.zeros(n_, int)
+            for b, o in near_:
+                ins = lambda P_, k: shapely.distance(b, shapely.points(P_)) < o['w'] / 2 + k
+                f_ |= np.where(ins(M_, .8), 64, 0) | np.where(ins(M_ + N_ * e_, .35), 16 | 4, 0) | np.where(ins(M_ - N_ * e_, .35), 32 | 8, 0)
+            if not f_.any(): kept.append(m); continue
+            cut_ += 1; k = 0
+            while k < n_:
+                j = k
+                while j < n_ and f_[j] == f_[k]: j += 1
+                if not f_[k] & 64 and (j - k) * L_.length / n_ > 7:
+                    s = shapely.ops.substring(L_, k / n_, j / n_, normalized=True); kept.append([m[0], m[1], m[2] | int(f_[k])] + [q(v) for c in s.coords for v in c])
+                k = j
+        print('lines of side roads cut at the main road', cut_, len(marks), len(kept)); marks = kept
     if city:                       # what build_street.py needs to know about the cross-sections
         gap_ = unary_union([make(junc.buffer(1.5)) if not junc.is_empty else junc] + [Point(z_[0], z_[1]).buffer(max(4.2, z_[3] / 2 + 3), quad_segs=2) for z_ in zebra]); shapely.prepare(gap_); R_ = []; mid = []      # rails stop at junctions and crossings
         for kd_, w, M in mrails:
@@ -1026,7 +1048,7 @@ def build(raw, bbox, origin, out, seed, city):
     dump(pre + '-trees.json', [[a, b] + [v for x, z, k in L for v in (round(x - a * 500), round(z - b * 500), k)] for (a, b), L in sorted(tt.items())])
     net = [['ext', q(C.x0), q(C.z0), q(C.x1), q(C.z1)]]
     net += [['mark', *m] for m in marks] + ([['mid', *m] for m in mid] if city else []) + [['zebra', q(x), q(z), round(a, 3), q(w)] for x, z, a, w in zebra] + [['lamp', q(x), q(z), round(a, 2)] for x, z, a in lamps]
-    net += [['signal', q(x), q(z), round(a, 2)] for x, z, a in signals] + [['path', *p] for p in paths] + [['deck', *d] for d in decks] + [['rbridge', *r] for r in rb] + [['rail', *r] for r in railo] + [['railpath', *r] for r in rp] + [['river', *r] for r in river]
+    net += [['signal', q(x), q(z), round(a, 2)] for x, z, a in signals] + [['path', *p] for p in paths] + [['deck', *d] for d in decks] + [['rbridge', *r] for r in rb] + [['fbridge', b['name'], [q(v) for p in b['l'] for v in p], [q(s) for s in b['piers']], [[q(v) for p in s for v in p] for s in b['stairs']]] for b in foot_br] + [['rail', *r] for r in railo] + [['railpath', *r] for r in rp] + [['river', *r] for r in river]
     net += banks + [['water', *w] for w in wtiles] + [['power', *p] for p in power] + [['pylon', q(x), q(z)] for x, z in towers] + [['cooling', *c] for c in cooling]
     net += [['greenhouse', q(x), q(z)] for x, z in green] + [['pitch', *p] for p in pit] + [['oval', q(x), q(z), round(a, 3), q(l), q(r)] for x, z, a, l, r in ovals] + [['crane', q(x), q(z), q(h), round(a, 2)] for x, z, h, a in cranes] + cars
     dump(pre + '-network.json', net)

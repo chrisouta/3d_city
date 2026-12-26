@@ -13,6 +13,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from shapely.prepared import prep
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import crossings
 from build_city import City, ROAD_W, PATHS, MAJOR, make, polys, lines, h01, q, obb
 
 KINDS = ['bin', 'bench', 'bikes', 'scooters', 'cabinet', 'hydrant', 'planter', 'light', 'kiosk', 'cart', 'post', 'bollards', 'charger', 'gym', 'play', 'shelter', 'street', 'gantry']
@@ -73,7 +74,7 @@ def main(raw, data):
         c, s = math.cos(a), math.sin(a); W, D = w / 20, d / 20; P = Polygon([(x / 10 + u * W * c - v * D * s, z / 10 + u * W * s + v * D * c) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); blds.append(P); slabs.append((st, x / 10, z / 10, w / 10, d / 10, a, P))
     water = make(unary_union([p for p in (C.poly(e) for e in A if e['tags'].get('natural') == 'water') if p is not None]))
     rail = make(unary_union([LineString(C.line(e['geometry'])).buffer(5) for e in R if e['tags'].get('railway') in ('rail', 'disused') and len(e['geometry']) > 1]))
-    road_t, solid = Bins(tiles(asphalt, C.ext)), Bins(blds + PRECINCT + tiles(water, C.ext) + tiles(rail, C.ext)); print('indexes')
+    road_t, solid = Bins(tiles(asphalt, C.ext)), Bins(blds + PRECINCT + ([Polygon([(r[i], r[i + 1]) for i in range(0, len(r), 2)]) for r in json.load(open(os.path.join(raw, "drawn.json")))] if os.path.exists(os.path.join(raw, "drawn.json")) else []) + [g for b in crossings.footbridges(R, C.line) for g in crossings.footprint(b)] + tiles(water, C.ext) + tiles(rail, C.ext)); print('indexes')
     core = lambda x, z, r: math.hypot(x, z) < r
 
     names, ids = [], {}
@@ -254,7 +255,7 @@ def main(raw, data):
                     if w['h'] not in ('service', 'residential', 'unclassified', 'living_street') or ng > 3: continue
                     x = w['ls'].intersection(ring)
                     for pt in ([x] if x.geom_type == 'Point' else getattr(x, 'geoms', [])):
-                        if pt.geom_type != 'Point' or solid.hit(pt.buffer(2)): continue
+                        if pt.geom_type != 'Point' or solid.hit(pt.buffer(2)) or len(hdt.query(pt.buffer(9), predicate='intersects')): continue      # a gate drawn by hand stands here
                         s = w['ls'].project(pt); a, b = w['ls'].interpolate(max(0, s - 1)), w['ls'].interpolate(min(w['ls'].length, s + 1)); g = math.atan2(b.y - a.y, b.x - a.x); inside = pp.contains(Point(pt.x + math.cos(g) * 4, pt.y + math.sin(g) * 4))
                         if not inside: g += math.pi
                         if any(math.hypot(o[1] / 10 - pt.x, o[2] / 10 - pt.y) < 30 for o in gates[-40:]): continue

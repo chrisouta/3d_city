@@ -223,8 +223,8 @@ export function buildGround(group, tiles, net, facade, far, sea = null, wide = n
   const R = new Ribbons(), mm = markMaterial();
   for (const r of net) {
     if (r[0] === 'mark') {
-      const w = r[1] / 10, n = r[2], one = r[3] & 1, P = pairs(r, 4), lw = (w - 1.2) / n, e = w / 2 - .45;      // r[3]: 1 one-way, 2 rail on the left, 4 side road on the right, 8 main road on the left
-      if (!(r[3] & 2)) R.strip(P, -e, .17, 0); R.strip(P, e, .17, 0); if (!(r[3] & 10)) R.strip(P, -w / 2 - .06, .2, 6); if (!(r[3] & 4)) R.strip(P, w / 2 + .06, .2, 6);
+      const w = r[1] / 10, n = r[2], one = r[3] & 1, P = pairs(r, 4), lw = (w - 1.2) / n, e = w / 2 - .45;      // r[3]: 1 one-way, 2 rail on the left, 4 side road on the right, 8 main road on the left, 16 and 32 no edge line on the right or left
+      if (!(r[3] & 34)) R.strip(P, -e, .17, 0); if (!(r[3] & 16)) R.strip(P, e, .17, 0); if (!(r[3] & 10)) R.strip(P, -w / 2 - .06, .2, 6); if (!(r[3] & 4)) R.strip(P, w / 2 + .06, .2, 6);
       for (let i = 1; i < n; i++) { const o = -(w - 1.2) / 2 + i * lw; if (!one && i === n / 2) { R.strip(P, o - .16, .14, 2); R.strip(P, o + .16, .14, 2); } else R.strip(P, o, .15, 1); }
     } else if (r[0] === 'mid') { const P = pairs(r, 1); R.strip(P, -.5, .15, 2); R.strip(P, .5, .15, 2);      // two yellow lines, the rail stands between them
     } else if (r[0] === 'tact') { R.strip(pairs(r, 1), 0, .5, 7);

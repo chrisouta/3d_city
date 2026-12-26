@@ -13,6 +13,6 @@ city.json, binhai.json, and data/city-atlas.json, data/binhai-atlas.json
 trees_*.bin
     Tree crowns found in the High Resolution Canopy Height Maps by Meta and the World Resources Institute, CC BY 4.0.
     Also the main source of data/*-trees.json.
-photo.jpg, built.png, green.png, shade.png, and data/city-land.jpg
+photo.jpg, built.png, green.png, shade.png, water.json, and data/city-land.jpg
     Contain modified Copernicus Sentinel data 2026 (Sentinel-2).
 All other map data in this project: OpenStreetMap contributors, ODbL.
