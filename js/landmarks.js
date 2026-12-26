@@ -33,7 +33,7 @@ import { town } from './town.js';
 import { taihua } from './taihua.js';
 import { tongjiGate, gateTower } from './tongji.js';
 import { frame, box } from './center.js';
-import { tealOffice, tubeOffice, arcade, parasols } from './westbank.js';
+import { tealOffice, tubeOffice, arcade, parasols, floatFountain } from './westbank.js';
 import { clinics } from './clinics.js';
 import { corners } from './corners.js';
 import { footbridges } from './footbridges.js';
@@ -632,6 +632,7 @@ m.cap_([at(-75, -99), at(75, -99), at(75, 98), at(-75, 98)], [], .036, lin('#fff
     for (let i = 0; i < 9; i++) m.box(-2015, 5.6 + i * 3.5, -437, 27, 1.5, 56, .09, S.paint, lin('#d4d6d6')); m.box(-2015, 0, -437, 26, 37.5, 55, .09, S.gloss, lin('#2c3c49'), { seed: .2 }); m.cyl(-2009, 37.5, -424, 8.5, 8.5, 11.5, 22, S.curtain, lin('#2f5262'), { seed: .3 });
   });
   // two-level arcade on the west bank: shops behind a colonnade at the water, a promenade on its roof
+  add('floatfountain', m => floatFountain(m, -2.6), { cap: 16000 });
   add('westoffices', m => { tealOffice(m); tubeOffice(m); parasols(m); }, { cap: 40000 });
   add('westbank', m => {
     arcade(m, sign); const slab = lin('#8f8c86'), H = 5.8;

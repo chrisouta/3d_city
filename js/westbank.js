@@ -58,3 +58,12 @@ export function parasols(m) {
     m.cyl(x, .14, z, .04, .04, h + .3, 6, S.paint, w); m.cyl(x, .14, z, .34, .3, .1, 10, S.stone, dk); for (let q = 0; q < 8; q++) { const u = a + q * .7854, v = u + .7854, r = 1.6, A = [x + Math.cos(u) * r, h - .1, z + Math.sin(u) * r], B = [x + Math.cos(v) * r, h - .1, z + Math.sin(v) * r], T = [x, h + .5, z], c = q % 2 ? red : rd2; m.tri3(T, A, B, c, S.matte); m.tri3(T, B, A, c, S.matte); m.quad([A[0], h - .28, A[2]], [B[0], h - .28, B[2]], B, A, c, S.matte); }
     m.cyl(x, .14, z, .5, .5, .03, 12, S.paint, w); m.cyl(x + .75, .14, z + .2, .5, .5, .72, 12, S.paint, w, { cap: S.matte, capCol: w }); for (const e of [0, 2.1, 4.2]) { const X = x + .75 + Math.cos(e + a) * .8, Z = z + .2 + Math.sin(e + a) * .8; m.box(X, .14, Z, .42, .45, .42, -e - a, S.paint, dk); m.box(X + Math.cos(e + a) * .2, .55, Z + Math.sin(e + a) * .2, .05, .45, .42, -(e + a), S.paint, dk); } } }
 }
+
+// floating fountain between the footbridge and Taihua: two black pipes with rows of nozzles and lamps between them (photograph of 2021)
+export function floatFountain(m, Y) {
+  const A = [[-1863, -83], [-1884, -159]], B = [[-1848.5, -85], [-1874.5, -157]], bk = lin('#1f2224'), st = lin('#b9bfc2'), dk = lin('#4b5054'), mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  for (const [p, q] of [A, B]) for (let i = 0; i < 12; i++) { const a = mix(p, q, i / 12 + .002), b = mix(p, q, (i + 1) / 12 - .002), o = (hash(i, 4) - .5) * .06; m.tube([a[0], Y + .1 + o, a[1]], [b[0], Y + .1 - o, b[1]], .26, bk, S.paint, 10); }
+  for (const [p, q] of [A, B]) for (const [e, d] of [[p, -1], [q, 1]]) { const a = Math.atan2(q[1] - p[1], q[0] - p[0]); m.tube([e[0], Y + .1, e[1]], [e[0] + Math.cos(a) * d * .06, Y + .1, e[1] + Math.sin(a) * d * .06], .27, st, S.metal, 10); }
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 30; i++) { if (hash(i, r + 40) < .12) continue; const t = (i + .5 + (hash(i, r) - .5) * .4) / 30, p = mix(mix(...A, t), mix(...B, t), .1 + r * .26), a = 1.3 + hash(i, r + 9) * .5, big = (i + r * 2) % 6 === 0;
+    m.box(p[0], Y - .05, p[1], .95, .14, .13, a, S.paint, dk); m.cyl(p[0], Y + .05, p[1], .1, .05, big ? .72 : .3, 7, S.metal, st); for (const e of [-.36, .36]) m.cyl(p[0] + Math.cos(a) * e, Y + .05, p[1] + Math.sin(a) * e, .09, .1, .14, 7, S.metal, st); }
+}
