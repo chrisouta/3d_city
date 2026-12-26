@@ -98,6 +98,8 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `js/guandi.js` | Guandi Temple gate, pavilions, incense trough, and the stone lions |
 | `js/kuiwen.js` | Kuiwen Gate, the city wall beside it and the square in front, measured in a photograph |
 | `js/shihu.js` | pond, rockery and pavilions of Shihu Garden, laid out from a photograph |
+| `js/westbank.js` | River arcade, the teal corner office and the white building with glass tubes behind the department store, from a photograph across the river |
+| `js/tongji.js` | Tongji Gate: battered walls that open towards the footbridge, raised court and two-roofed pavilion, measured from a frontal photograph |
 | `js/fuwah.js` | Fuhua Hotel with its terraces, the villas behind it and the standing parts of the amusement park, measured from a ferris wheel photograph |
 | `js/service.js` | Citizens' service centre with its forecourt, and the stone office tower beside it |
 | `js/citymuseum.js` | the City Museum with the relief on its drums, redrawn by hand, and the buildings behind it |
