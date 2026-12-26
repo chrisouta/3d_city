@@ -24,13 +24,14 @@ import { PLACES, AREAS, GROUPS, TOUR } from './places.js';
 import { ZH, SRC_ZH } from './places-zh.js';
 import { tr, isZh, onLang, setLang } from './i18n.js';
 import { SHOPS } from './mesher.js';
+import { Post } from './post.js';
 
 const $ = s => document.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, f) => a + (b - a) * f, ease = t => t * t * t * (t * (t * 6 - 15) + 10), frame = () => new Promise(r => { const k = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(k); setTimeout(r, 0); }); });
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)').matches, small = () => innerWidth < 860;
 
 // ------------------------------------------------------------------ settings
-const LEVELS = { high: { pr: 2, shadow: 4096, tree: 5200, detail: 2600, furn: 2000, cars: 1300, far: 1e9, fine: 110, close: 270, walk: 320, grass: 1 }, medium: { pr: 1.4, shadow: 2048, tree: 3400, detail: 1500, furn: 1300, cars: 850, far: 11000, fine: 50, close: 180, walk: 180, grass: .4 }, low: { pr: 1, shadow: 1024, tree: 1700, detail: 700, furn: 700, cars: 420, far: 6500, fine: 0, close: 0, walk: 40, grass: 0 } };
+const LEVELS = { high: { pr: 2, shadow: 4096, tree: 5200, detail: 2600, furn: 2000, cars: 1300, far: 1e9, fine: 110, close: 270, walk: 320, grass: 1, post: 1 }, medium: { pr: 1.4, shadow: 2048, tree: 3400, detail: 1500, furn: 1300, cars: 850, far: 11000, fine: 50, close: 180, walk: 180, grass: .4, post: 1 }, low: { pr: 1, shadow: 1024, tree: 1700, detail: 700, furn: 700, cars: 420, far: 6500, fine: 0, close: 0, walk: 40, grass: 0, post: 0 } };
 const q = new URLSearchParams(location.hash.slice(1)), S = { world: null, mode: 'orbit', t: parseFloat(q.get('t')) || 16.7, play: false, level: 'high', auto: true, place: null, on: { names: true, traffic: true, kites: true, trees: true, inferred: true, source: false, fireworks: true }, wx: WEATHER[q.get('wx')] ? q.get('wx') : 'clear' };
 S.level = coarse || (navigator.hardwareConcurrency || 8) < 6 ? 'medium' : 'high'; if (LEVELS[q.get('q')]) { S.level = q.get('q'); S.auto = false; }
 let L = LEVELS[S.level];
@@ -38,7 +39,7 @@ let L = LEVELS[S.level];
 // ------------------------------------------------------------------ renderer
 const canvas = $('#view'); let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { fail(tr('This page needs WebGL 2, and this browser or device has it turned off.', '这个页面需要 WebGL 2，但当前浏览器或设备没有启用。')); throw e; }
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; const post = new Post(R);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(48, 1, 2, 70000), sky = new Sky(R, scene, L.shadow);
 const mat = facadeMaterial('#1f8f86'), matI = facadeMaterial('#e08a2c'), matA = facadeMaterial('#4a6fc4'), matP = facadeMaterial(null);
 const ctl = new OrbitControls(cam, canvas); Object.assign(ctl, { enableDamping: true, dampingFactor: .09, minDistance: 14, maxDistance: 15000, maxPolarAngle: 1.548, screenSpacePanning: false, zoomToCursor: true, rotateSpeed: .55, zoomSpeed: 1.1, autoRotateSpeed: .32 });
@@ -278,7 +279,7 @@ function draw(now) {
   if (now > cullAt) { cullAt = now + 180; cull(); W.forest.fineAt = L.fine; busy = W.forest.update(cam.position, L.tree, S.on.trees); }
   meadow.update(cam, S.on.trees ? L.grass : 0); W.detail.update(cam.position, L.close, S.on.inferred, fly ? 2 : 4); if (S.mode !== 'ride') movers(dt); hear(now); W.birds.update(T, n, S.on.traffic && wx.now.rain < .3, cam.position.y, scene.fog); W.smoke?.update(T, n, R.domElement.height, scene.fog); fire.update(T, S.on.fireworks && S.t >= 20 && S.t < 21, R.domElement.height, cam.position); { const k = .16 + .84 * (1 - n); W.roads.material.color.setRGB(.86 * k, .84 * k, .76 * k); } for (const s of W.signs) s.material.emissiveIntensity = .12 + n * s.userData.sign;
   W.pools.visible = n > .03; W.pools.material.uniforms.uOn.value = n; W.lampPts.visible = n > .03; W.lampPts.material.opacity = n * .5 / (1 + y / 900); W.beacon.visible = n > .1; W.beacon.material.opacity = n * (.35 + .65 * Math.pow(.5 + .5 * Math.sin(T * 2.6), 3));
-  R.shadowMap.autoUpdate = false; if (L.shadow > 2048 || ++shadowTick % 2 === 0 || fly) R.shadowMap.needsUpdate = true; R.render(scene, cam); placeLabels(now); syncTime(); if (now > mapAt) { mapAt = now + 90; drawMap(); }
+  R.shadowMap.autoUpdate = false; if (L.shadow > 2048 || ++shadowTick % 2 === 0 || fly) R.shadowMap.needsUpdate = true; post.render(scene, cam, n, L.post); placeLabels(now); syncTime(); if (now > mapAt) { mapAt = now + 90; drawMap(); }
   if (S.auto && raw < 1 && !busy) { fT += raw; if (++fN >= 80) { const a = fT / fN; fN = fT = 0; if (a > .036) { if (++slow >= 2 && S.level !== 'low') { slow = 0; setLevel(S.level === 'high' ? 'medium' : 'low'); } } else slow = 0; } }
 }
 

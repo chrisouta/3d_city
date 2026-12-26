@@ -96,6 +96,7 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `js/detail.js`, `js/yards.js`, `js/grass.js` | street furniture and shop signs; works yards and substations; grass and shrubs near the camera |
 | `js/rides.js`, `js/weather.js`, `js/smoke.js`, `js/birds.js`, `js/sound.js` | rides; rain, snow and fireworks; steam; flocks; generated sound |
 | `js/facade.js`, `js/ground.js`, `js/sky.js`, `js/nature.js` | materials: walls, ground and water, sky and sun, trees |
+| `js/post.js` | contact shading and night glow, added after the scene is drawn |
 | `js/buildings.js`, `js/life.js`, `js/city.js`, `js/mesher.js` | city fabric; cars, trains, kites, people; lookups; mesh builder |
 | `fonts/` | the three typefaces cut down to the characters in use |
 | `data/` | generated map files the page loads |

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 // surface styles understood by the shader in facade.js
 export const S = {
   walkup: 0, tower: 1, office: 2, glass: 3, retail: 4, shed: 5, school: 6, village: 7, historic: 8, plain: 9, site: 10, villa: 11,
-  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49, led: 51
+  flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49, led: 51, pane: 52, rafter: 53, eave: 54, beam: 55
 };
 
 export const SHOPS = { on: null, all: [] };      // while on: every wall with painted shop fronts is noted here, so that detail.js can hang real boards on it
@@ -143,8 +143,8 @@ export class Mesher {
   ball(cx, cy, cz, r, c, s = S.paint, n = 10, m = 7, sy = 1) { this.grid(n, m, (u, v) => { const a = u * Math.PI * 2, b = (v - .5) * Math.PI; return [cx + Math.cos(a) * Math.cos(b) * r, cy + Math.sin(b) * r * sy, cz + Math.sin(a) * Math.cos(b) * r]; }, c, s, { flip: true, nf: (u, v) => { const a = u * Math.PI * 2, b = (v - .5) * Math.PI; return [Math.cos(a) * Math.cos(b), Math.sin(b) / sy, Math.sin(a) * Math.cos(b)]; } }); }
   // traditional roof. tg = 1 full hip, .55 hip-and-gable, 0 plain gable
   roofCN(cx, cz, w, d, y, rise, o = {}) {
-    const { ang = 0, over = 1.4, curl = .55, c = lin('#8b908e'), ridge = lin('#777c7b'), tg = .55, under = lin('#53342b'), n = 10, m = 6, glow = false } = o;
-    const W = w / 2 + over, D = d / 2 + over, C = Math.cos(ang), Z = Math.sin(ang), k = Math.min(W, D) * .7;
+    const { ang = 0, over = 1.4, curl = .55, c = lin('#8b908e'), ridge = o.c ? o.c.map(v => v * .72) : lin('#777c7b'), tg = .55, under = lin('#53342b'), n = 10, m = 6, glow = false } = o;
+    const W = w / 2 + over, D = d / 2 + over, C = Math.cos(ang), Z = Math.sin(ang), k = tg > 0 ? Math.min(W * .9, D * 1.15) : Math.min(W, D) * .7;
     const put = (x, yy, z) => [cx + x * C - z * Z, yy, cz + x * Z + z * C], Y = t => y + rise * (.42 * t + .58 * t * t);
     const lift = (x, z) => { const a = Math.max(0, 1 - (W - Math.abs(x)) / k), b = Math.max(0, 1 - (D - Math.abs(z)) / k); return curl * a * a * b * b; };
     const X = t => tg <= 0 ? W : W - Math.min(t, tg) * D;
@@ -156,8 +156,18 @@ export class Mesher {
       if (tg < 1) { const x = X(tg) * sg, z = D * (1 - tg); const a = put(x, Y(tg), z), b = put(x, Y(tg), -z), e = put(x, Y(1), 0); const gc = tg <= 0 ? lin('#8a8984') : under, gs = tg <= 0 ? S.brick : S.wood; sg > 0 ? this.tri3(a, b, e, gc, gs) : this.tri3(b, a, e, gc, gs); }
     }
     // eave underside and ridges
-    const e = [put(-W, y - .12, -D), put(W, y - .12, -D), put(W, y - .12, D), put(-W, y - .12, D)]; this.quad(e[0], e[1], e[2], e[3], under, S.wood);
+    const e = [put(-W, y - .12, -D), put(W, y - .12, -D), put(W, y - .12, D), put(-W, y - .12, D)], big = Math.min(w, d) > 2.4 && over > .55;
+    if (!big) this.quad(e[0], e[1], e[2], e[3], under, S.wood);
+    else { const q = Math.min(over + .25, D * .8), up = Math.min(q * .34, (Y(q / D) - y) * .55), eh = .2; { const a = put(-W + q, y + up - .16, -D + q), b = put(W - q, y + up - .16, -D + q), g = put(W - q, y + up - .16, D - q), h = put(-W + q, y + up - .16, D - q); this.quad(a, b, g, h, under, S.wood); }
+      for (const sg of [1, -1]) for (const side of tg > 0 ? [0, 1] : [0]) { const A = side ? D : W, B = side ? W : D, at = (t, v) => { const a = (t * 2 - 1) * (A - q * v) * sg, b = (B - q * v) * sg; return side ? [b, -a] : [a, b]; }, h = (x, z) => tg > 0 ? lift(x, z) : 0;
+        this.grid(n, 1, (u, v) => { const [x, z] = at(u, v), [x0, z0] = at(u, 0); return put(x, y - eh + (h(x0, z0) * (1 - v * .75)) + (up + .04) * v, z); }, under, S.rafter, { flip: true, us: 2 * A, vs: q, seed: .3 });
+        this.grid(n, 1, (u, v) => { const [x, z] = at(u, 0); return put(x, y - eh + eh * v + h(x, z) + .02, z); }, c, S.eave, { us: 2 * A, vs: eh, seed: .3 }); } }
+    if (o.brackets) { const bh = o.brackets, bw = w / 2 - .05, bd = d / 2 - .05, cs = [lin('#2d6f63'), lin('#2f5688')]; for (const side of [0, 1]) { const A = side ? bd : bw, B = side ? bw : bd, cnt = Math.max(2, Math.round(A * 2 / .95)); for (const sg of [1, -1]) for (let i = 0; i <= cnt; i++) for (let j = 0; j < 3; j++) { const a = (i / cnt * 2 - 1) * A, b = (B + .1 + j * .24) * sg, l = .34 + j * .2, [x, z] = side ? [b, a] : [a, b], [X0, , Z0] = put(x, 0, z); this.box(X0, y - bh + j * bh / 3, Z0, side ? .3 : l, bh / 3 * .72, side ? l : .3, ang, S.paint, cs[(i + j) % 2]); } } }
     const rx = X(1), r = Math.min(.32, rise * .1 + .08), top = Y(1) + r * .5;
+    if (rx > .2 && big && !o.plain && tg > 0 && rise > 1.4) { const t = r * .9, [mx, , mz] = put(0, 0, 0); this.box(mx, top - r, mz, rx * 2, r * 2.9, t * 1.3, ang, S.matte, ridge); this.box(mx, top + r * 1.7, mz, rx * 2, r * .45, t * 2, ang, S.matte, ridge);
+      for (const a of [-1, 1]) { const [ex, , ez] = put(a * (rx - r * .2), 0, 0); this.box(ex, top - r * .6, ez, r * 2.4, r * 3.4, r * 1.15, ang, S.matte, ridge); this.path([put(a * (rx + r * .8), top + r * 2.6, 0), put(a * (rx + r * 1.25), top + r * 3.6, 0), put(a * (rx + r * .75), top + r * 4.5, 0), put(a * (rx - r * .2), top + r * 4.5, 0), put(a * (rx - r * .4), top + r * 3.8, 0)], r * .36, ridge, S.matte, 5); }
+      if (W > 5) for (const a of [-1, 1]) for (const b of [-1, 1]) for (let i = 0; i < 5; i++) { const t0 = (.05 + i * .055) * (D > 6 ? 1 : 1.3), x = X(t0) * a, z = D * (1 - t0) * b, [px, , pz] = put(x, 0, z), h0 = Y(t0) + lift(x, z) + r * .7; this.box(px, h0, pz, .13, .3, .13, ang, S.matte, ridge); this.ball(px, h0 + .34, pz, .1, ridge, S.matte, 5, 4); } }
+    else
     if (rx > .2) { this.tube(put(-rx, top, 0), put(rx, top, 0), r, ridge, S.matte, 6); if (!o.plain) for (const q of [-1, 1]) { this.tube(put(q * rx, top, 0), put(q * (rx - .2), top + r * 4, 0), r * 1.1, ridge, S.matte, 5, r * .4); } }
     else this.ball(...put(0, Y(1) + r * 2, 0), r * 2.2, ridge, S.matte, 8, 6, 1.4);
     if (tg > 0) for (const a of [-1, 1]) for (const b of [-1, 1]) {
