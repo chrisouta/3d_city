@@ -1,5 +1,6 @@
 // Hand-built landmarks, placed on their mapped footprints and shaped from photographs.
 // Coordinates are metres from 36.7075 N, 119.125 E (x east, z south).
+import { service, sunshine } from './service.js';
 import * as THREE from 'three';
 import { Mesher, S, lin, rectRing, circle, wind, hash } from './mesher.js';
 import { gable } from './buildings.js';
@@ -342,17 +343,7 @@ export function buildLandmarks(group, facade, net = []) {
   // the theatre's east face, measured in the same photograph: glass in three bands, two stone ledges, a white blade from the roof to the terrace, slits in the stone behind it
   // city service centre, front from a photograph: granite piers, tall glass bays, a deep portal and the name on a frame on the roof; its front faces west, the tall tower stands to the left
   add('service', m => {
-    const st = lin('#999287'), sd = lin('#857e74'), gl = lin('#2f6278'), fr = lin('#3f4c52'), X = 3151, Zc = -398, H = 20; m.extrude([[3151, -439], [3208, -439], [3208, -357], [3151, -357]], 0, H, S.stone, st, { roof: S.flat, roofCol: c.grey });
-    m.box(3179.2, H, -398, 60, .9, 84.6, 0, S.stone, sd, { roof: S.flat, roofCol: c.grey });
-    const bay = (u, side) => { const [x, z, w, d] = side === 0 ? [X - .1, Zc + u, .3, 2.7] : side === 1 ? [3208, Zc + u, .3, 2.7] : [3179.5 + u, side === 2 ? -439 : -357, 2.7, .3]; m.box(x, 1, z, w, 12.4, d, 0, S.curtain, gl); for (const e of [-.72, .72]) m.box(x + (w > 1 ? e : 0), 15, z + (w > 1 ? 0 : e), w > 1 ? 1.2 : w, 1.7, w > 1 ? .3 : 1.2, 0, S.curtain, gl, { seed: .95 }); for (const e of [-2.28, 2.28]) m.box(x + (w > 1 ? e : 0), 0, z + (w > 1 ? 0 : e), w > 1 ? 1.5 : 1.3, 14, w > 1 ? 1.3 : 1.5, 0, S.stone, st); };
-    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { bay(s * (11.4 + i * 4.56), 0); bay(s * (2.3 + i * 4.56), 1); if (i < 6) { bay(s * (2.3 + i * 4.56), 2); bay(s * (2.3 + i * 4.56), 3); } }
-    // portal: raised stone frame, glass wall, canopy on two rods, doors
-    for (const s of [-1, 1]) m.box(X - .9, 0, Zc + s * 8.5, 2.2, 15.2, 1.3, 0, S.stone, st); m.box(X - .9, 15.2, Zc, 2.2, 6.4, 18.3, 0, S.stone, st, { roof: S.flat }); m.box(X - .1, 0, Zc, .4, 15.2, 15.8, 0, S.curtain, gl);
-    m.box(X - 3.6, 5.4, Zc, 6, .45, 10.4, 0, S.metal, lin('#7d8c8b')); for (const s of [-1, 1]) m.tube([X - 5.6, 5.9, Zc + s * 3.6], [X - .4, 8.8, Zc + s * 3.6], .09, fr, S.paint, 5); m.box(X - .5, 0, Zc, .5, 4, 7.6, 0, S.gloss, lin('#14181a'));
-    for (let i = 0; i <= 9; i++) m.box(X - 1.4, 21.6, Zc - 12.6 + i * 2.8, .12, 6.2, .12, 0, S.paint, fr); for (const y of [21.8, 27.6]) m.box(X - 1.4, y, Zc, .12, .12, 25.3, 0, S.paint, fr); for (let i = 0; i < 14; i++) m.box(X - 1.36, 22.2 + i * .4, Zc, .05, .05, 25.2, 0, S.paint, lin('#b9bdbf'));
-    sign('潍坊市政务服务中心', X - 1.6, 25.5, Zc, 2.7, -Math.PI / 2, '#46527c'); sign('WEIFANG CITY ADMINISTRATIVE SERVICE CENTER', X - 1.6, 23, Zc, .56, -Math.PI / 2, '#46527c');
-    // entrance to the forecourt: booth with its cooler, barriers, round bollards
-    m.box(3119, .1, -404, 2.4, 2.7, 3, 0, S.curtain, lin('#5f7f84')); m.box(3119, 2.8, -404, 3, .7, 3.6, 0, S.paint, lin('#8fa3a2')); m.box(3119, 3.5, -404, .5, .8, 1, 0, S.paint, lin('#dfe0dc')); for (const [z, e] of [[-407, -1], [-388, 1]]) { m.box(3119, .1, z, .5, 1.1, .5, 0, S.paint, lin('#d2a32e')); m.tube([3119, 1, z], [3119, 1, z + e * 5.6], .06, lin('#ddd8ce'), S.paint, 5); } for (const z of [-398.5, -393]) { m.cyl(3119, .1, z, .2, .26, .6, 10, S.stone, lin('#7a5a4e')); m.cyl(3119, .7, z, .3, .3, .22, 10, S.stone, lin('#7a5a4e')); }
+    service(m, sign, c); sunshine(m, sign, c);
   });
   add('culture', m => {
     theatre(m, sign);
@@ -687,7 +678,7 @@ function mosaic() {
 
 export function paintSigns(group, signs) {
   for (const s of signs) {
-    const n = [...s.text].length, K = 96, cv = document.createElement('canvas'), gap = s.gap || 1; if (s.vertical) { cv.width = K; cv.height = K * n; } else { cv.width = Math.round(K * n * gap); cv.height = K; } const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 ${K * .86}px "Noto Serif SC","Songti SC","SimSun",serif`; [...s.text].forEach((ch, i) => s.vertical ? x.fillText(ch, K / 2, K * (i + .5)) : x.fillText(ch, K * gap * (i + .5), K * .54));
+    const n = [...s.text].length, K = 96, cv = document.createElement('canvas'), gap = s.gap || 1; if (s.vertical) { cv.width = K; cv.height = K * n; } else { cv.width = Math.round(K * n * gap); cv.height = K; } const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 ${K * .86}px "Noto Serif SC","Songti SC","SimSun",serif`; if (s.sans) x.font = `${s.sans === 1 ? 900 : s.sans} ${K * .92}px "Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif`; if (s.sans && /^[ -~]+$/.test(s.text)) { const w = x.measureText(s.text).width; x.setTransform(cv.width * .985 / w, 0, 0, 1, cv.width / 2, K * .54); x.fillText(s.text, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); } else [...s.text].forEach((ch, i) => s.vertical ? x.fillText(ch, K / 2, K * (i + .5)) : x.fillText(ch, K * gap * (i + .5), K * .54));
     const t = new THREE.CanvasTexture(cv); t.anisotropy = 4; const w = s.vertical ? s.h : s.h * cv.width / cv.height, h = s.vertical ? s.h * n : s.h, mt = new THREE.MeshStandardMaterial({ color: s.col, alphaMap: t, alphaTest: .4, side: THREE.DoubleSide, emissive: s.col, emissiveIntensity: .15, roughness: .6 }), m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mt); m.position.set(s.x, s.y, s.z); m.rotation.y = s.rot; if (s.spin) m.rotation.z = s.spin; m.userData.sign = s.flat ? .5 : 1.6; group.add(m);
   }
 }

@@ -1,6 +1,7 @@
 // Third set of hand-built landmarks: Weichai's ring-shaped head office, the City God Temple, Jinquan Temple
 // and the Autumn Water pavilion in the wetland park. Footprints and compounds from OpenStreetMap; heights,
 // and the arrangement of halls inside the temples, are estimates.
+import { lion } from './guandi.js';
 import * as THREE from 'three';
 import { S, lin, circle, hash } from './mesher.js';
 
@@ -30,7 +31,6 @@ function hall(m, f, u, v, w, d, h, o = {}) {
   if (double) { m.roofCN(x, z, w, d, base + h, 1.7, { ang: f.a, tg: 0, over, curl: .7, c: tile }); m.box(x, base + h + 1.2, z, w * .74, double, d * .62, f.a, S.historic, wall, { seed: .7, roof: null }); m.roofCN(x, z, w * .76, d * .66, base + h + 1.2 + double, 3.1, { ang: f.a, tg, over: over * .9, curl: .8, c: tile }); }
   else m.roofCN(x, z, w, d, base + h, Math.min(4.6, d * .36), { ang: f.a, tg, over, curl: .65, c: tile });
 }
-export const lion = (m, f, u, v, c) => { const s = c.stone, b = (x, y, z, r, sy = 1, t = S.stone) => m.ball(...f(u + x, y, v + z), r, s, t, 9, 7, sy); box(m, f, u, 0, v, 1.25, .7, 1.9, S.relief, s); box(m, f, u, .7, v, 1.4, .14, 2.05, S.stone, s); for (const e of [-1, 1]) { b(e * .3, 1.12, -.5, .36, .95); b(e * .34, .95, -.12, .16); m.tube(f(u + e * .25, .86, v + .62), f(u + e * .27, 1.75, v + .3), .13, s, S.stone, 7, .19); b(e * .25, .93, .7, .17, .7); b(e * .3, 2.6, .3, .13); } m.tube(f(u, 1.2, v - .45), f(u, 1.95, v + .22), .46, s, S.stone, 9, .4); b(0, 2.22, .28, .52, 1, S.relief); b(0, 2.2, .52, .37, 1.02); box(m, f, u, 1.98, v + .86, .4, .24, .26, S.stone, s); b(0, 2.3, .95, .1); m.tube(f(u, 1.3, v - .85), f(u, 2, v - .8), .12, s, S.stone, 6, .05); };
 const burner = (m, f, u, v, s = 1) => { const g = lin('#4a4238'); const [x, z] = f.xz(u, v); m.lathe(x, z, [[.8 * s, 0, S.stone, lin('#8d8a84')], [.8 * s, .5 * s, S.stone, lin('#8d8a84')], [.5 * s, .55 * s, S.paint, g], [.95 * s, 1.1 * s, S.paint, g], [1.05 * s, 1.7 * s, S.paint, g], [.9 * s, 1.75 * s, S.paint, g]], 14); for (let i = 0; i < 6; i++) { const a = i * 1.047; m.tube([x + Math.cos(a) * .8 * s, 1.7 * s, z + Math.sin(a) * .8 * s], [x + Math.cos(a) * .8 * s, 2.9 * s, z + Math.sin(a) * .8 * s], .07 * s, g, S.paint, 5); } m.cyl(x, 2.9 * s, z, 1.35 * s, .15 * s, .9 * s, 6, S.tile, g); };
 
 // six-sided roof: eaves that sag in the middle and lift at the corners

@@ -127,7 +127,7 @@ export function parked(group, net, facade) {
   for (const [k, l] of T) {
     const [a, b] = k.split(',').map(Number), m = new THREE.InstancedMesh(lo, facade, l.length), kind = new Uint8Array(l.length); m.userData = { lo, far, kind, cx: (a + .5) * CS, cz: (b + .5) * CS };
     l.forEach((r, i) => { const h = hash(r[1] + 3, r[2] - 7), t = kind[i] = h < .53 ? 0 : h < .9 ? 1 : h < (r[4] ? .945 : .98) ? 2 : r[4] ? 3 : 0, p = t === 2 ? EV : t === 3 ? ['#1f7f5c', '#1f7f5c', '#2f6fa8', '#c0392b'] : PAL;
-      E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, 0, r[2] / 10 + (hash(i, 3) - .5) * (r[4] ? .2 : .5)); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(p[Math.floor(hash(r[1], r[2]) * p.length)])); });
+      E.set(0, (r[0] === 'pcar' ? -r[3] : (r[3] ? 1 : -1) * Math.PI / 2) + (hash(i, 4) - .5) * .06, 0); Q.setFromEuler(E); P.set(r[1] / 10 + (hash(i, 2) - .5) * .2, r[5] || 0, r[2] / 10 + (hash(i, 3) - .5) * (r[4] ? .2 : .5)); m.setMatrixAt(i, M.compose(P, Q, ONE)); m.setColorAt(i, c.set(p[Math.floor(hash(r[1], r[2]) * p.length)])); });
     m.computeBoundingSphere(); m.castShadow = m.receiveShadow = true; group.add(m); out.push(m);
   }
   const mk = (g, n) => { const m = new THREE.InstancedMesh(g, facade, n); m.setColorAt(0, c); m.count = 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; group.add(m); return m; };
