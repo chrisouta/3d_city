@@ -54,7 +54,8 @@ export class CityTiles {
     }
     for (const r of street) if (r[0] === 'yard') at(r[2], r[3]).yards.push(r);
     try {
-      this.worker = new Worker(new URL('./tile-worker.js', import.meta.url), { type: 'module' });
+      const entry = typeof __TILE_WORKER__ === 'string' ? __TILE_WORKER__ : './tile-worker.js';
+      this.worker = new Worker(new URL(entry, import.meta.url), { type: 'module' });
       this.worker.onmessage = (e) => this.receive(e.data);
       this.worker.onerror = (e) => {
         e.preventDefault();

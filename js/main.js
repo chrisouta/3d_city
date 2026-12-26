@@ -44,6 +44,7 @@ function initialHour(value) {
   const t = parseFloat(value);
   return Number.isFinite(t) && t >= 0 && t < 24 ? t : 16.7;
 }
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 const q = new URLSearchParams(location.hash.slice(1)),
   S = {
     world: null,
@@ -54,10 +55,10 @@ const q = new URLSearchParams(location.hash.slice(1)),
     auto: true,
     place: null,
     on: { names: true, traffic: true, kites: true, trees: true, inferred: true, source: false, fireworks: true },
-    wx: Object.hasOwn(WEATHER, q.get('wx')) ? q.get('wx') : 'clear',
+    wx: has(WEATHER, q.get('wx')) ? q.get('wx') : 'clear',
   };
 S.level = coarse || (navigator.hardwareConcurrency || 8) < 6 ? 'medium' : 'high';
-if (Object.hasOwn(LEVELS, q.get('q'))) {
+if (has(LEVELS, q.get('q'))) {
   S.level = q.get('q');
   S.auto = false;
 }
@@ -1768,7 +1769,7 @@ function draw(now) {
 
 // ------------------------------------------------------------------ start
 const HOME = { T: new THREE.Vector3(-1470, 30, 40), d: 760, az: (214 * Math.PI) / 180, el: 0.3 };
-(async () => {
+export const ready = (async () => {
   resize();
   sky.setTime(S.t, true);
   syncTime();

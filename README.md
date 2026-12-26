@@ -35,18 +35,26 @@ Tree data loads in four-kilometre regions as the camera moves. The building inde
 for picking and flight collisions while the meshes are generated. After a WebGL context interruption
 the map rebuilds the visible meshes from the same data and retains the camera and settings.
 
-## Tests
+## Build and test
+
+GitHub Pages serves the prebuilt scripts in `assets/`. After editing `js/` or `vendor/`, run
+`npm run build` and commit the updated `index.html` and `assets/` with your source changes.
+The entry script includes Three.js and references a worker by its content hash. This keeps
+cached scripts from different versions separate and removes the need for browser import maps.
+The page retries a failed script download once. Manual retry refreshes the page while keeping
+the current location and settings from the URL.
 
 Use Node.js 20 or newer. The browser test launches Chrome with WebGL 2 and runs a temporary
 HTTP server on the loopback interface. Set `CHROME` to a Chromium executable if needed.
 
     npm ci
+    npm run build
     npm test
     npm run test:browser
 
-The first test compares all unpacked records with their JSON sources and checks translations and
-tour references. The browser suite covers both maps, search, rides, streaming, layer and quality
-changes, repeated WebGL recovery, mobile layout, fallbacks and retry screens.
+`npm test` verifies that the bundles are current, compares unpacked records with their JSON
+sources and checks translations and tour references. The browser suite covers both maps, search, rides, streaming, layer and quality
+changes, repeated WebGL recovery, mobile layout, fallbacks and interrupted downloads.
 
 Run `npm run benchmark` for three high-quality launches in isolated browser contexts.
 The measurements cover time to `weifang.ready`, compressed map requests and CPU geometry

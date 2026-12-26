@@ -9,7 +9,6 @@
 <link rel="preload" href="fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M20 2 29 12 14 22 9 8z' fill='%23c0392b'/%3E%3Cpath d='M20 2 14 22M9 8 29 12' stroke='%23f7efdf' stroke-width='1.6'/%3E%3Cpath d='M14 22q-6 1-5 4t-6 4' fill='none' stroke='%23c0392b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="潍坊三维模型。拖动旋转，滚轮缩放，方向键移动。" data-en-label="3D model of Weifang. Drag to turn, scroll to zoom, arrow keys to move."></canvas>
@@ -119,15 +118,45 @@
   <div id="loadbox"><p class="big" lang="zh">潍坊</p><div id="loadbar" role="progressbar" aria-label="加载中" data-en-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadfill"></i></div><p id="loadmsg" data-en="Opening the map">正在打开地图</p><button type="button" id="retry" hidden data-en="Try again">重试</button></div>
 </div>
 <script type="module">
-  // Even a missing module or unavailable WebGL must leave a working retry button.
+  const entry = './assets/main-FFGLIQ7F.js';
   const retry = document.querySelector('#retry');
-  retry.onclick = () => location.reload();
-  import('./js/main.js').catch(error => {
-    console.error(error);
+  const message = document.querySelector('#loadmsg');
+  retry.onclick = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('v', Date.now());
+    location.replace(url);
+  };
+
+  // Only retry a failed download. Repeating initialization can create a second renderer.
+  const downloadFailed = error => error instanceof TypeError && /fetch|module script|importing|load failed/i.test(error.message);
+  async function loadMap() {
+    let app;
+    try {
+      app = await import(entry);
+    } catch (error) {
+      if (!retry.hidden || !downloadFailed(error)) throw error;
+      message.textContent = document.documentElement.lang === 'en'
+        ? 'Retrying the map download…' : '正在重新下载地图程序…';
+      await new Promise(resolve => setTimeout(resolve, 600));
+      app = await import(entry + '?retry=1');
+    }
+    await app.ready;
+  }
+
+  loadMap().catch(error => {
     if (!retry.hidden) return;
-    document.querySelector('#loadmsg').textContent = document.documentElement.lang === 'en'
-      ? 'Could not open the map. Check your connection and try again.'
-      : '地图程序加载失败，请检查网络后重试。';
+    console.error(error);
+    const en = document.documentElement.lang === 'en';
+    if (downloadFailed(error)) {
+      message.textContent = en ? 'Could not download the map. Check your connection and try again.'
+        : '地图程序下载失败，请检查网络后重试。';
+    } else {
+      message.textContent = (en ? 'The map could not start. ' : '地图启动失败。') +
+        String(error.message || error).slice(0, 160);
+    }
+    const load = document.querySelector('#load');
+    load.hidden = false;
+    load.classList.remove('gone');
     document.querySelector('#loadbar').hidden = true;
     retry.hidden = false;
   });

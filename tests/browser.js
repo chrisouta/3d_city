@@ -123,8 +123,17 @@ try {
 
 async function regression() {
   const p = await page();
+  const scripts = [];
+  p.on('request', (r) => {
+    const path = new URL(r.url()).pathname;
+    if (path.endsWith('.js')) scripts.push(path);
+  });
   await p.goto(root + '#place=eye&t=0&q=low');
   await ready(p);
+  assert.ok(await p.evaluate(() => !!weifang.W.tiles.worker));
+  assert.equal(scripts.length, 2, scripts.join(', '));
+  assert.match(scripts[0], /^\/assets\/main-[A-Z0-9]+\.js$/);
+  assert.match(scripts[1], /^\/assets\/tile-worker-[A-Z0-9]+\.js$/);
   assert.equal(await p.locator('#clock').textContent(), '00:00');
   await p.locator('#find').fill('胜利东街');
   await p.waitForSelector('#found .none');
@@ -225,6 +234,7 @@ async function regression() {
   await p.close();
   const fallback = await page(true);
   await fallback.addInitScript(() => {
+    Object.hasOwn = undefined;
     window.Worker = undefined;
     window.DecompressionStream = undefined;
   });
@@ -243,9 +253,33 @@ async function regression() {
   await fallback.close();
   assert.deepEqual(errors.slice(0, 5), []);
   console.log('Mobile layout and JSON / main-thread fallback passed');
-  for (const test of ['module', 'gl', 'map']) {
+  // Two failed downloads should offer manual recovery. After clicking retry,
+  // drop the first request again and let the automatic retry through.
+  const interrupted = await browser.newPage();
+  const entry = '**/assets/main-*.js*';
+  const attempts = [];
+  await interrupted.route(entry, (r) => {
+    attempts.push(r.request().url());
+    return attempts.length < 4 ? r.abort() : r.continue();
+  });
+  await interrupted.goto(root + '#place=eye&q=low');
+  await interrupted.waitForSelector('#retry');
+  assert.match(await interrupted.locator('#loadmsg').textContent(), /程序下载失败/);
+  assert.equal(attempts.length, 2);
+  assert.notEqual(attempts[0], attempts[1]);
+  await interrupted.locator('#retry').click();
+  await ready(interrupted);
+  assert.equal(attempts.length, 4);
+  assert.ok(await interrupted.evaluate(() => weifang.S.world === 'binhai' && !!weifang.W.tiles.worker));
+  await interrupted.close();
+  console.log('Interrupted download, retry button and automatic recovery passed');
+  for (const test of ['startup', 'gl', 'map']) {
     const p = await browser.newPage();
-    if (test === 'module') await p.route('**/vendor/three.module.min.js', (r) => r.abort());
+    if (test === 'startup')
+      await p.route(entry, (r) => r.fulfill({
+        contentType: 'text/javascript',
+        body: "export const ready = Promise.reject(new Error('startup test'));",
+      }));
     if (test === 'gl')
       await p.addInitScript(() => {
         const old = HTMLCanvasElement.prototype.getContext;
@@ -259,8 +293,9 @@ async function regression() {
     await p.waitForSelector('#retry');
     await p.waitForTimeout(200);
     assert.ok(await p.evaluate(() => typeof document.querySelector('#retry').onclick === 'function'));
-    assert.match(await p.locator('#loadmsg').textContent(), /失败|WebGL|没有加载成功/);
+    const expected = { startup: /启动失败.*startup test/, gl: /WebGL 2/, map: /地图数据没有加载成功/ };
+    assert.match(await p.locator('#loadmsg').textContent(), expected[test]);
     await p.close();
   }
-  console.log('Module, WebGL and data failure screens passed');
+  console.log('Startup, WebGL and data failure screens passed');
 }

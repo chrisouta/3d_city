@@ -1,0 +1,2 @@
+# Preserve generated bundles byte-for-byte, including whitespace in shader strings.
+assets/*.js -text linguist-generated=true whitespace=-trailing-space
