@@ -8,6 +8,7 @@ export const S = {
   flat: 20, tile: 21, metal: 22, matte: 30, gloss: 31, paint: 32, glow: 33, brick: 34, lattice: 35, rail: 36, asphalt: 37, relief: 38, lantern: 39, diag: 40, stone: 41, wood: 42, curtain: 43, balcony: 44, fan: 45, shutter: 46, signal: 47, hedge: 48, rock: 49, led: 51
 };
 
+export const SHOPS = { on: null, all: [] };      // while on: every wall with painted shop fronts is noted here, so that detail.js can hang real boards on it
 const cache = new Map(), tmp = new THREE.Color();
 export function lin(c) {           // sRGB hex -> linear bytes
   let v = cache.get(c);
@@ -71,6 +72,7 @@ export class Mesher {
   // ring: positively wound [[x,z],...]
   extrude(ring, y0, y1, s, c, o = {}) {
     ring = wind(ring); const { seed = .5, holes = [], roof = S.flat, roofCol = lin('#8d8a84'), parapet = 0, H = y1 - y0, v0 = 0 } = o;
+    if (SHOPS.on && s === S.retail && y0 < .5 && (typeof y1 === 'function' || y1 > 4.3)) SHOPS.on.push([ring, seed, o.shops]); if (SHOPS.on && y0 < .5 && (typeof y1 === 'function' || y1 > 4.2) && s < 60) SHOPS.all.push(ring);
     const f = typeof y1 === 'function' ? y1 : () => y1; const HH = typeof y1 === 'function' ? o.H || 20 : H;
     for (const [r, sgn] of [[ring, 1], ...holes.map(h => [wind(h).slice().reverse(), 1])]) {
       let u = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; u = this.wall(p[0], p[1], q[0], q[1], y0, f(...p) + parapet, u, o.shops != null && r === ring ? s + (i < 30 && o.shops >> i & 1 ? .125 : .25) : s, c, seed, HH, f(...q) + parapet, v0); }      // .125 a wall with shops, .25 without: tools/build_fronts.py

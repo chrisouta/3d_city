@@ -1,7 +1,7 @@
 // Close-up detail, built a 100 m cell at a time around the viewer and thrown away again behind them:
 // balconies, air conditioners, shop signs, doorways, roof plant, and the furniture of the street.
 import * as THREE from 'three';
-import { Mesher, S, lin, wind, rectRing, hash } from './mesher.js';
+import { Mesher, S, lin, wind, rectRing, hash, SHOPS as BASES } from './mesher.js';
 import { towerRing, rectOf } from './buildings.js';
 import { U } from './facade.js';
 
@@ -65,10 +65,10 @@ class Wall {                          // u metres along, y up, d outwards
 }
 const walls = ring => { const o = []; let u = 0; for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-4) continue; const w = new Wall(p, q, u); w.i = i; o.push(w); u += L; } return o; };
 
-function shopsOn(w, m, q, bw, seed, bg, r) {       // same bays as the painted shopfronts in facade.js
+function shopsOn(w, m, q, bw, seed, bg, r, hid) {       // same bays as the painted shopfronts in facade.js
   const a = Math.ceil(w.u0 / bw), b = Math.floor((w.u0 + w.L) / bw);
   for (let i = a; i < Math.max(b, a + 1); i++) {      // the first and the last board reach to the ends of the wall
-    const u = i * bw - w.u0, k = Math.floor(hash(i + seed * 60, r * 90) * 120), u0 = i === a ? .05 : u + bw * .02, W = (i >= b - 1 ? w.L - .05 : u + bw * .98) - u0, H = 1.02, y0 = 3.12, tw = Math.min(W - .1, H * 4.6); if (hash(i, seed * 40) < .04) continue;
+    const u = i * bw - w.u0, k = Math.floor(hash(i + seed * 60, r * 90) * 120), u0 = i === a ? .05 : u + bw * .02, W = (i >= b - 1 ? w.L - .05 : u + bw * .98) - u0, H = 1.02, y0 = 3.12, tw = Math.min(W - .1, H * 4.6); if (hash(i, seed * 40) < .04 || hid && [.1, .5, .9].some(f => hid(w.at(u0 + W * f, 0, .35)))) continue;
     w.box(m, u0, u0 + W, y0, y0 + H, .02, .24, bg[k], S.paint, { cs: bg[k], ss: S.paint }); w.sign(q, u0 + (W - tw) / 2, u0 + (W + tw) / 2, y0 + .03, y0 + H - .03, .255, tileUV(k));
     const f = hash(i + 7, seed * 33);
     if (f < .3) { const c = [C.red, C.green, C.blue, C.orange, C.teal][Math.floor(f * 16.6)]; m.quad(w.at(u0 + W, 2.45, 1.35), w.at(u0, 2.45, 1.35), w.at(u0, 3.05, .1), w.at(u0 + W, 3.05, .1), c, S.metal); m.quad(w.at(u0 + W, 2.2, 1.35), w.at(u0, 2.2, 1.35), w.at(u0, 2.45, 1.35), w.at(u0 + W, 2.45, 1.35), c, S.paint); }       // awning
@@ -203,11 +203,13 @@ function gate(m, q, r, text) {                      // gatehouse, lift barrier a
 }
 
 export class Detail {
-  constructor(group, index, mat, atlas, street, text) {
+  constructor(group, index, mat, atlas, street, text, shops) {
     this.g = group; this.B = index.B; this.I = index.I; this.mat = mat; this.text = text; this.cells = new Map(); this.home = new Map(); this.job = null; this.props = new Map();
     const at = (x, z, id) => { const k = Math.floor(x / 100) * 4096 + Math.floor(z / 100); (this.home.get(k) || this.home.set(k, []).get(k)).push(id); };
     this.B.forEach((b, i) => at(b[4][0][0] / 10, b[4][0][1] / 10, i)); this.I.forEach((b, i) => at(b[1] / 10, b[2] / 10, -1 - i));
-    this.fence = new Map(); this.gate = new Map(); const cell = (M, x, z, v) => { const k = Math.floor(x / 100) * 4096 + Math.floor(z / 100); (M.get(k) || M.set(k, []).get(k)).push(v); };
+    this.fence = new Map(); this.gate = new Map(); this.base = new Map(); const cell = (M, x, z, v) => { const k = Math.floor(x / 100) * 4096 + Math.floor(z / 100); (M.get(k) || M.set(k, []).get(k)).push(v); };
+    const inside = (R, x, z) => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) if (R[i][1] > z !== R[j][1] > z && x < (R[j][0] - R[i][0]) * (z - R[i][1]) / (R[j][1] - R[i][1]) + R[i][0]) c = !c; return c; }, span = (R, k) => [Math.min(...R.map(p => p[k])), Math.max(...R.map(p => p[k]))], big = (shops || []).length ? BASES.all.map(R => [R, span(R, 0), span(R, 1)]).filter(([, a, b]) => a[1] - a[0] > 4 && b[1] - b[0] > 4) : [];
+    for (const [ring, sd, mask] of shops || []) { const a = span(ring, 0), b = span(ring, 1), O = big.filter(([R, c, d]) => R !== ring && c[0] < a[1] + 1 && c[1] > a[0] - 1 && d[0] < b[1] + 1 && d[1] > b[0] - 1).map(r => r[0]), hid = p => O.some(R => inside(R, p[0], p[2])); for (const w of walls(ring)) if (w.L > 4.5 && (mask == null || mask >> w.i & 1)) { const p = w.at(w.L / 2, 0, 0); cell(this.base, p[0], p[2], [w, sd, hash(ring[0][1], ring[0][0]), hid]); } }      // shop floors of the landmarks, where no other volume stands in front
     for (const r of street || []) if (r[0] === 'fence') { let u = 0; for (let i = 2; i + 3 < r.length; i += 2) { const ax = r[i] / 10, az = r[i + 1] / 10, bx = r[i + 2] / 10, bz = r[i + 3] / 10, L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(L / 30)); for (let j = 0; j < n; j++) { const f = j / n, g = (j + 1) / n; if (L / n > .3) cell(this.fence, ax + (bx - ax) * (f + g) / 2, az + (bz - az) * (f + g) / 2, [r[1], ax + (bx - ax) * f, az + (bz - az) * f, ax + (bx - ax) * g, az + (bz - az) * g, u + L * f]); } u += L; } } else if (r[0] === 'gate') cell(this.gate, r[1] / 10, r[2] / 10, r); else if (typeof r[0] === 'number') { const k = Math.floor(r[1] / 1000) * 4096 + Math.floor(r[2] / 1000); (this.props.get(k) || this.props.set(k, []).get(k)).push(r); }
     this.bg = atlas.bg; this.sign = new THREE.MeshStandardMaterial({ map: atlas.t, vertexColors: true, roughness: .55, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: atlas.t, emissiveIntensity: 0 }); this.on = true;
   }
@@ -215,6 +217,7 @@ export class Detail {
     const m = new Mesher(6000), q = new Quads(); q.names = new Quads(); let n = 0;
     for (const id of this.home.get(k) || []) { dress(m, q, id >= 0 ? this.B[id] : this.I[-1 - id], id >= 0, this.bg); if (++n % 2 === 0) yield; }
     for (const r of this.props.get(k) || []) { const x = r[1] / 10, z = r[2] / 10, a = r[3], s = hash(x, z), t = KINDS[r[0]]; if (t === 'shelter') shelter(m, q, x, z, a, this.text, r[4], s); else if (t === 'street') street(m, q, x, z, a, this.text, r[4]); else if (t === 'gantry') gantry(m, q, x, z, a, this.text, r[4], r[5]); else PROP[t](m, q, x, z, a, s); if (++n % 6 === 0) yield; }
+    for (const [w, sd, r2, hid] of this.base.get(k) || []) { shopsOn(w, m, q, 6, sd, this.bg, r2, hid); if (++n % 3 === 0) yield; }
     for (const f of this.fence.get(k) || []) { fence(m, f); if (++n % 12 === 0) yield; } for (const r of this.gate.get(k) || []) gate(m, q, r, this.text);
     const c = { o: [] }; if (m.ni) { const o = new THREE.Mesh(m.geometry(), this.mat); o.castShadow = o.receiveShadow = true; c.o.push(o); } yield;
     if (q.i.length) { const o = new THREE.Mesh(q.geo(), this.sign); o.receiveShadow = true; c.o.push(o); } if (q.names.i.length) c.o.push(new THREE.Mesh(q.names.geo(), this.text.mat));
@@ -227,7 +230,7 @@ export class Detail {
     for (const [k, c] of this.cells) if (dist(c.a, c.b) > range * 1.3) { for (const o of c.o) { this.g.remove(o); o.geometry.dispose(); } this.cells.delete(k); }
     const t0 = performance.now();
     while (performance.now() - t0 < ms) {
-      if (!this.job) { let best = null, d0 = range; for (let i = a - R; i <= a + R; i++) for (let j = b - R; j <= b + R; j++) { const k = i * 4096 + j; if (this.cells.has(k) || (!this.home.has(k) && !this.props.has(k) && !this.fence.has(k))) continue; const d = dist(i, j); if (d < d0) { d0 = d; best = [k, i, j]; } } if (!best) return; this.job = { k: best[0], a: best[1], b: best[2], it: this.make(best[0]) }; }
+      if (!this.job) { let best = null, d0 = range; for (let i = a - R; i <= a + R; i++) for (let j = b - R; j <= b + R; j++) { const k = i * 4096 + j; if (this.cells.has(k) || (!this.home.has(k) && !this.props.has(k) && !this.fence.has(k) && !this.base.has(k))) continue; const d = dist(i, j); if (d < d0) { d0 = d; best = [k, i, j]; } } if (!best) return; this.job = { k: best[0], a: best[1], b: best[2], it: this.make(best[0]) }; }
       const r = this.job.it.next(); if (r.done) { this.cells.set(this.job.k, { ...r.value, a: this.job.a, b: this.job.b }); this.job = null; }
     }
   }
