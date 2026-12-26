@@ -1,3 +1,10 @@
+/* typefaces cut down to the characters in use: tools/fonts.py */
+@font-face { font-family: "Noto Serif SC"; font-weight: 600; font-display: swap; src: url("../fonts/noto-serif-sc-600.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif SC"; font-weight: 900; font-display: swap; src: url("../fonts/noto-serif-sc-900.woff2") format("woff2"); }
+@font-face { font-family: "Ma Shan Zheng"; font-weight: 400; font-display: swap; src: url("../fonts/ma-shan-zheng.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url("../fonts/alegreya-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("../fonts/alegreya-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("../fonts/alegreya-sans-700.woff2") format("woff2"); }
 :root {
   color-scheme: light;
   --ink: #17211f; --soft: #56605a; --paper: #f6efdf; --paper2: #eae0c9; --line: #cfc2a3;

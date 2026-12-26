@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>潍坊三维城市</title>
-<meta name="description" content="可在浏览器中游览的潍坊三维地图：真实街道与建筑轮廓、48处地点、白天到夜晚的光线，以及渤海之眼。">
-<meta name="claude:search" content="An interactive 3D map of Weifang (潍坊), the kite city in Shandong, China, built at true scale from OpenStreetMap and satellite data. Visitors orbit, fly at street level, ride a bus, train, kite or airliner, search for streets, or take a tour of 48 places such as Kite Square, the World Kite Museum, Kuiwen Gate and the Bohai Eye wheel. Time runs from dawn to a lit-up night, with rain, snow and fireworks. Layers show which buildings are mapped, traced from satellite photos or inferred. It resembles a city view in Google Earth.">
+<meta name="description" content="可在浏览器中游览的潍坊三维地图：真实街道与建筑轮廓、60处地点、白天到夜晚的光线，以及渤海之眼。">
+<meta name="claude:search" content="An interactive 3D map of Weifang (潍坊), the kite city in Shandong, China, built at true scale from OpenStreetMap and satellite data. Visitors orbit, fly at street level, ride a bus, train, kite or airliner, search for streets, or take a tour of 60 places such as Kite Square, the World Kite Museum, Kuiwen Gate and the Bohai Eye wheel. Time runs from dawn to a lit-up night, with rain, snow and fireworks. Layers show which buildings are mapped, traced from satellite photos or inferred. It resembles a city view in Google Earth.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="preload" href="fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -66,7 +64,7 @@
       <h3>光线</h3>
       <p>太阳按4月20日（风筝会期间）潍坊的真实轨迹运行。天气和烟花只是视觉效果。声音由浏览器生成，不是在潍坊录制的。</p>
       <h3>致谢</h3>
-      <p>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>，采用开放数据库许可（ODbL）。使用 three.js 绘制。</p>
+      <p>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>，采用开放数据库许可（ODbL）。使用 three.js 绘制。字体：思源宋体、马善政楷书和 Alegreya Sans，采用 SIL 开放字体许可。</p>
       <p>卫星描绘的建筑改编自 <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas" target="_blank" rel="noopener noreferrer">GlobalBuildingAtlas</a>（慕尼黑工业大学，Zhu 等，2025），采用 CC BY-NC 4.0 许可，只能用于非商业用途；以及 <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener noreferrer">东亚建筑轮廓数据集</a>（Shi 等，2024），采用 CC BY 4.0 许可。</p>
       <p>部分连锁店、酒店和加油站的位置来自 <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture Maps</a>（CDLA-Permissive-2.0），其中包含 AllThePlaces（CC0）和 Foursquare（Apache-2.0）的数据，已去掉重复并校正坐标。</p>
       <p>树冠高度图来自 Meta 与世界资源研究所，采用 CC BY 4.0 许可。颜色和影子：包含经修改的哥白尼 Sentinel 数据（2026年）。</p>
@@ -86,7 +84,7 @@
       <h3>Light</h3>
       <p>The sun follows its real path over Weifang on 20 April, during the kite festival. The weather and the fireworks are for looks. The sounds are generated in your browser, not recorded in the city.</p>
       <h3>Credit</h3>
-      <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, under the Open Database License. Drawn with three.js.</p>
+      <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, under the Open Database License. Drawn with three.js. Fonts: Noto Serif SC, Ma Shan Zheng and Alegreya Sans, under the SIL Open Font License.</p>
       <p>Buildings traced from satellite photos are adapted from <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas" target="_blank" rel="noopener noreferrer">GlobalBuildingAtlas</a> (Technical University of Munich, Zhu et al., 2025) under CC BY-NC 4.0, for non-commercial use only, and from <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener noreferrer">East Asian Buildings</a> (Shi et al., 2024) under CC BY 4.0.</p>
       <p>The positions of some chain shops, hotels and filling stations come from <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture Maps</a> (CDLA-Permissive-2.0), with data from AllThePlaces (CC0) and Foursquare (Apache-2.0). Duplicates were removed and coordinates corrected.</p>
       <p>Canopy height map by Meta and the World Resources Institute, CC BY 4.0. Colours and shadows contain modified Copernicus Sentinel data 2026.</p>

@@ -156,7 +156,7 @@ export class Mesher {
     // eave underside and ridges
     const e = [put(-W, y - .12, -D), put(W, y - .12, -D), put(W, y - .12, D), put(-W, y - .12, D)]; this.quad(e[0], e[1], e[2], e[3], under, S.wood);
     const rx = X(1), r = Math.min(.32, rise * .1 + .08), top = Y(1) + r * .5;
-    if (rx > .2) { this.tube(put(-rx, top, 0), put(rx, top, 0), r, ridge, S.matte, 6); for (const q of [-1, 1]) { this.tube(put(q * rx, top, 0), put(q * (rx - .2), top + r * 4, 0), r * 1.1, ridge, S.matte, 5, r * .4); } }
+    if (rx > .2) { this.tube(put(-rx, top, 0), put(rx, top, 0), r, ridge, S.matte, 6); if (!o.plain) for (const q of [-1, 1]) { this.tube(put(q * rx, top, 0), put(q * (rx - .2), top + r * 4, 0), r * 1.1, ridge, S.matte, 5, r * .4); } }
     else this.ball(...put(0, Y(1) + r * 2, 0), r * 2.2, ridge, S.matte, 8, 6, 1.4);
     if (tg > 0) for (const a of [-1, 1]) for (const b of [-1, 1]) {
       const P = []; for (let i = 0; i <= 5; i++) { const t = i / 5 * tg, x = X(t) * a, z = D * (1 - t) * b; P.push(put(x, Y(t) + lift(x, z) + r * .4, z)); } this.path(P, r * .75, ridge, S.matte, 5);

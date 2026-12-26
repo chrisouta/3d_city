@@ -106,3 +106,23 @@ export function truck(kind = 0) {
   for (const e of [1, -1]) { for (const x of box1 ? [xf - 1.2, -2.3, -3.6] : [xf - 1.35, 3.5, 2.15, -4.6, -5.9, -7.2]) wheel(m, x, e * 1.02, .5, .42); if (!box1) { m.box(-1.2, .55, e * 1.15, 4.6, .5, .06, 0, S.paint, lin('#b9bdc0')); m.tube([4.9, .75, e * .85], [6.2, .75, e * .85], .3, lin('#c3c7c9'), S.paint, 10); } }
   return m.geometry();
 }
+// the yellow long-nosed school bus photographed on Bohai Road in 2021
+export function schoolbus() {
+  const m = new Mesher(3000), ye = lin('#eda321'), Y = [ye, S.paint], G = [C.glass, S.gloss, .1], K = [C.black, S.paint], w = 1.2, L = 4.9, xf = 2.75;
+  const hh = [[.42, 1.12], [.46, 1.17], [1.02, w], [1.08, w], [1.5, w], [2.36, w - .05], [2.6, w - .09], [2.78, w - .3], [2.84, 0]], xs = [-L, -L + .04, -L + .16, -L + .55, 0, xf - .5, xf - .06, xf], sh = [.92, .965, .99, 1, 1, 1, 1, .98], J = 2 * hh.length - 2;
+  const R = xs.map((x, i) => mirror(hh.map(([y, z]) => [y, z * sh[i]])).map(([y, z]) => [x - (i > 5 && y > 1.5 ? .28 * (y - 1.5) : 0), y, z]));
+  loft(m, R, (i, j) => { const e = Math.min(j, J - 1 - j); return e === 0 ? K : e === 2 ? K : e === 4 ? (i === 0 || i > 5 ? Y : G) : Y; }); cap(m, R[0], -1, Y); cap(m, R[R.length - 1], 1, Y);
+  { const f = (y, z) => [xf + .008 - (y > 1.5 ? .28 * (y - 1.5) : 0), y, z], q = (a, b, z0, z1, c, st, sd) => m.quad(f(a, z0), f(a, -z0), f(b, -z1), f(b, z1), c, st, sd); q(1.5, 2.42, 1.06, 1.0, C.glass, S.gloss, .1); q(2.42, 2.74, .9, .84, C.black, S.gloss, .1); }
+  // bonnet, grille, bumper
+  const h2 = [[.5, 1.0], [.62, 1.06], [.98, 1.04], [1.3, .9], [1.44, .62], [1.48, 0]], x2 = [xf - .05, xf + .7, xf + 1.5, xf + 1.92, xf + 2.05], k2 = [[1, 1.04], [.98, 1.0], [.93, .93], [.86, .86], [.74, .78]], B = x2.map((x, i) => mirror(h2.map(([y, z]) => [.5 + (y - .5) * k2[i][1], z * k2[i][0]])).map(([y, z]) => [x, y, z]));
+  loft(m, B, () => Y); cap(m, B[4], 1, Y); const n = xf + 2.06; m.box(n, .72, 0, .03, .46, .95, 0, S.paint, C.black); for (let i = 0; i < 4; i++) m.box(n + .02, .78 + i * .1, 0, .02, .035, .85, 0, S.paint, C.chrome); m.box(n - .02, .4, 0, .22, .28, 2.0, 0, S.paint, C.dark); m.box(n + .1, .46, 0, .02, .15, .44, 0, S.paint, lin('#e8b21c'));
+  m.cyl(xf - .75, 2.8, 0, .1, .08, .16, 8, S.glow, lin('#e8621c')); m.quad([-L - .004, 1.45, -.8], [-L - .004, 1.45, .8], [-L - .004, 2.3, .78], [-L - .004, 2.3, -.78], C.glass, S.gloss, .1); m.box(-L - .02, .5, 0, .1, .2, 2.1, 0, S.paint, C.dark); m.quad([-L - .003, .44, -1.02], [-L - .003, .44, 1.02], [-L - .003, 1.44, 1.05], [-L - .003, 1.44, -1.05], ye, S.paint);
+  for (const e of [1, -1]) {
+    for (const x of [-4.1, -3.05, -2, -.95, .1, 1.15]) m.box(x, 1.5, e * (w - .02), .07, .88, .03, 0, S.paint, ye); for (let i = 0; i < 9; i++) m.box(-4.4 + i * .75, .88, e * (w + .002), .42, .05, .012, 0, S.paint, lin(i % 2 ? '#e8e6de' : '#d9e04a'));
+    m.box(-.3, 1.12, e * (w + .003), .36, .36, .012, 0, S.paint, lin('#f0ece4')); m.box(-.3, 1.16, e * (w + .01), .28, .28, .012, 0, S.paint, lin('#c0241c'));
+    for (const x of [xf + .95, -3.1]) { arch(m, x, e * (x > 0 ? 1.06 : w + .006), .46, .58); wheel(m, x, e * (x > 0 ? .98 : w - .1), .46, .28); }
+    m.box(n - .06, .86, e * .76, .12, .2, .34, 0, S.glow, C.head); m.box(-L - .01, .95, e * .95, .05, .3, .16, 0, S.glow, C.tail); m.tube([xf - .1, 2.35, e * 1.1], [xf + .5, 2.2, e * 1.32], .025, C.black, S.paint, 4); m.box(xf + .5, 1.72, e * 1.34, .09, .5, .2, 0, S.paint, C.black);
+  }
+  m.box(2.05, .5, w + .004, .8, 1.95, .02, 0, S.gloss, C.glass, { seed: .1 }); for (const x of [1.65, 2.05, 2.45]) m.box(x, .5, w + .012, .05, 1.95, .02, 0, S.paint, C.black);
+  return m.geometry();
+}

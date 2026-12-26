@@ -11,7 +11,7 @@ Or run it on your own computer, from this folder:
     python3 -m http.server 8000
 
 Then open http://localhost:8000. The page needs WebGL 2 and an internet connection,
-because three.js and the fonts load from public CDNs.
+because three.js loads from a public CDN. The fonts are part of the site (`fonts/`, made by `tools/fonts.py`).
 
 The interface is in Chinese by default. The English/中文 button at the top right switches it and remembers the
 choice. Add `?lang=en` to a link to open it in English: https://chrisouta.github.io/3d_city/?lang=en
@@ -39,7 +39,7 @@ fireworks, detail level and a button that copies a link to the current view.
 - Wide streets follow their true cross-section: the map gives the middle line of each carriageway, and satellite greenness shows
   whether the strip between them is planted or plain asphalt with a rail, as on photographs. Railings, hedges and lane counts
   are placed by rule.
-- The 48 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
+- The 60 places in the list are modelled by hand, with shapes judged from photographs and descriptions.
   Along the Bailang River, at the station square, on Kite Square and on People's Square, the camera position of real photographs was
   worked out first, and heights and positions of the buildings were then measured in the picture.
   Layouts inside the temples, the People's Park garden and the power station are guesses, and the
@@ -52,6 +52,7 @@ fireworks, detail level and a button that copies a link to the current view.
 ## Licences of the data
 
 - Map data © OpenStreetMap contributors, Open Database License.
+- Fonts: Noto Serif SC, Ma Shan Zheng and Alegreya Sans, cut down to the characters in use, SIL Open Font License 1.1 (`fonts/OFL.txt`).
 - Traced buildings (`raw/atlas/city.json`, `raw/atlas/binhai.json`, `data/*-atlas.json`) are adapted from
   [GlobalBuildingAtlas](https://github.com/zhu-xlab/GlobalBuildingAtlas), Zhu et al. 2025, Technical University of
   Munich, **CC BY-NC 4.0: non-commercial use only**.
@@ -86,8 +87,8 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `index.html`, `css/` | page and styling |
 | `js/main.js` | camera, modes, interface, frame loop |
 | `js/landmarks.js`, `landmarks2.js`, `landmarks3.js` | landmark geometry |
-| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js`, `town.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square; the corners known from single photographs (station hotels, Peace Square, old houses, offices) |
-| `js/cars.js` | cars, four kinds of city bus, lorries, taxi and delivery tricycle seen from close by |
+| `js/campus.js`, `heritage.js`, `civic.js`, `riverside.js`, `oldtown.js`, `center.js`, `colleges.js`, `spots.js`, `camp.js`, `town.js`, `taihua.js`, `clinics.js`, `corners.js` | Weifang University; the 1532 tobacco plant and Xinhua Printing Factory; coach station and hospital; river garden; cemetery, gun platform and mosque; domed corner house, cultural palace and Ledao church; the colleges, newspaper tower, city wall and Dongyuan Park; school and college gates, park waterfall, plank bridge; the Weihsien internment camp and Ledao Square; the corners known from single photographs (station hotels, Peace Square, old houses, offices); the Taihua towers; two hospitals; schools, offices and gates |
+| `js/cars.js` | cars, four kinds of city bus, the yellow school bus, lorries, taxi and delivery tricycle seen from close by |
 | `js/places.js`, `js/places-zh.js` | names, facts, sources, tour order; the same texts in Chinese |
 | `js/i18n.js` | language switch; Chinese is in `index.html`, English in its `data-en` attributes |
 | `js/footbridges.js` | the 26 mapped footbridges over streets, placed by `tools/crossings.py` |
@@ -96,5 +97,6 @@ They also need `pip install rasterio pyproj scikit-learn` and download about 900
 | `js/rides.js`, `js/weather.js`, `js/smoke.js`, `js/birds.js`, `js/sound.js` | rides; rain, snow and fireworks; steam; flocks; generated sound |
 | `js/facade.js`, `js/ground.js`, `js/sky.js`, `js/nature.js` | materials: walls, ground and water, sky and sun, trees |
 | `js/buildings.js`, `js/life.js`, `js/city.js`, `js/mesher.js` | city fabric; cars, trains, kites, people; lookups; mesh builder |
+| `fonts/` | the three typefaces cut down to the characters in use |
 | `data/` | generated map files the page loads |
 | `raw/`, `tools/` | source extracts and the scripts that process them; `tools/atlas.py` squares and types the traced buildings |

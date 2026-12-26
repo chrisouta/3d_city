@@ -52,7 +52,7 @@ HISTORIC = ('关帝庙', '文昌阁', '戏台', '城隍庙', '万印楼', '郑�
             '集文斋', '美术馆', '小洋楼', '全国书画名家展示馆', '杨家埠风筝博物馆', '潍坊文化产权交易中心')
 # OSM ids modelled by hand in js/landmarks.js, or not really buildings
 # buildings drawn by hand that the map does not have: x, z, width, depth, angle
-DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 4400, 82, 23, 0), (4430, 4227, 30, 32, 0), (4432, 4279.5, 32, 30, 0), (4489, 4269, 7, 46, 0), (4152, 4342, 30, 26, 0),      # Transport College: js/colleges.js
+DRAWN = [(617, -137, 58, 78, -.055), (551, -112, 66, 20, -.115), (588, -50.5, 12, 7, -.1), (606, -64, 26, 12, -.1), (864.5, -1430, 20, 106, 0), (840, -1357, 72, 20, .08), (-1764, -592, 60, 66, 0), (-1588, -374, 72, 52, 0), (-1681, -371, 61, 28, 0), (-1695, -274, 34, 32, 0), (-1696, -223, 34, 32, 0), (-1872, -762, 27, 27, -.35), (2289, 5674, 112, 24, 0), (2315, 5707, 62, 32, 0), (2258, 5711, 60, 56, 0), (4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 4400, 82, 23, 0), (4430, 4227, 30, 32, 0), (4432, 4279.5, 32, 30, 0), (4489, 4269, 7, 46, 0), (4152, 4342, 30, 26, 0),      # Transport College: js/colleges.js
          (5229.5, -1758, 95, 24, 0), (5189, -1585.5, 12, 22, 0), (5183, -1686, 12, 22, 0),      # Hongde campus
          (852, -741, 44, 30, 0), (937.5, -680, 50, 24, 0), (1003, -690, 34, 40, .1), (1023, -848, 52, 22, 0), (973, -627, 18, 16, 0), (983, -776, 12, 12, 0),      # Vocational College and the newspaper
          (2106, -463, 42, 32, -.4), (2090, -506, 30, 12, 0), (2110, -335, 40, 18, 0), (2064, -335.5, 44, 16, 0),      # College of Information Technology
@@ -70,7 +70,7 @@ DRAWN = [(4347.5, 4234.5, 99, 133, 0), (4348.5, 4364.5, 70, 22, 0), (4346.5, 440
          (-1665.8, 865.0, 68, 7, -0.44), (-1594.4, 818.5, 44, 5, -0.913), (-1615.5, 768.1, 30, 16, -0.913), (-1559.9, 701.1, 34, 15, -0.913), (-1536.9, 713.8, 8, 8, 0), (-1528.1, 687.7, 14, 8, -0.613), (-1511, 455, 6, 6, 0),
          (-122, -655, 19, 17, -.08), (-111, -616, 5, 3, 0), (-137.6, -742, 45, 28, -.088), (-165.5, -652.5, 7, 8, 0), (-86, -762, 7, 8, 0), (-164.5, -632, 30, 10, -.055), (-156, -607, 19, 9, -.5), (-181, -762, 13, 24, -.08), (-86, -600.5, 13, 3, -.08),
          (-1531.8, -1267.2, 39, 5, -1.214), (-1518, -1283, 16, 5, .343), (-1525.6, -1286.3, 8, 8, .35), (-1667, -1302, 26, 36, 0), (-1670, -1273, 9, 9, 0)]      # old town;      # river garden;      # coach station with the shadow traced beside it, maternity hospital
-SKIP = {486388578, 1246932356, 942261422, 942261423, 1246932358, 1064554563, 1064554564, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
+SKIP = {523739854, 801946126, 1084486176, 1411592765, 1084486170, 1084486171, 1084486172, 486388578, 1246932356, 942261422, 942261423, 1246932358, 1064554563, 1064554564, 1281764425, 1211569187, 1211569188, 1211569197, 1211569198, 1211618094, 1033316222, 1299544866, 702095064, 1120342366, 21533264, 1312255524, 988206468, 11884862, 707238607, 11789163, 11822161, 11953534, 11789162, 13407471, 708450124, 11955133, 11884861, 11884860, 11786768, 707238608, 788341802, 790746055,      # Weifang University, from photographs
         998772727, 998772731, 807295589, 803044635, 342316535, 554924841, 1237990856, 801946120, 801946121, 801946122, 801946123, 1381196605, 1381196606, 1381196607, 1381196608, 19037397, 1192128814, 1192128815, 1084486169,      # both banks at Taihua, from photographs
         427163017, 442375042, 1084486159, 1084486161, 1084486163, 1084486196, 807295590, 708406915, 799128231, 708721783, 890512276,
         799128196, 925019742, 799128212, 925019749, 925019756, 925019757, 799128211, 985034338, 985034339, 445662436,
@@ -485,9 +485,23 @@ def build(raw, bbox, origin, out, seed, city):
     aboxes, aouts, ashapes = atlas.place(os.path.join(os.path.dirname(raw.rstrip('/')), 'atlas', 'city.json' if city else 'binhai.json'), C.ext, bpolys, asphalt, railbed, water, keep_, zone_at, village_at, photo)
     if city:      # the low houses left in the old walled town have grey tiled roofs (photographs of Songyuanzi Street)
         aboxes = [('historic', *b[1:6], min(b[6], 5), *b[7:]) if b[0] in ('village', 'plain') and b[6] < 7 and -2570 < b[1] < -1980 and -760 < b[2] < 30 else b for b in aboxes]
+    if city:      # what stands in a city park is a kiosk or a lavatory, not a farmhouse with a red gate
+        pk_ = [p for r_ in area['park'] for p in polys(r_[0]) if p.area > 1500]; pt_ = STRtree(pk_); nv_ = 0
+        for i_, b in enumerate(aboxes):
+            if b[0] == 'village' and math.hypot(b[1], b[2]) < 9000 and len(pt_.query(Point(b[1], b[2]), predicate='within')): aboxes[i_] = ['plain', *b[1:6], min(b[6], 4.6), *b[7:]]; nv_ += 1
+        print('houses in parks made plain', nv_)
+        iv_ = [i_ for i_, b in enumerate(aboxes) if b[0] == 'village']; lone = 0      # nor is a low house that stands alone among the city's blocks
+        if iv_:
+            P_ = shapely.points([aboxes[i_][1:3] for i_ in iv_]); q_ = STRtree(P_).query(P_, predicate='dwithin', distance=75); n_ = np.bincount(q_[0], minlength=len(iv_))
+            for k, i_ in enumerate(iv_):
+                b = aboxes[i_]
+                if n_[k] < 8 and math.hypot(b[1] + 200, b[2]) < 6500: aboxes[i_] = ['plain', *b[1:6], min(b[6], 5), *b[7:]]; lone += 1
+            print('village houses', len(iv_), 'standing alone in the city, made plain', lone)
     walls, k_ = {}, lambda p: (round(p[0]), round(p[1]))
+    if city:      # forecourt of No. 2 People's Hospital: rows of parked cars in front of the old house, slabs before the new one
+        area['parking'].append((box(519, -99, 582, -57), {})); area['plaza'].append((box(582, -98, 646, -53), {}))
     if city:      # measured in photographs from the river and from the big wheel: (x, z) -> metres, style (None: drawn by hand in js/landmarks.js)
-        TALL = {(-2284, 224): ("tower", 100), (-2335, 174): ("office", 84), (-1560, -15): ("walkup", 24), (-1558, 56): ("walkup", 26), (-1647, 7): ("walkup", 21),
+        TALL = {(540, -165): ("walkup", 20), (-2284, 224): ("tower", 100), (-2335, 174): ("office", 84), (-1560, -15): ("walkup", 24), (-1558, 56): ("walkup", 26), (-1647, 7): ("walkup", 21),
                 (2438, -1334): ("tower", 82, 0xed9), (2459, -1280): ("tower", 82, 0xfea), (2377, -1453): ("tower", 95, 0xb98), (2570, -1340): ("tower", 70, 0xcbb), (2797, -1357): ("tower", 75, 0xdca), (3641, -1176): ("office", 95, 0x888), (3633, -1127): ("tower", 86, 0x876), (3607, -1240): ("office", 86, 0x877),
                 (2724, -1308): ("tower", 75, 0xdca), (3024, -875): ("tower", 56, 0xddc), (2972, -945): ("retail", 12), (3159, -1112): (None, 0),
                 (1614, -271): ("office", 98), (1482, -420): ("office", 86), (2491, -343): (None, 0), (2497, -244): ("tower", 80, 0x976), (2251, 26): ("office", 63, 0xed9), (2146, 40): ("tower", 64), (2247, -1028): ("walkup", 18.8),
@@ -921,6 +935,12 @@ def build(raw, bbox, origin, out, seed, city):
                     s = shapely.ops.substring(L_, k / n_, j / n_, normalized=True); kept.append([m[0], m[1], m[2] | int(f_[k])] + [q(v) for c in s.coords for v in c])
                 k = j
         print('lines of side roads cut at the main road', cut_, len(marks), len(kept)); marks = kept
+    if city and lamps:             # a lamp that would stand on another street moves back to its kerb or goes; on the line of a railing it may stay
+        at2 = STRtree(atlas.tiled(asphalt, C.ext.buffer(80), 250)); rl_ = STRtree([LineString(M) for _, _, M in mrails] or [Point(1e7, 1e7)]); out_ = []; gone = moved = 0
+        A_ = np.array(lamps); on_ = lambda P_: np.isin(np.arange(len(P_)), at2.query(shapely.points(P_), predicate='within')[0]); bad = on_(A_[:, :2]) & ~np.isin(np.arange(len(A_)), rl_.query(shapely.points(A_[:, :2]), predicate='dwithin', distance=1.7)[0])
+        for back in (1.4, 2.8):
+            B_ = A_.copy(); B_[:, 0] -= np.cos(A_[:, 2]) * back; B_[:, 1] -= np.sin(A_[:, 2]) * back; ok_ = bad & ~on_(B_[:, :2]); A_[ok_] = B_[ok_]; bad &= ~ok_; moved += int(ok_.sum())
+        print('lamps on the roadway: moved', moved, 'dropped', int(bad.sum())); lamps = [tuple(v) for v in A_[~bad]]
     if city:                       # what build_street.py needs to know about the cross-sections
         gap_ = unary_union([make(junc.buffer(1.5)) if not junc.is_empty else junc] + [Point(z_[0], z_[1]).buffer(max(4.2, z_[3] / 2 + 3), quad_segs=2) for z_ in zebra]); shapely.prepare(gap_); R_ = []; mid = []      # rails stop at junctions and crossings
         for kd_, w, M in mrails:

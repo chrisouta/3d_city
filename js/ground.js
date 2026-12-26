@@ -260,7 +260,7 @@ function decks(m, net) {
   // roads below: a pier never stands on a carriageway
   const RD = new Map(); for (const r of net) if (r[0] === 'path') for (let i = 5; i + 5 < r.length; i += 3) { if (r[i + 2] > 15 || r[i + 5] > 15) continue; const s = [r[i] / 10, r[i + 1] / 10, r[i + 3] / 10, r[i + 4] / 10, r[4] / 20]; for (let x = Math.floor((Math.min(s[0], s[2]) - 14) / 80); x <= Math.floor((Math.max(s[0], s[2]) + 14) / 80); x++) for (let z = Math.floor((Math.min(s[1], s[3]) - 14) / 80); z <= Math.floor((Math.max(s[1], s[3]) + 14) / 80); z++) { const k = x * 8192 + z; (RD.get(k) || RD.set(k, []).get(k)).push(s); } }
   const free = (x, z) => !(RD.get(Math.floor(x / 80) * 8192 + Math.floor(z / 80)) || []).some(s => segDist(x, z, [s[0], s[1]], [s[2], s[3]]) < s[4] + 1.05);
-  const asp = lin('#4a4b4d'), con = lin('#b9b6ae'), rail = lin('#c9c7c1'), under = lin('#86837c'), W = 3.6;
+  const asp = lin('#4a4b4d'), con = lin('#b9b6ae'), rail = lin('#c9c7c1'), under = lin('#86837c'), cope = lin('#c8c6bf'), steel = lin('#8f989c'), W = 3.6;
   for (const r of net) if (r[0] === 'deck') {
     const w = r[1] / 10, P = []; for (let i = 3; i + 2 < r.length; i += 3) P.push([r[i] / 10, r[i + 1] / 10, r[i + 2] / 10]); if (P.length < 2) continue;
     const N = P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; });
@@ -270,7 +270,13 @@ function decks(m, net) {
       const a = [p[0] - n[0] * h, y0, p[1] - n[1] * h], b = [q[0] - k[0] * h, y1, q[1] - k[1] * h], c = [q[0] + k[0] * h, y1, q[1] + k[1] * h], d = [p[0] + n[0] * h, y0, p[1] + n[1] * h];
       m.quad(a, d, c, b, asp, S.asphalt, .5, [u, 0, u, w, u + L, w, u + L, 0]);
       const solid = Math.max(p[2], q[2]) < W, lo0 = solid ? 0 : y0 - 1.5, lo1 = solid ? 0 : y1 - 1.5;
-      for (const [e, f] of [[a, b], [d, c]]) { m.quad([e[0], lo0, e[2]], [f[0], lo1, f[2]], [f[0], f[1] + .95, f[2]], [e[0], e[1] + .95, e[2]], con, S.matte); }
+      // parapet with a coping and a low steel rail; ramps stand on walls of concrete panels
+      for (const [e, f, s] of [[a, b, 1], [d, c, -1]]) {
+        const e2 = [e[0] + n[0] * .3 * s, e[1], e[2] + n[1] * .3 * s], f2 = [f[0] + k[0] * .3 * s, f[1], f[2] + k[1] * .3 * s], at = (p, y) => [p[0], p[1] + y, p[2]];
+        if (solid) m.quad([e[0], 0, e[2]], [f[0], 0, f[2]], at(f, -.1), at(e, -.1), con, S.stone, .3, [u / 1.7, 0, (u + L) / 1.7, 0, (u + L) / 1.7, f[1] / 1.7, u / 1.7, e[1] / 1.7]); else m.quad([e[0], lo0, e[2]], [f[0], lo1, f[2]], at(f, -.1), at(e, -.1), con, S.matte);
+        m.quad(at(e, -.1), at(f, -.1), at(f, .95), at(e, .95), cope, S.matte); m.quad(at(e, .95), at(f, .95), at(f2, .95), at(e2, .95), cope, S.matte); m.quad(e2, f2, at(f2, .95), at(e2, .95), cope, S.matte);
+        const e3 = [(e[0] + e2[0]) / 2, e[1] + .95, (e[2] + e2[2]) / 2], f3 = [(f[0] + f2[0]) / 2, f[1] + .95, (f[2] + f2[2]) / 2]; m.quad(e3, f3, at(f3, .34), at(e3, .34), steel, S.rail, .5, [u * .62, .5, (u + L) * .62, .5, (u + L) * .62, 1, u * .62, 1]);
+      }
       if (!solid) { m.quad([a[0], lo0, a[2]], [b[0], lo1, b[2]], [c[0], lo1, c[2]], [d[0], lo0, d[2]], under); const an = Math.atan2(q[1] - p[1], q[0] - p[0]); for (let e = 0; e < L; e += .5) { sinceP += Math.min(.5, L - e); if (sinceP < 30) continue; const f = e / L, x = p[0] + (q[0] - p[0]) * f, z = p[1] + (q[1] - p[1]) * f, y = y0 + (y1 - y0) * f; if (sinceP < 84 && !free(x, z)) continue; sinceP = 0; m.box(x, 0, z, 1.7, y - 2.6, Math.min(5, w * .4), an, S.matte, con); m.box(x, y - 2.7, z, 2, 1.2, w * .86, an, S.matte, con); } }
       u += L;
     }

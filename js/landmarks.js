@@ -15,6 +15,8 @@ import { colleges } from './colleges.js';
 import { spots } from './spots.js';
 import { camp } from './camp.js';
 import { town } from './town.js';
+import { taihua } from './taihua.js';
+import { clinics } from './clinics.js';
 import { footbridges } from './footbridges.js';
 import { buildCoast } from './coast.js';
 
@@ -147,16 +149,6 @@ export function buildLandmarks(group, facade, net = []) {
     // west and east courts
     for (const [z, w] of [[-31, 16], [-17, 15], [-3, 15], [11, 15], [25, 15]]) hall(-28, z, w, 7); for (const [z, w] of [[-31, 12], [-15, 12], [2, 12], [20, 12]]) hall(25.5, z, w, 7); for (const z of [-24, -10, 4, 18]) { W(-37, z, -31, z, 2.6); W(-25, z, -18, z, 2.6); }
   }, { cap: 60000 });
-
-  // ---------------------------------------------------------------- Weixian campaign victory monument
-  add('monument', m => {
-    const X = -1882, Z = -762; m.box(X, 0, Z, 30, .5, 26, 0, S.stone, c.stone); m.box(X, .5, Z, 24, .5, 20, 0, S.stone, c.stone);
-    { const sm = t => t * t * (3 - 2 * t), vn = (x, y, w) => { const i = Math.floor(x), j = Math.floor(y), u = sm(x - i), v = sm(y - j), h = (a, b) => hash(((a % w) + w) % w * 3.1, b * 7.7); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; };
-      const rad = (u, v) => { const env = 2.75 + .55 * Math.sin(Math.min(1, v * 1.5) * 1.9) - .35 * v, round = v > .9 ? Math.sqrt(Math.max(0, 1 - Math.pow((v - .9) / .1, 2))) : 1; return env * (.45 + .55 * round) * round ** .35 * (.80 + .20 * vn(u * 5, v * 2, 5) + .18 * vn(u * 13, v * 3, 13) + .13 * vn(u * 34, v * 4, 34) - .05 * vn(u * 60, v * 34, 60)); }, P = ['#6e604a', '#7e6f56', '#594d3b', '#8b7c62'].map(lin);
-      m.grid(72, 60, (u, v) => { const a = u * 6.2832, r = rad(u, v); return [X + Math.cos(a) * r * .92, 1 + 23 * v, Z + Math.sin(a) * r * 1.12]; }, (u, v) => { const q = vn(u * 36, v * 5, 36), A = P[q < .35 ? 2 : q < .6 ? 0 : 1], k = .62 + .42 * vn(u * 60, v * 7, 60) + .30 * vn(u * 60, v * 40, 60); return A.map(x => Math.min(255, x * k)); }, S.matte, { flip: true }); }
-    for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, r = 6 + 2.8 * hash(i, 5), front = Math.abs(a - 3.14) < .62; m.box(X + Math.cos(a) * r, .8, Z + Math.sin(a) * r * .85, 2.6 + 1.4 * hash(i, 1), front ? .6 + .5 * hash(i, 2) : 1 + 3.8 * hash(i, 2), 2.2, .3 * hash(i, 3), S.matte, lin(['#7e3022', '#70281c', '#8a3827'][i % 3])); } m.box(X - 9.6, .6, Z + .6, 1.6, 1.05, 7.4, .04, S.matte, lin('#7c2e20')); m.box(X - 11.6, .3, Z + 1.6, 1.3, 1, 3.4, .04, S.matte, lin('#5f3026'));
-    m.box(X - 5.6, .8, Z, 1.2, 7.8, 3, 0, S.matte, lin('#8c3123')); sign('潍县战役胜利纪念', X - 6.25, 5, Z, .8, -Math.PI / 2, '#d9ad3e', { vertical: true, flat: true });
-  });
 
   // ---------------------------------------------------------------- International Financial Building, 144 m
   add('finance', m => {      // tan stone with small square windows, white rounded corners, a blue glass strip that widens into a panel, low gold roof
@@ -733,7 +725,7 @@ export function buildLandmarks(group, facade, net = []) {
     const px = 8108, pz = -5520; for (const [u, h] of [[-9, 7.6], [-3.4, 9.4], [3.4, 9.4], [9, 7.6]]) { m.box(px + u, 0, pz, .9, h, .9, 0, S.paint, c.red); m.box(px + u, 0, pz, 1.5, 1.6, 2.4, 0, S.stone, c.stone); } m.box(px, 7.6, pz, 7.4, 1.3, .6, 0, S.relief, c.blue); m.roofCN(px, pz, 8, 1.8, 9.6, 1.3, { tg: .5, over: .7, c: c.glaze, n: 6, m: 3 }); for (const s of [-1, 1]) { m.box(px + s * 6.2, 5.8, pz, 5.6, 1.2, .5, 0, S.relief, c.blue); m.roofCN(px + s * 6.4, pz, 6, 1.6, 7.6, 1.1, { tg: .5, over: .6, c: c.glaze, n: 6, m: 3 }); } sign('杨家埠民间艺术大观园', px, 8.3, pz + .45, .75, 0, '#f0c64a', { flat: true });
   }, { cap: 30000 });
 
-  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign }); camp({ add, sign }); town({ add, sign }); footbridges(net, { add, sign });
+  moreLandmarks({ add, sign, spin, facade, c }); evenMoreLandmarks({ add, sign, c }); campus({ add, sign }); heritage({ add, sign }); civic({ add, sign }); riverside({ add, sign }); oldtown({ add, sign }); center({ add, sign }); colleges({ add, sign, facade }); spots({ add, sign }); camp({ add, sign }); town({ add, sign }); taihua({ add, sign }); clinics({ add, sign }); footbridges(net, { add, sign });
 
   // ---------------------------------------------------------------- text signs
   paintSigns(group, signs);
